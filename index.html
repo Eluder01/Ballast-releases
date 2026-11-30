@@ -202,6 +202,34 @@ footer a{color:var(--muted)}
 .lightbox.on img{transform:none}
 .lightbox .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
   background:rgba(21,18,58,.85);color:var(--text);font-size:1.5rem;cursor:pointer;line-height:1}
+/* setup section: scrollable app window and starter chips */
+.scrollwin{margin:0;position:relative}
+.setuprow{grid-template-columns:.8fr 1.5fr;align-items:start}
+.scrollwin .view{max-height:470px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:rgba(175,169,236,.35) transparent}
+.scrollwin .view:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
+.scrollwin .view img{display:block;width:100%;height:auto}
+.scrollwin .fade{position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,9,26,0),rgba(7,9,26,.92));display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:14px;transition:opacity .3s}
+.scrollwin.end .fade{opacity:0}
+.scrollwin .hint{font-size:.8rem;font-weight:700;color:var(--text);background:rgba(21,18,58,.9);border:1px solid var(--line);
+  border-radius:999px;padding:5px 14px;display:flex;align-items:center;gap:6px}
+.scrollwin .hint svg{width:14px;height:14px}
+@media (prefers-reduced-motion:no-preference){.scrollwin .hint svg{animation:nudge 1.6s ease-in-out infinite}}
+@keyframes nudge{50%{transform:translateY(3px)}}
+ol.steps{list-style:none;counter-reset:st;margin:6px 0 14px}
+ol.steps li{counter-increment:st;position:relative;padding-left:40px;margin:12px 0;color:var(--muted)}
+ol.steps li b{color:var(--text)}
+ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;
+  background:rgba(93,202,165,.16);color:var(--a);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.starters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.starter{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:18px 18px 16px}
+.starter h4{font-size:1.02rem;color:var(--c);margin-bottom:6px}
+.starter p{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+.starter .mix{color:var(--text);font-size:.9rem}
+@media (max-width:900px){.starters{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.starters{grid-template-columns:1fr}}
 @media (max-width:900px){
   nav .links{display:none}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -217,14 +245,14 @@ footer a{color:var(--muted)}
 <nav><div class="wrap">
   <a class="logo" href="#"><img src="assets/mark.png" alt="">Waypoint</a>
   <div class="links">
-    <a href="#ontrack">Projections</a><a href="#daily">Today's buy</a><a href="#test">Test ideas</a><a href="#strategy">A/B strategy</a><a href="#dashboard">Dashboard</a>
+    <a href="#setup">Get started</a><a href="#ontrack">Projections</a><a href="#daily">Today's buy</a><a href="#test">Test ideas</a><a href="#strategy">A/B strategy</a><a href="#dashboard">Dashboard</a>
     <a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
   </div>
   <a class="btn sm dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <div class="pill"><b>●</b> New: a leaderboard that ranks your strategies six ways · Free for Windows 10 &amp; 11</div>
+  <div class="pill"><b>●</b> New: answer four questions, get a ready-made starting plan · Free for Windows 10 &amp; 11</div>
   <h1>Are you actually on track? <span class="grad">Find out in minutes.</span></h1>
   <p class="lead">Waypoint tracks what you really own, projects where it's heading, and lets you test any change before
     you make it: a bigger monthly deposit, a new fund, a different mix, or a whole strategy back to 1985.</p>
@@ -246,6 +274,46 @@ footer a{color:var(--muted)}
   <div class="stat"><div class="n grad" data-count="18">18</div><div class="l">official recession indicators watched for you</div></div>
   <div class="stat"><div class="n grad">0</div><div class="l">brokerage logins: your data stays on your PC</div></div>
 </div></div>
+
+<section id="setup"><div class="wrap">
+  <div class="center"><div class="eyebrow">New · Setup in a few minutes</div>
+    <h2>Not sure where to start? <span class="grad">Answer four questions.</span></h2>
+    <p class="sub">The first time you open Waypoint, it asks about your taxes, your goal and how you'd handle a drop,
+      then shows four ready-made starting mixes side by side, each with its own plan for recessions.</p></div>
+  <div class="row setuprow">
+    <div class="txt reveal"><div class="eyebrow">Step by step</div><h3>From a blank screen to a plan you understand</h3>
+      <ol class="steps">
+        <li><b>Your taxes.</b> Filing status, state and income, so results are after tax.</li>
+        <li><b>Your goal.</b> How much, by when, and what you can add each month.</li>
+        <li><b>Your comfort with drops.</b> One question: what would you do if your investments fell 30%?</li>
+        <li><b>A starting mix.</b> Compare all four: yearly growth, worst drop, your chance of reaching the goal and what
+          it needs a month. Waypoint suggests one; you choose.</li>
+      </ol>
+      <p>Each starter holds a growth mix (Type A) and moves to a defensive mix (Type B) when a recession is coming. Pick
+        one and Waypoint adds both portfolios and the plan, and Today's buy can follow it. Skip any step, change it later
+        from Settings, or undo it in one click.</p>
+      <p class="fine">A starting idea, not financial advice. Switching into the recession mix is part of Pro.</p>
+      <div class="inline-cta"><a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free for Windows</a></div></div>
+    <figure class="shot scrollwin reveal" id="setupwin"><div class="bar"><i></i><i></i><i></i><span>Waypoint — Welcome to Waypoint</span></div>
+      <div class="view" tabindex="0" role="region" aria-label="The setup dialog's starting mix step. Scroll to see all four starters.">
+        <img src="assets/app_setup.webp" width="1920" height="2160" loading="lazy"
+          alt="Setup step 4, A starting mix: Careful, Balanced, Growth and Aggressive compared by yearly growth, worst drop, chance of a $350,000 goal and money needed a month"></div>
+      <div class="fade" aria-hidden="true"><span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll to see all four</span></div>
+    </figure>
+  </div>
+  <div class="starters">
+    <div class="starter reveal" style="--c:var(--a)"><h4>Careful</h4><div class="mix">SPY 40 · IEF 40 · GLD 20</div>
+      <p>Mostly bonds and gold. Smaller drops, slower growth.</p><p>In recessions: IEF 60 · GLD 40</p></div>
+    <div class="starter reveal" style="--c:var(--blue)"><h4>Balanced</h4><div class="mix">SPY 60 · IEF 30 · GLD 10</div>
+      <p>More S&amp;P 500, with bonds and gold to soften the drops.</p><p>In recessions: IEF 60 · GLD 40</p></div>
+    <div class="starter reveal" style="--c:var(--amber)"><h4>Growth</h4><div class="mix">SPY 80 · IEF 10 · GLD 10</div>
+      <p>Mostly S&amp;P 500. Grows faster, drops further.</p><p>In recessions: IEF 60 · GLD 40</p></div>
+    <div class="starter reveal" style="--c:var(--red)"><h4>Aggressive</h4><div class="mix">TQQQ 80 · MPC 20</div>
+      <p>3x leveraged Nasdaq 100. Drops of 60% or more have happened.</p><p>In recessions: TQQQ 20 · KR 40 · MPC 40</p></div>
+  </div>
+  <p class="center fine" style="color:var(--muted);margin-top:18px">Figures in the app are tested on history and switch on
+    past recession dates, so live results will be weaker. Past results are not a promise.</p>
+</div></section>
 
 <section id="ontrack"><div class="wrap">
   <div class="center"><div class="eyebrow">Projections</div>
@@ -393,7 +461,7 @@ footer a{color:var(--muted)}
       when a recession is coming, and switch back once it's over. Waypoint lets you build both, prove the plan on 40 years
       of history, and tells you when, and exactly how, to switch.</p></div>
   <div class="grid">
-    <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-5M12 3v5M12 16c-6-1-6-7 0-8M12 16c6-1 6-7 0-8"/></svg></div><h3>Build your A and your B</h3><p>Any growth mix as Type A, any defensive mix as Type B, or start from Waypoint's ready-made pairs. Your real holdings become your Type A automatically.</p></div>
+    <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-5M12 3v5M12 16c-6-1-6-7 0-8M12 16c6-1 6-7 0-8"/></svg></div><h3>Build your A and your B</h3><p>Any growth mix as Type A, any defensive mix as Type B, or start from one of the four ready-made starters in setup. Your real holdings become your Type A automatically.</p></div>
     <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 15l5-5 4 4 7-7"/></svg></div><h3>Prove it on real history</h3><p>Backtest the switch through 2000, 2008, 2020 and 2022, with costs and taxes, and project it decades ahead. Compare it with just holding A.</p></div>
     <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h7M4 17h11M17 9l3 3-3 3"/></svg></div><h3>Know when, and how, to switch</h3><p>Waypoint watches 18 official economic indicators, alerts you when to move to B and back, and lists every trade with share counts.</p></div>
   </div>
@@ -557,6 +625,7 @@ footer a{color:var(--muted)}
   <div class="center"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
   <div class="faq">
     <details><summary>How does the free trial work?</summary><p>Start it from Account in the app. Pro is free for 7 days, then $10 a month. Cancel any time before the trial ends and you won't be charged; Waypoint reminds you two days before. One trial per person. Payments are handled by Stripe (shown as Link), which also adds any sales tax or VAT where you live.</p></details>
+    <details><summary>I don't know what to invest in. Where do I start?</summary><p>Answer the four setup questions when you first open Waypoint (or later from Settings, "Set up taxes and goals"). It compares four ready-made starters, Careful, Balanced, Growth and Aggressive, against your own goal and suggests one. Each is a starting idea, not advice: you choose, and you can undo it.</p></details>
     <details><summary>Is Waypoint financial advice?</summary><p>No. Waypoint is an educational tool. Its signals and suggestions are rules of thumb based on public data and your own numbers, and past results don't predict the future. Talk to a licensed professional before acting.</p></details>
     <details><summary>Do I have to link my brokerage?</summary><p>No, and Waypoint will never ask for your brokerage login. You type in what you own once (plain English works), and it prices everything with public market data.</p></details>
     <details><summary>Does my data get uploaded anywhere?</summary><p>No. Your holdings, portfolios, results and AI chats stay in your own Windows user folder. Online we keep only what an account needs, plus technical error reports you can turn off. Read the <a href="privacy.html">Privacy Policy</a>.</p></details>
@@ -585,6 +654,12 @@ footer a{color:var(--muted)}
     AI search can read; none is affiliated with or endorses Waypoint. Example cards on this page are illustrations, not real data.</p>
 </footer>
 
+<script>
+(function(){var w=document.getElementById('setupwin');if(!w)return;var v=w.querySelector('.view');
+  function f(){w.classList.toggle('end',v.scrollTop+v.clientHeight>=v.scrollHeight-8)}
+  v.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();
+  var im=v.querySelector('img');if(im&&!im.complete)im.addEventListener('load',f);})();
+</script>
 <script>
 // point every download button at the newest installer
 fetch("https://api.github.com/repos/Eluder01/Ballast-releases/releases/latest").then(r => r.json()).then(rel => {
