@@ -14,15 +14,18 @@ table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.95rem} td,th{
 th{background:rgba(30,41,59,.7)} code{background:rgba(30,41,59,.8);padding:2px 6px;border-radius:5px;font-size:.9em}
 </style></head><body><nav><div><a href="index.html"><img src="assets/mark.png" alt="">Waypoint</a></div></nav>
 <main><div class="markdown-heading"><h1 class="heading-element">Waypoint Privacy Policy</h1><a id="user-content-waypoint-privacy-policy" class="anchor" aria-label="Permalink: Waypoint Privacy Policy" href="#waypoint-privacy-policy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Effective date: November 26, 2026</strong> (updated for Waypoint 1.7 and Waypoint Pro subscriptions; Waypoint was called
-Ballast before)</p>
+<p><strong>Effective date: November 30, 2026</strong> (updated to add how AI is used, the website and our social media
+posts, your California and European rights, and a contact email; Waypoint was called Ballast before)</p>
 <p>Waypoint is a portfolio tracker and backtesting app for Windows that runs on your own computer. This policy explains
-what information is collected when you use Waypoint, why, who handles it, and the choices you have. "We", "us" and
-"the developer" mean the independent developer of Waypoint. "You" means the person using Waypoint.</p>
+what information is collected when you use Waypoint or its website, why, who handles it, and the choices you have.
+"We", "us" and "the developer" mean the independent developer of Waypoint, who is based in California, USA, and who
+decides how the information below is used. "You" means the person using Waypoint. Contact: <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong>.</p>
 <p><strong>The short version:</strong> your holdings, portfolios, backtests, results and settings stay on your PC and are never sent
 to us. To give you an account, we keep your username, email address and a few account details. When something
-breaks, Waypoint sends us a technical error report (you can turn this off). We don't sell or share your information,
-and we don't use advertising or tracking.</p>
+breaks, Waypoint sends us a technical error report (you can turn this off). Payments are handled by Stripe, and if
+you connect an online AI assistant, what you send it goes to the provider you picked (section 4). Waypoint also
+downloads market data, update checks and announcements, which sends nothing about you. We don't sell or share your
+information. Neither the app nor the website uses cookies, analytics, advertising pixels or any other tracking.</p>
 <div class="markdown-heading"><h2 class="heading-element">1. What stays on your computer</h2><a id="user-content-1-what-stays-on-your-computer" class="anchor" aria-label="Permalink: 1. What stays on your computer" href="#1-what-stays-on-your-computer"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Waypoint does its work locally. The following are stored only in your Windows user folder (<code>%APPDATA%\Ballast</code>,
 which keeps its original name so nothing is lost when you update) and are <strong>never sent to us</strong>:</p>
@@ -33,7 +36,8 @@ which keeps its original name so nothing is lost when you update) and are <stron
 <li>daily backups of your data and any exports you make</li>
 <li>the market-data and economic-data caches</li>
 <li>your conversations with the AI assistant (see section 4)</li>
-<li>any API keys you add for Gemini, ChatGPT or Claude</li>
+<li>any API keys you add for Grok, Gemini, ChatGPT, Claude or Perplexity</li>
+<li>announcements already downloaded, and which ones you've dismissed</li>
 </ul>
 <p>Uninstalling Waypoint keeps this folder so you don't lose your work. Delete the folder yourself to remove it.</p>
 <div class="markdown-heading"><h2 class="heading-element">2. What we collect</h2><a id="user-content-2-what-we-collect" class="anchor" aria-label="Permalink: 2. What we collect" href="#2-what-we-collect"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -100,7 +104,7 @@ which keeps its original name so nothing is lost when you update) and are <stron
 </tr>
 <tr>
 <td><strong>Automatic error reports</strong></td>
-<td>When something goes wrong, Waypoint sends the technical error (what failed and where in the program), the app version and your username, so it can be fixed. It never includes your holdings, share counts, dollar amounts, portfolios or API keys, though an error message can occasionally name a ticker symbol. Turn this off in <strong>Settings → Error reports → Never send</strong>
+<td>When something goes wrong, Waypoint sends the technical error (what failed and where in the program), the app version and your username, so it can be fixed. It never includes your holdings, share counts, dollar amounts, portfolios or API keys, though an error message can occasionally name a ticker symbol, and a file path in it can include your Windows user name. Reports are sent automatically unless you turn them off in <strong>Settings → Error reports → Never send</strong>
 </td>
 </tr>
 <tr>
@@ -123,20 +127,29 @@ privacy terms:</p>
 <strong>Google Apps Script, Google Sheets and Gmail:</strong> run our account service, store the account list, feedback and
 error reports, and send verification-code emails. Waypoint emails come from the developer's Google account.</li>
 <li>
-<strong>GitHub (Microsoft):</strong> hosts the Waypoint download page and updates. When Waypoint checks for or downloads an
-update, your computer connects to GitHub, which can see your IP address.</li>
+<strong>GitHub (Microsoft):</strong> hosts the Waypoint download page, updates and the waypointpropath.com website. When
+Waypoint checks for or downloads an update, your computer connects to GitHub, which can see your IP address and
+the app's version. No account information is sent.</li>
 <li>
-<strong>Yahoo Finance:</strong> prices, dividends and fund details are downloaded <strong>directly from your computer</strong>, not through
-us. Yahoo can see your IP address and which tickers are requested, under Yahoo's own terms. This includes the
-tickers in your holdings.</li>
+<strong>Announcements (waypointpropath.com):</strong> when it starts and about every 6 hours, Waypoint downloads a small file of
+announcements from waypointpropath.com (hosted on GitHub Pages) and shows new ones in a banner. This is a plain
+download: nothing about you, your account or your data is sent, though the website host can see your IP address.
+The file and the notes you've dismissed are kept on your PC.</li>
 <li>
-<strong>Federal Reserve Bank of St. Louis (FRED):</strong> the economic indicators on the Recession risk page are downloaded
-directly from your computer. FRED sees your IP address and which public indicators are requested, nothing about you.</li>
+<strong>Yahoo Finance (market data):</strong> prices, dividends, fund details and news headlines are downloaded <strong>directly from
+your computer</strong>, not through us. Yahoo can see your IP address and which tickers are requested, under Yahoo's own
+terms. This includes the tickers in your holdings.</li>
 <li>
-<strong>ntfy (optional, Pro):</strong> if you turn on phone notifications, Waypoint sends your alerts (for example "Today's
-buy: 2 VOO, 1 SCHD") to the free ntfy service under a private random topic, and the ntfy app on your phone shows
-them. They never include your balance or account details. Anyone who knows your topic can read them, so keep it
-private; turn this off in Settings at any time.</li>
+<strong>Federal Reserve Bank of St. Louis (FRED):</strong> economic indicators (for example on the Recession risk page and for
+inflation) come from FRED, either through our account service, which fetches them and sends nothing about you,
+or directly from your computer. FRED sees an IP address and which public indicators are requested, nothing about
+you.</li>
+<li>
+<strong>ntfy (optional phone alerts, Pro):</strong> if you turn on phone notifications, Waypoint sends your alerts (for example
+"Today's buy: 2 VOO, 1 SCHD", the amount to invest, price moves, or a headline about something you hold) to the
+free ntfy service (ntfy.sh) under a private random topic, and the ntfy app on your phone shows them. They never
+include your balance, account details or name. The ntfy service and anyone who knows your topic can read them, so
+keep the topic private. Turn this off at any time where you set it up.</li>
 <li>
 <strong>Ollama:</strong> if you set up Waypoint Agent, your computer downloads the free Ollama engine and the AI model from
 Ollama's servers once. After that the assistant runs offline on your PC.</li>
@@ -152,20 +165,49 @@ matched to your account.</li>
 </ul>
 <p>Google, GitHub and these providers may log technical information such as IP addresses when your computer
 connects to them. We don't use these logs to track you.</p>
-<div class="markdown-heading"><h2 class="heading-element">4. The AI assistant</h2><a id="user-content-4-the-ai-assistant" class="anchor" aria-label="Permalink: 4. The AI assistant" href="#4-the-ai-assistant"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>You choose which assistant to use:</p>
+<div class="markdown-heading"><h3 class="heading-element">The website and our social media posts</h3><a id="user-content-the-website-and-our-social-media-posts" class="anchor" aria-label="Permalink: The website and our social media posts" href="#the-website-and-our-social-media-posts"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>waypointpropath.com</strong> sets no cookies and runs no analytics, advertising pixels or third-party fonts. To show the
+latest version number, the page asks GitHub for it, so GitHub (which also hosts the site) can see your IP address.
+The download buttons link to GitHub.</li>
+<li>
+<strong>Do Not Track:</strong> because the website and the app don't track you across sites or over time, there is nothing for
+a browser's "Do Not Track" or Global Privacy Control signal to switch off. No third party collects information
+about your activity over time through our website.</li>
+<li>
+<strong>Social media:</strong> Waypoint posts on platforms such as TikTok, Instagram, X and Reddit. If you watch, like, comment
+on or message those accounts, that platform collects information under its own privacy policy, and we see what the
+platform shows any account owner (for example your public username and comment). We don't match it to Waypoint
+accounts.</li>
+<li>
+<strong>Links in posts</strong> go straight to waypointpropath.com. We don't currently use tracking links or advertising pixels.
+<strong>If that ever changes, for example if paid adverts start, this policy will be updated before it does.</strong>
+</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">4. How AI is used</h2><a id="user-content-4-how-ai-is-used" class="anchor" aria-label="Permalink: 4. How AI is used" href="#4-how-ai-is-used"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Inside the app.</strong> The AI assistant, AI news scans and AI notes under headlines are written by AI language models,
+not by a person, and can be wrong. You choose which assistant to use:</p>
 <ul>
 <li>
 <strong>Waypoint Agent (default):</strong> runs entirely on your PC through Ollama. Your messages never leave your computer.</li>
 <li>
-<strong>Grok, Gemini, ChatGPT, Claude or Perplexity (optional):</strong> if you connect one with <strong>your own</strong> API key, your
-messages, a summary of your latest backtest and your list of portfolios are sent to that company (<strong>xAI</strong>,
-<strong>Google</strong>, <strong>OpenAI</strong>, <strong>Anthropic</strong> or <strong>Perplexity</strong>) under its API terms, and billed to your own account with
-them.</li>
+<strong>Grok, Gemini, ChatGPT, Claude or Perplexity (optional):</strong> if you connect one with <strong>your own</strong> API key, what you
+send goes to the provider <strong>you pick</strong> (<strong>xAI</strong>, <strong>Google</strong>, <strong>OpenAI</strong>, <strong>Anthropic</strong> or <strong>Perplexity</strong>) under its
+API terms, and is billed to your own account with them. On the Free plan that is your messages and a summary of
+your latest backtest. With Pro, it is also your portfolios and glidepaths and the holdings in My Dashboard (ticker
+symbols, share counts, purchase dates and prices, cash and current dollar values), so the assistant can answer
+about them and make the changes you ask for. Your name, email and account details are never sent.</li>
 <li>
 <strong>News scans (optional):</strong> with one of those assistants connected, Waypoint asks it on a schedule (for example every
 two hours while the market is open) to search the news about <strong>the ticker symbols you hold</strong>. Only the symbols are
-sent, never share counts, amounts or account details. You can turn news scans off in Settings.</li>
+sent (and the funds in your defensive Type B portfolio), never share counts, amounts or account details. You can
+turn news scans off where you set them up.</li>
+<li>
+<strong>AI notes under headlines (optional, Pro):</strong> to explain why a headline matters to you, Waypoint sends the
+headlines and, for each holding they mention, its ticker, its share of your portfolio (as a %), your gain or loss
+versus what you paid (as a %), and how many purchases you've made since when. No dollar amounts or account details
+are sent. If you have a Gemini key it is used for this; otherwise the assistant you picked.</li>
 <li>
 <strong>Updating your holdings in your own words (optional):</strong> when you ask an assistant to update My Dashboard (for example
 "I still have my Apple, but 20% is now AMD"), Waypoint sends it your message and your current holdings in that account:
@@ -174,6 +216,13 @@ your PC. Nothing else from your account is sent, and nothing is saved until you 
 </ul>
 <p>Some free tiers let the provider use your content to improve its products. Apart from the cases above, your holdings and
 account details are not sent. Don't type private information into the chat.</p>
+<p><strong>We don't train AI on your data.</strong> We never receive your holdings, portfolios or chats, so we couldn't use them to
+train a model, and we don't use your account information for that either.</p>
+<p><strong>Behind the app.</strong> The developer uses AI tools (such as Anthropic's Claude) to help write and test Waypoint and its
+website, and to help make its marketing, including an AI-generated voice (ElevenLabs) in some videos. No user
+information is used to make marketing. When fixing a problem, the developer may give an AI coding tool the technical
+text of an error report (what failed and where in the program). Your email address and the account list are not given
+to these tools.</p>
 <div class="markdown-heading"><h2 class="heading-element">5. How we use your information</h2><a id="user-content-5-how-we-use-your-information" class="anchor" aria-label="Permalink: 5. How we use your information" href="#5-how-we-use-your-information"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>We use account information and error reports only to:</p>
 <ul>
@@ -188,6 +237,10 @@ turns into a paid plan</li>
 </ul>
 <p>We <strong>do not</strong> sell your personal information, share it for advertising, or use it for advertising or profiling. We
 will only send marketing emails if you have opted in, and every such email will include a way to stop them.</p>
+<p><strong>Legal grounds (for people in the EU, UK and similar places).</strong> We use your information because it is needed to
+provide the account and plan you signed up for (a contract with you); because we have a legitimate interest in keeping
+Waypoint secure, preventing abuse and fixing errors; because you agreed (for example to marketing emails, or by
+connecting an online AI assistant); or because the law requires it (for example keeping payment records).</p>
 <div class="markdown-heading"><h2 class="heading-element">6. How long we keep it</h2><a id="user-content-6-how-long-we-keep-it" class="anchor" aria-label="Permalink: 6. How long we keep it" href="#6-how-long-we-keep-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
@@ -224,15 +277,21 @@ where the law requires it.</li>
 <li>
 <strong>Turn off</strong> automatic error reports in Settings, and choose not to connect any online AI assistant</li>
 </ul>
-<p>To ask for any of these, use <strong>Account → Feedback &amp; reviews</strong> in Waypoint with the type "Question", or reply to any
-email from Waypoint. We may need to confirm that the request comes from the account holder. We'll respond within
-30 days, or sooner if your local law requires it. Depending on where you live, you may also have the right to
-complain to a data protection authority.</p>
+<p>To ask for any of these, email <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong>, use <strong>Account → Feedback &amp; reviews</strong> in Waypoint with the
+type "Question", or reply to any email from Waypoint. We may need to confirm that the request comes from the account
+holder. We'll respond within 30 days, or sooner if your local law requires it. We won't treat you differently for
+using these rights. Depending on where you live, you may also have the right to complain to a data protection
+authority.</p>
+<p><strong>California residents.</strong> We don't sell your personal information or share it for advertising, and we haven't done
+so in the past 12 months. The information we collect, why, and who handles it are listed in sections 2 and 3. You can
+ask to see, correct or delete it as described above.</p>
 <p>You can stop using Waypoint at any time. Your local data stays on your PC unless you delete it.</p>
 <div class="markdown-heading"><h2 class="heading-element">8. Security</h2><a id="user-content-8-security" class="anchor" aria-label="Permalink: 8. Security" href="#8-security"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Passwords are handled by Google Firebase and never stored by us. All connections to our account service use
-encrypted HTTPS. Account sessions on your PC are digitally signed so they can't be altered. Access to the account
-list and error reports is limited to the developer. API keys you add are stored only on your PC. No system is
+encrypted HTTPS. Account sessions on your PC are digitally signed so they can't be altered, and announcements are
+digitally signed so only the developer can send them. Access to the account list and error reports is limited to
+the developer. API keys you add are stored only on your PC, in your Windows user folder, so keep your Windows
+account protected. No system is
 completely secure, so use a strong, unique password and keep your PC protected.</p>
 <div class="markdown-heading"><h2 class="heading-element">9. Children</h2><a id="user-content-9-children" class="anchor" aria-label="Permalink: 9. Children" href="#9-children"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Waypoint is intended for adults and is not directed at children. You must be at least <strong>18 years old</strong> (or the age
@@ -240,12 +299,13 @@ of majority where you live) to create an account. If we learn that a child has c
 <div class="markdown-heading"><h2 class="heading-element">10. International users</h2><a id="user-content-10-international-users" class="anchor" aria-label="Permalink: 10. International users" href="#10-international-users"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Our service providers may store and process information in the United States and other countries. Those countries
 may have different data protection laws from yours. By using Waypoint, you understand that your account
-information is processed there.</p>
+information is processed there. Our providers (Google, Stripe and GitHub) offer their own safeguards for transfers
+from Europe, such as standard contractual clauses or the EU-US Data Privacy Framework.</p>
 <div class="markdown-heading"><h2 class="heading-element">11. Changes to this policy</h2><a id="user-content-11-changes-to-this-policy" class="anchor" aria-label="Permalink: 11. Changes to this policy" href="#11-changes-to-this-policy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>We may update this policy, for example when paid plans launch. We'll change the effective date above, and for
+<p>We may update this policy, for example when a feature changes what is collected. We'll change the effective date above, and for
 significant changes we'll tell you in the app or by email before they take effect. Continuing to use Waypoint after
 the effective date means you accept the updated policy.</p>
 <div class="markdown-heading"><h2 class="heading-element">12. Contact</h2><a id="user-content-12-contact" class="anchor" aria-label="Permalink: 12. Contact" href="#12-contact"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>For questions about this policy or your information, send a message from <strong>Account → Feedback &amp; reviews</strong> in
-Waypoint, or reply to any email from Waypoint.</p>
+<p>For questions about this policy or your information, email <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong>, send a message from
+<strong>Account → Feedback &amp; reviews</strong> in Waypoint, or reply to any email from Waypoint.</p>
 </main></body></html>
