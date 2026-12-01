@@ -322,7 +322,7 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26
       realistic range of where you could end up, and the chance you hit your number.</p></div>
   <div class="row">
     <div class="txt"><div class="eyebrow pro">Goal planner · Pro</div><h3>“Will I reach $1 million in 20 years?”</h3>
-      <p>Type your goal, your timeline and what you add each month. Waypoint tells you your chance of getting there from
+      <p>Type your goal, your timeline and what you add each month. Waypoint works out your chance of getting there from
         the holdings you actually own, and exactly how much more a month would make it likely.</p>
       <ul class="check"><li>Your chance of success, in one number</li><li>“To make it 75% likely, add $X a month”</li><li>Rebalanced every January 1st, the way you'd really do it</li><li>Optional buy-the-dips: extra buys when your holdings drop, with the boost measured on your own strategy's history</li></ul>
       <div class="inline-cta"><a class="btn pro" href="#pricing">Try Pro free for 7 days</a><a class="btn ghost dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try Waypoint free</a></div></div>
@@ -341,8 +341,8 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26
 
 <section id="daily"><div class="wrap">
   <div class="center reveal"><div class="eyebrow">New · Today's buy</div>
-    <h2>Know exactly what to buy, <span class="grad">every single time</span></h2>
-    <p class="sub">Tell Waypoint how much you invest and how often. Each time, it lists the exact shares, putting new money
+    <h2>Waypoint does the math, <span class="grad">so you know what to buy for your strategy</span></h2>
+    <p class="sub">Tell Waypoint how much you invest and how often. Each time, it works out the exact shares your strategy calls for, putting new money
       into whatever is furthest behind, so every deposit also rebalances you. During a recession it builds your Type B, and
       if your strategy uses the Shock filter, Waypoint watches it for you and explains any change in one line.</p></div>
   <div class="row" style="margin-top:50px">
@@ -459,7 +459,7 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26
     <h2>Two portfolios. <span class="grad">One plan for good times and bad.</span></h2>
     <p class="sub">Hold a growth portfolio (Type A) while the economy is healthy, move into a defensive one (Type B)
       when a recession is coming, and switch back once it's over. Waypoint lets you build both, prove the plan on 40 years
-      of history, and tells you when, and exactly how, to switch.</p></div>
+      of history, and shows when your plan says to switch, with the math done for you.</p></div>
   <div class="grid">
     <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-5M12 3v5M12 16c-6-1-6-7 0-8M12 16c6-1 6-7 0-8"/></svg></div><h3>Build your A and your B</h3><p>Any growth mix as Type A, any defensive mix as Type B, or start from one of the four ready-made starters in setup. Your real holdings become your Type A automatically.</p></div>
     <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 15l5-5 4 4 7-7"/></svg></div><h3>Prove it on real history</h3><p>Backtest the switch through 2000, 2008, 2020 and 2022, with costs and taxes, and project it decades ahead. Compare it with just holding A.</p></div>
@@ -487,9 +487,9 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26
   </div>
   <div class="row rev">
     <div class="txt"><div class="eyebrow pro">When it's time</div><h3>The exact trades, ready to go</h3>
-      <p>Pick your Type B once. When the economy turns, Waypoint lists what to sell and what to buy, with share counts at
+      <p>Pick your Type B once. When the economy turns, Waypoint works out the trades your plan calls for, with share counts at
         today's prices, across all your accounts. On January 1st it lists the trades to rebalance.</p>
-      <ul class="check"><li>Share-by-share switch list</li><li>Recession dashboard with a 0–100 score</li><li>Alerts when it's time to switch, and back</li></ul></div>
+      <ul class="check"><li>Share-by-share switch list</li><li>Recession dashboard with a 0–100 score</li><li>Alerts when your plan says to switch, and back</li></ul></div>
     <div class="imgpair" style="grid-template-columns:0.95fr 1.19fr"><div class="imgbox"><img src="assets/card_switch.webp" alt="Switch to Type B trade list" loading="lazy"></div>
       <div class="live" id="clockcard"><h4>Rebalance day</h4><div class="clockrow">
         <svg class="clock" id="clock" viewBox="-50 -50 100 100" aria-hidden="true">
@@ -522,8 +522,8 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26
   </div>
   <div class="row">
     <div class="txt"><div class="eyebrow">Weekly suggestions</div><h3>A short to-do list from your own numbers</h3>
-      <p>No generic tips. Waypoint checks your drift, concentration, fees, cash and tax losses every week and tells you
-        what's worth doing, in plain English.</p>
+      <p>No generic tips. Waypoint checks your drift, concentration, fees, cash and tax losses every week and lists
+        what it finds, in plain English.</p>
       <ul class="check"><li>Exact trades to get back to your mix</li><li>Tax-loss swaps that keep you invested</li><li>Cheaper funds that track the same index</li></ul>
       <div class="inline-cta"><a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try it free</a></div></div>
     <div class="imgpair" style="grid-template-columns:1.2fr 1fr"><div class="imgbox"><img src="assets/card_suggestions.webp" alt="This week's suggestions" loading="lazy"></div>
@@ -645,7 +645,7 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26
 <footer>
   <div class="wrap">
     <div><a class="logo" href="#" style="font-size:1.05rem"><img src="assets/mark.png" alt="" style="width:24px;height:24px">Waypoint</a></div>
-    <div style="display:flex;gap:22px;flex-wrap:wrap"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a>
+    <div style="display:flex;gap:22px;flex-wrap:wrap"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="disclaimers.html">Disclaimers</a>
       <a href="https://github.com/Eluder01/Ballast-releases/releases">All releases</a></div>
   </div>
   <p class="disc">Waypoint is an educational tool, not financial, investment or tax advice. All results are hypothetical and based on
