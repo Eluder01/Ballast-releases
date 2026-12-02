@@ -15,14 +15,18 @@ th{background:rgba(30,41,59,.7)} code{background:rgba(30,41,59,.8);padding:2px 6
 </style></head><body><nav><div><a href="index.html"><img src="assets/mark.png" alt="">Waypoint</a></div></nav>
 <main><div class="markdown-heading"><h1 class="heading-element">Waypoint Terms of Use</h1><a id="user-content-waypoint-terms-of-use" class="anchor" aria-label="Permalink: Waypoint Terms of Use" href="#waypoint-terms-of-use"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><em>Waypoint was called Ballast before version 1.6. These terms apply to both names.</em></p>
-<p><strong>Effective date: November 30, 2026</strong></p>
+<p><strong>Effective date: December 1, 2026</strong> for accounts created on or after that date. For accounts created before then,
+these terms apply from <strong>December 16, 2026</strong>; until then the version of November 30, 2026 applies.</p>
 <p>These terms are an agreement between you and the independent developer of Waypoint, who is based in California, USA
 ("we", "us", "the developer"). You agree to them, to the <a href="privacy.html">Privacy Policy</a> and to the
 <a href="disclaimers.html">Disclaimers</a> when you tick the box to create an account, and each time you use Waypoint. If you
 don't agree, don't use Waypoint. You can reach us at <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong>.</p>
-<p><strong>The short version:</strong> Waypoint is a calculator and research tool, not an adviser. Every result it shows is a test
-on past or simulated data, not a promise. You make every investment decision yourself and place every trade yourself,
-and <strong>you use Waypoint at your own risk</strong> (sections 1 and 2).</p>
+<p><strong>The short version:</strong> Waypoint is a calculator and research tool, not an adviser. Its backtests, forecasts and
+chances are tests on past or simulated data, not promises, and nobody at Waypoint looks at your situation. You make
+every investment decision yourself. Every order is yours: you place it yourself, or, once the broker connection is
+available (it is "Coming soon") and only if you connect your own account, Waypoint sends it from your PC on your
+instruction. <strong>You use Waypoint at your own risk</strong> (sections
+1 and 2).</p>
 <div class="markdown-heading"><h2 class="heading-element">1. Not financial, investment or tax advice</h2><a id="user-content-1-not-financial-investment-or-tax-advice" class="anchor" aria-label="Permalink: 1. Not financial, investment or tax advice" href="#1-not-financial-investment-or-tax-advice"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Waypoint is an educational and research tool.</strong> It is not financial, investment, tax or legal advice. The developer
 is not a registered investment adviser, broker-dealer, financial planner or tax professional, and no adviser, client
@@ -32,46 +36,154 @@ or fiduciary relationship exists between you and the developer.</p>
 <strong>The same tool for everyone.</strong> Waypoint gives every user the same calculations. It doesn't know your full
 financial situation, and nobody at Waypoint reviews your account, your goals or your results.</li>
 <li>
-<strong>"Today's buy", rebalance lists, switch alerts and dip alerts are arithmetic.</strong> They apply the target mix, the
+<strong>"Today's buy", order lists, rebalance lists, switch alerts, dip alerts and the weekly summary are arithmetic.</strong>
+They apply the target mix, the
 amounts and the rules <strong>you</strong> chose or accepted to current prices. "Buy 2 VOO" means "this is what your own
 plan's numbers work out to today". It is not a recommendation that the purchase is right for you.</li>
 <li>
 <strong>Starter mixes are examples.</strong> When setup marks a ready-made starter mix as suggested, it has only compared a
 few fixed mixes with the goal figures you typed. It hasn't judged whether any of them suits you.</li>
 <li>
-<strong>Signals are rules of thumb.</strong> The recession score and its "switch" messages come from fixed formulas applied to
-public economic data. They can be late or wrong.</li>
+<strong>Signals are fixed formulas.</strong> The economy check, the recession score, the 2 of 4 rule and their "switch"
+messages come from fixed formulas applied to public market and economic data, the same for everyone. Nobody looks
+at the economy and makes a call. They can be late, miss a downturn or warn when nothing happens. Choosing one to
+time your glidepath, to alert you or to place orders is your decision, and from then on it is your own rule.</li>
 <li>
-<strong>You place every trade.</strong> Waypoint never connects to a brokerage and never buys or sells anything.</li>
+<strong>Other hints are lookups.</strong> Ideas, tax-loss hints and the fund swaps they name, fee notes, weekly suggestions,
+what-if trades and market lists (such as top gainers, losers and most active) come from fixed rules, screens and
+lists applied to market data and to the figures you entered. A swap, for example, comes from a fixed table that
+pairs one fund with a similar one. They don't know your goals, taxes or situation, and nobody chose them for you.</li>
+<li>
+<strong>How to read Waypoint's words.</strong> Waypoint, its website and its posts use short, everyday words. Wherever they say
+that Waypoint "tells you", "calls it", "knows", "suggests", "finds", "picks" or "decides", say "buy", "sell",
+"trim", "rebuy" or "switch", or show labels such as "Suggested for you", "best", "Tax-loss opportunity", "Think
+about trimming" or "Consider selling now", they describe the output of a calculation, a fixed rule, a fixed list or
+an AI model applied to the figures and the plan you entered. None of them is a recommendation, a personal judgement
+or advice to you.</li>
+<li>
+<strong>Every trade is your decision.</strong> Waypoint connects to a brokerage only if you connect your own account in
+Settings, once that option is available. It is optional and part of Pro, it is shown as "Coming soon" and can't be
+turned on in the current version, and it starts with the broker's paper trading only. Otherwise Waypoint never
+buys or sells anything.</li>
+<li>
+<strong>Order lists.</strong> The order list (your plan's orders as text, a CSV file or a basket file) is made and saved on your
+PC, and you place those orders yourself. For a broker that doesn't sell fractions of a share, orders are rounded
+down to whole shares, so what you buy can differ from your target mix. Some files, such as the Interactive Brokers
+basket file, haven't been tried in the broker's own software. Check every line before you import or place it.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Sending orders to your broker (coming soon, optional)</h3><a id="user-content-sending-orders-to-your-broker-coming-soon-optional" class="anchor" aria-label="Permalink: Sending orders to your broker (coming soon, optional)" href="#sending-orders-to-your-broker-coming-soon-optional"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>In the current version the broker connection is shown as "Coming soon": no keys can be entered, and Waypoint doesn't
+connect to any broker. When we turn it on, we'll say so in the app, and this section applies to you from the day you
+first connect an account. If you connect a broker account, all of this applies:</p>
+<ul>
+<li>
+<strong>Your account and your keys.</strong> Connect only an account you own and control, never one that belongs to someone
+else or that you manage for someone else. You create the API keys at your broker and can revoke them there at any
+time. Waypoint never asks for your broker username or password, never moves money in or out of your account, and
+never holds your money or your securities. Orders go straight from your PC to your broker with your keys; they
+never pass through a server of ours, and the developer can't see, place, change or cancel them. Waypoint isn't a
+broker, a member of FINRA or covered by SIPC.</li>
+<li>
+<strong>Your plan and your instruction.</strong> Waypoint sends only orders that your own target mix, amounts and rules work out
+to. An order is sent only when you press Send for it, or when automatic placing, which you turned on and confirmed
+yourself, finds that your own schedule or your own switch rule calls for it. A switch rule you pick, such as the
+2 of 4 rule or the economy check, is your own rule from then on. The developer never chooses, reviews or approves
+an order, and has no discretion over your account.</li>
+<li>
+<strong>Automatic placing is a convenience, not a service you can rely on.</strong> It runs only while Waypoint is running on
+your PC, including when it is minimised to the system tray. It can be late, can miss a day and can fail. It pauses when you change your plan, and you can turn it off at
+any time. You remain responsible for watching your account and your orders.</li>
+<li>
+<strong>Orders are market orders.</strong> They can fill at a different price from the one shown, and for a different amount.
+Waypoint cannot undo an order once it is sent.</li>
+<li>
+<strong>Caps and checks are safeguards, not guarantees.</strong> The order and daily caps you set, and the checks Waypoint runs
+before it sends (such as never using margin and never selling more than the broker says you hold), limit what
+Waypoint sends. They can fail, and they don't stop a market order filling for more or less than the amount shown.
+Your broker's own rules and limits also apply.</li>
+<li>
+<strong>Sync and switches replace your records.</strong> Sync, and every automatic switch, replace the linked Waypoint
+account's holdings and cash with what the broker reports. Shares Waypoint didn't know about are recorded as bought
+on the day of the sync at the broker's average price, and shares the broker doesn't have are removed, oldest first.
+That changes the purchase dates, prices, gains and tax figures Waypoint shows for that account.</li>
+<li>
+<strong>Paper trading is a simulation run by the broker.</strong> Its fills are not real, and it says nothing reliable about
+what real trading would have done.</li>
+<li>
+<strong>Your broker's terms apply</strong> to your account and to your use of its API. If they don't let you use your API keys
+with a third-party app like Waypoint, don't connect it. Waypoint is not affiliated with Alpaca or any other broker,
+is paid nothing by any broker and charges nothing per order. It works with Alpaca because Alpaca offers individuals
+an API; that isn't a recommendation of Alpaca.</li>
+<li>
+<strong>No promise that an order is sent, sent on time or sent correctly.</strong> The broker's service, your connection and
+Waypoint itself can each be unavailable or wrong. Sections 11 and 12 apply to orders that were sent, not sent, sent
+late or sent in error.</li>
+</ul>
+<p><strong>Live trading.</strong> When the connection is turned on, it works with the broker's paper trading only. If we later let
+Waypoint send live orders, we'll say so in the app and update these terms first. Everything in this section then also applies to real
+orders, and so does this:</p>
+<ul>
+<li>Real orders use real money and can lose it quickly; in leveraged funds, most or all of it.</li>
+<li>Your broker's rules apply, including settlement and cash-account rules (such as good-faith and free-riding
+violations), pattern day trading and account minimums. Frequent buying or switching can break them. Waypoint
+doesn't check them.</li>
+<li>Selling can create tax. Selling at a loss and buying the same or a substantially identical fund within 30 days
+before or after (including through a scheduled buy, Today's buy or a switch back) can be a wash sale that cancels
+the loss. Waypoint doesn't track wash sales.</li>
+<li>Fees your broker or regulators charge may not be in Waypoint's figures.</li>
+<li>Your broker's confirmations, statements and tax forms are the official record. Where Waypoint's records differ,
+the broker's are right.</li>
 </ul>
 <p>The limits of backtests, forecasts, leveraged funds, tax figures, market data and AI output are set out in section 2
 and, in more detail, in the <a href="disclaimers.html">Disclaimers</a>, which are part of these terms.</p>
 <div class="markdown-heading"><h2 class="heading-element">2. Hypothetical results and your own risk</h2><a id="user-content-2-hypothetical-results-and-your-own-risk" class="anchor" aria-label="Permalink: 2. Hypothetical results and your own risk" href="#2-hypothetical-results-and-your-own-risk"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Every return, growth rate, ending balance, drawdown and chance that Waypoint shows is hypothetical</strong>, whether in
-the app, on the website or in our posts and videos. No real account earned those results.</p>
+<p><strong>Every backtest, forecast, projection, goal chance, comparison and example that Waypoint shows is hypothetical</strong>,
+with all its returns, growth rates, ending balances, drops and chances. That holds in the app, on the website, in
+images shared from the app and in our posts and videos, <strong>whether or not it is labelled "hypothetical" or
+"backtest"</strong>. No real account earned those results. Figures about your own holdings (their value, gains and returns)
+are worked out from what you typed in and from market data, so they are only as right as those are. The faint line
+before the Start marker on a chart shows what your current holdings would have done, and is hypothetical too.</p>
 <ul>
 <li>
 <strong>Backtests are built with hindsight.</strong> They show how a set of rules <em>would have</em> done on past data. The rules,
 funds, dates and settings were chosen by someone who already knew what happened, and a rule that looks good in a
 backtest can fail from the day you start using it.</li>
 <li>
-<strong>Recession switches use dates known only afterwards.</strong> Backtests of glidepaths switch on historical recession
-dates. Those dates are published months after the fact, so a person following live signals would have switched
-later and done worse than the backtest shows.</li>
+<strong>Recession switches use dates known only afterwards.</strong> Unless you choose the 2 of 4 rule, backtests of
+glidepaths, starter glidepaths, Pro previews and comparisons such as "your best portfolio here" switch on historical
+recession dates. Those dates are published months after the fact, so a person following live signals would have
+switched later and done worse than the backtest shows.</li>
+<li>
+<strong>The 2 of 4 rule has hindsight of its own.</strong> It came out of a study that tested many signals and rules on the
+same past data its backtests cover. No period was held back to test it on afterwards: every check, including those
+on other periods and markets, used data that was already known. Its economic figures are today's versions, which can differ from what was first published
+(unemployment figures, for example, are revised). A backtest trades each switch at the close that produced the
+reading, but the reading appears only after that close, so you could act the next trading day at the earliest, at
+different prices. Waypoint began recording the rule's readings as they happened only on November 30, 2026. Its full
+definition is in the Disclaimers.</li>
+<li>
+<strong>The best of many tries looks better than it is.</strong> When Waypoint tries many mixes, rules or funds and shows the
+best (for example the Shuffler, the Leaderboard, Ideas, "Top" strategies or "your best portfolio here"), part of
+the winner's lead is luck. The more that are tried, the better the best one looks on past data, and the less that
+tells you about the future.</li>
 <li>
 <strong>Simulated history is not real history.</strong> Some price histories are modelled or stitched together from indexes
 and other funds for the years before a real fund existed.</li>
 <li>
 <strong>Costs and taxes are simplified.</strong> Fund costs, borrowing costs, trading costs and taxes are estimates. Tax figures
 apply simplified 2026 US rules to every year, may not match your situation, and are not tax advice. Unless a result
-says otherwise, tax on a final sale is not included.</li>
+says otherwise, tax on a final sale is not included. Tax-loss hints don't fully check the wash-sale rule: they don't
+look at buys in the 30 days before a sale, at your other accounts (including retirement accounts and a spouse's),
+or at Today's buy and rebalance lists, which can list the same fund. Whether a suggested swap fund is
+"substantially identical" is a judgement the IRS hasn't settled. A wash sale can cancel the tax loss.</li>
 <li>
 <strong>Forecasts are not predictions.</strong> Forecasts, goal chances and Monte Carlo ranges are statistical illustrations
 built from past returns. The future can fall outside every one of them.</li>
 <li>
 <strong>Leveraged funds carry very high risk.</strong> Leveraged funds such as 2x and 3x funds reset every day, so over longer
 periods their returns can be far from 2 or 3 times the index, and they lose value in choppy markets even when the
-index ends flat. They can lose most or all of their value quickly.</li>
+index ends flat. They can lose most or all of their value quickly. Waypoint lets you pick them, and shows results
+that use them, without warning you each time; this warning applies every time.</li>
 <li>
 <strong>Market data may be wrong.</strong> Market data comes from third parties such as Yahoo Finance and may be delayed,
 incomplete, adjusted or wrong.</li>
@@ -101,6 +213,10 @@ and stocks that appear in Waypoint's examples, starter mixes and marketing.</p>
 without permission.</li>
 <li>
 <strong>One account per person:</strong> creating accounts automatically or in bulk is not allowed.</li>
+<li>
+<strong>Where you are:</strong> you may not use Waypoint if you are located in, or ordinarily live in, a country or region
+under comprehensive US sanctions, or if you are on a US government list of blocked or restricted persons. Waypoint
+and the data it uses are subject to US export and sanctions laws.</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">4. Licence and acceptable use</h2><a id="user-content-4-licence-and-acceptable-use" class="anchor" aria-label="Permalink: 4. Licence and acceptable use" href="#4-licence-and-acceptable-use"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use Waypoint for your own
@@ -110,13 +226,19 @@ personal, non-commercial purposes, on the terms of your plan. You may not:</p>
 <li>reverse engineer, decompile, decrypt or modify Waypoint, or try to extract its source code, except where the law
 expressly allows this despite this restriction</li>
 <li>bypass or interfere with sign-in, plan checks, the one-PC lock, update checks or other protections</li>
-<li>use Waypoint to provide paid investment advice or a commercial service to others</li>
+<li>use Waypoint to provide investment advice, money management or a commercial service to others, or to place
+orders in anyone else's account</li>
 <li>present Waypoint's hypothetical results to anyone as real, achieved or guaranteed returns</li>
 <li>use it for unlawful purposes, or send abusive, spam or misleading feedback</li>
 <li>try to disrupt or overload the account service or download page</li>
 </ul>
 <p>Waypoint and all its rights, including its code, design and name, belong to the developer. These terms don't give you
 any ownership.</p>
+<p><strong>Sharing your results.</strong> You may share images and exports of your own Waypoint results for personal,
+non-commercial purposes. Keep the text on them, don't change the figures, and don't present a backtest as money
+anyone made. A portfolio image shows your own holdings as you entered them: it isn't a result of using Waypoint and
+doesn't show what anyone else would get. Shared images carry your referral code, so if you share one publicly, or
+share your code anywhere, say clearly that you get free Pro when someone who uses it buys Pro (section 5.8).</p>
 <div class="markdown-heading"><h2 class="heading-element">5. Free and paid plans</h2><a id="user-content-5-free-and-paid-plans" class="anchor" aria-label="Permalink: 5. Free and paid plans" href="#5-free-and-paid-plans"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h3 class="heading-element">5.1 Plans</h3><a id="user-content-51-plans" class="anchor" aria-label="Permalink: 5.1 Plans" href="#51-plans"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Waypoint has a <strong>Free</strong> plan and a paid <strong>Pro</strong> plan that unlocks additional features. The Free plan needs no payment
@@ -131,8 +253,9 @@ checkout.</li>
 <li>
 <strong>Free trial:</strong> new subscribers get a <strong>7-day free trial</strong>, once per person (and per PC). A payment method is needed
 to start it. <strong>If you don't cancel before the trial ends, your subscription starts and you're charged $10, then
-$10 every month.</strong> Waypoint reminds you two days before the trial ends. Cancel during the trial and you won't be
-charged.</li>
+$10 every month.</strong> If Waypoint is running during the last two days of your trial, it shows a reminder, but don't
+rely on it: the trial's end date is always shown under Account in Waypoint. Cancel during the trial and you won't
+be charged.</li>
 <li>
 <strong>Payment provider:</strong> payments are processed by <strong>Stripe Managed Payments</strong>. Stripe, through <strong>Link</strong>, acts as the
 merchant of record, and its terms also apply to your purchase. Your card statement shows "LINK.COM*".</li>
@@ -176,15 +299,31 @@ We may change or end it if these terms are broken.</p>
 <div class="markdown-heading"><h3 class="heading-element">5.7 Changes to features</h3><a id="user-content-57-changes-to-features" class="anchor" aria-label="Permalink: 5.7 Changes to features" href="#57-changes-to-features"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>We may add, change or remove features, or move features between the Free and Pro plans. If we remove a significant
 Pro feature during a period you've paid for, you may ask for a pro-rated refund for the rest of that period.</p>
+<div class="markdown-heading"><h3 class="heading-element">5.8 Referrals</h3><a id="user-content-58-referrals" class="anchor" aria-label="Permalink: 5.8 Referrals" href="#58-referrals"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Your username is your referral code. When someone signs up with your code and later buys Pro, you get free Pro time;
+the amounts are shown under Account in Waypoint. The person you refer gets nothing for using your code.</p>
+<ul>
+<li>Rewards are free Pro time only. They have no cash value, can't be sold or transferred, and end if your account is
+closed.</li>
+<li>A reward counts once per buyer, and only for a real purchase, not a free or complimentary plan.</li>
+<li>Referring yourself, creating or using extra accounts, or misleading people to earn rewards isn't allowed, and we
+may remove rewards earned that way.</li>
+<li>If you share your code publicly, say that you get free Pro when it's used (section 4). Don't make claims about
+Waypoint or its results that these terms and the Disclaimers wouldn't back up.</li>
+<li>We may change or end the referral program at any time. Free Pro time you've already earned is kept.</li>
+</ul>
 <div class="markdown-heading"><h2 class="heading-element">6. Updates and announcements</h2><a id="user-content-6-updates-and-announcements" class="anchor" aria-label="Permalink: 6. Updates and announcements" href="#6-updates-and-announcements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Waypoint checks for updates (on GitHub) and lets you install them from inside the app. When you choose to update,
-Waypoint downloads the new installer and runs it, which closes and restarts the app; your data is kept. Some updates
+Waypoint downloads the new installer, checks it and runs it, which closes and restarts the app; your data is kept.
+If a new version keeps closing as soon as it starts, Waypoint may offer to reinstall the previous one. Some updates
 may be needed to keep using the account service or to fix security problems. We'll try to keep older versions
 working, but we can't guarantee it.</p>
 <p>Waypoint also downloads short announcements from waypointpropath.com (when it starts and about every 6 hours) and
 shows new ones once in a banner. They are plain-text notes about Waypoint, such as new features, known problems or
 service changes. Waypoint only shows announcements digitally signed by the developer. They are not advice, and they
 never replace these terms; a change to these terms is announced as described in section 15.</p>
+<p><strong>New and test features.</strong> Features described as new, coming soon, test, preview or paper, including the broker
+connection, may change or be removed at any time and may have more mistakes than the rest of Waypoint.</p>
 <div class="markdown-heading"><h2 class="heading-element">7. Artificial intelligence</h2><a id="user-content-7-artificial-intelligence" class="anchor" aria-label="Permalink: 7. Artificial intelligence" href="#7-artificial-intelligence"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Waypoint uses AI in two ways, and we want you to know about both.</p>
 <ul>
@@ -194,8 +333,11 @@ with your own key), the AI news scans and the AI notes under headlines are produ
 written or checked by a person. When you chat with the assistant you are talking to software, not a human.</li>
 <li>
 <strong>AI output can be wrong.</strong> A model can misread a headline, get a number wrong, or state something false with
-confidence. Treat everything it writes as a starting point to check, never as advice. When you ask the assistant
-to change your portfolios or holdings, look at the result; you can undo it.</li>
+confidence, and its answers can sound sure, personal or like advice. Treat everything it writes as a starting
+point to check, never as advice. When you ask the assistant in the chat to change your portfolios, glidepaths or
+holdings, most changes are made at once. It asks first before deleting something or making many changes in one
+reply, and it offers Undo for its latest reply only until something else changes. (The "Ask AI" box in Update my
+holdings only fills in the form; nothing is saved until you press Save.) Check every change it makes.</li>
 <li>
 <strong>Behind the app.</strong> The developer uses AI tools to help write and test Waypoint's code, its website and its
 help text, and to help produce its marketing. Some videos use an AI-generated voice and AI-assisted pictures. The
@@ -207,14 +349,16 @@ you connect receives is described in the Privacy Policy.</li>
 <div class="markdown-heading"><h2 class="heading-element">8. Third-party services, data and names</h2><a id="user-content-8-third-party-services-data-and-names" class="anchor" aria-label="Permalink: 8. Third-party services, data and names" href="#8-third-party-services-data-and-names"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Waypoint relies on third-party services such as Google (sign-in, email, the account service, the optional Gemini AI),
 GitHub (downloads, updates and the waypointpropath.com website), Stripe and Link (payments), Yahoo Finance (market
-data and headlines), the Federal Reserve Bank of St. Louis (FRED, economic data), ntfy (optional phone alerts) and
-Ollama (local AI). We don't control them, and they may change, limit or stop their services. Your use of them is
+data and headlines), the Federal Reserve Bank of St. Louis (FRED, economic data), ntfy (optional phone alerts),
+Ollama (local AI), the online AI providers you connect and, once the broker connection is available, Alpaca. We don't control them, and they may change, limit or stop their services. Your use of them is
 also subject to their terms.</p>
 <ul>
 <li>
 <p><strong>FRED:</strong> This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of
-St. Louis. By using Waypoint's economic data you also agree to the
-<a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html" rel="nofollow">FRED API Terms of Use</a>.</p>
+St. Louis. By using Waypoint, you also agree to be bound by the
+<a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html" rel="nofollow">FRED® API Terms of Use</a>. Some FRED series belong to other
+organizations, for example Moody's, whose corporate bond yields are behind the 2 of 4 rule's credit measure. They
+are for your personal use only, and their sources are listed in the Disclaimers.</p>
 </li>
 <li>
 <p><strong>Names and trademarks:</strong> fund, index, company and product names (for example S&amp;P 500, Nasdaq-100, TQQQ, Yahoo
@@ -238,7 +382,9 @@ time-critical decisions.</p>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">9. Feedback</h2><a id="user-content-9-feedback" class="anchor" aria-label="Permalink: 9. Feedback" href="#9-feedback"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>If you send feedback, reviews or suggestions, you allow us to use them to improve Waypoint without any obligation to
-you. With your permission, we may quote reviews publicly, without your email address.</p>
+you. With your permission, we may quote reviews publicly, without your email address and without changing what they
+mean. We give nothing in return for a review. Because the feedback form's rating starts at 5 stars, we don't publish
+those ratings as a score or average.</p>
 <div class="markdown-heading"><h2 class="heading-element">10. Ending your use</h2><a id="user-content-10-ending-your-use" class="anchor" aria-label="Permalink: 10. Ending your use" href="#10-ending-your-use"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>You can stop using Waypoint and ask us to delete your account at any time. We may suspend or close accounts that
 break these terms, abuse the service, or are used to get around plan limits. If we close a paid account without the
@@ -253,7 +399,8 @@ any strategy tested in Waypoint will make money or avoid losses.</p>
 <p>To the maximum extent the law allows, the developer is <strong>not liable</strong> for any indirect, incidental, special,
 consequential or punitive damages, or for any loss of profits, investments, data or goodwill, arising from your use
 of Waypoint or reliance on its results, alerts, examples or marketing. This applies <strong>including investment or trading
-losses</strong>, missed gains, and losses caused by wrong or late data, a missed or late alert, or an AI mistake. Our total
+losses</strong>, missed gains, and losses caused by wrong or late data, a missed or late alert, an order that was sent, not
+sent, sent late, partly filled or sent in error, a sync, a tax hint, or an AI mistake. Our total
 liability for any claim relating to Waypoint is limited to the amount you paid us in the 12 months before the claim,
 or US$50 if you haven't paid anything.</p>
 <p>These limits don't apply to fraud, to harm we cause on purpose, or to anything else the law says can't be limited.
@@ -286,8 +433,10 @@ right to use your home courts where your local law says you must keep them.</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">15. Changes to these terms</h2><a id="user-content-15-changes-to-these-terms" class="anchor" aria-label="Permalink: 15. Changes to these terms" href="#15-changes-to-these-terms"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>We may update these terms. We'll change the effective date above. For significant changes, we'll tell you in the app
-or by email at least 14 days before they take effect, except where a change is required by law or fixes a security
-problem. If you don't agree, stop using Waypoint and cancel any subscription before the change takes effect.</p>
+(for example in the announcement banner) or by email at least 14 days before they take effect, except where a change
+is required by law or fixes a security problem. Terms added for a new optional feature apply to that feature from the
+day you first use it. If you don't agree, stop using Waypoint and cancel any subscription before the change takes
+effect.</p>
 <div class="markdown-heading"><h2 class="heading-element">16. General</h2><a id="user-content-16-general" class="anchor" aria-label="Permalink: 16. General" href="#16-general"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
@@ -300,6 +449,17 @@ us about Waypoint. Nothing in an advert, post, video or message changes them or 
 <li>
 <strong>Transfer:</strong> you can't transfer your account or these terms to someone else. We may transfer them with Waypoint
 itself, for example if it moves to a company the developer sets up.</li>
+<li>
+<strong>Notices:</strong> we may give you notices and other messages electronically: in the app (including the announcement
+banner), by email to your account's address, or on waypointpropath.com. You agree these meet any requirement that
+they be in writing.</li>
+<li>
+<strong>Events beyond our control:</strong> we aren't responsible for delays or failures caused by things outside our
+reasonable control, such as outages at Google, GitHub, Stripe, Yahoo, FRED, ntfy, an AI provider or your broker,
+internet or power failures, market closures or trading halts.</li>
+<li>
+<strong>Headings and summaries:</strong> headings, "short version" summaries and examples are there to help you read; the full
+text decides. "Including" means "including but not limited to".</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">17. Contact</h2><a id="user-content-17-contact" class="anchor" aria-label="Permalink: 17. Contact" href="#17-contact"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>For questions about these terms, email <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong>, send a message from <strong>Account → Feedback &amp;
