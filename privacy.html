@@ -1,22 +1,30 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Waypoint</title><link rel="icon" href="assets/favicon.png">
 <style>
-body{margin:0;font-family:"Segoe UI",Inter,system-ui,sans-serif;color:#e2e8f0;line-height:1.7;
- background:radial-gradient(900px 500px at 10% -10%,rgba(124,108,240,.2),transparent 60%),#07091a;background-attachment:fixed}
-nav{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(6,10,20,.8);border-bottom:1px solid rgba(148,163,184,.16)}
+
+:root{--page:#0c0d0f;--panel:#131518;--line:#24272c;--tx:#e7e8ea;--tx2:#a4a8af;--accent:#d9dbde}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tx);line-height:1.7;background:var(--page)}
+nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
 nav div{max-width:860px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:10px}
-nav a{color:#e2e8f0;text-decoration:none;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+nav a{color:var(--tx);text-decoration:none;font-weight:600;font-size:1.15rem;display:flex;align-items:center;gap:10px}
 nav img{width:28px;height:28px}
 main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
-h1{font-size:2.3rem;letter-spacing:-.02em;margin-bottom:4px} h2{margin-top:2.2em;font-size:1.4rem;border-top:1px solid rgba(148,163,184,.14);padding-top:1.2em}
-h3{margin-top:1.6em} p,li{color:#cbd5e1} a{color:#60a5fa} strong{color:#f1f5f9}
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.95rem} td,th{border:1px solid rgba(148,163,184,.2);padding:9px 12px;text-align:left;vertical-align:top}
-th{background:rgba(30,41,59,.7)} code{background:rgba(30,41,59,.8);padding:2px 6px;border-radius:5px;font-size:.9em}
+h1{font-size:2.3rem;letter-spacing:-.02em;margin-bottom:4px;font-weight:600} h2{margin-top:2.2em;font-size:1.4rem;border-top:1px solid var(--line);padding-top:1.2em}
+h3{margin-top:1.6em} h2,h3,h4,strong,b,th{font-weight:600} p,li{color:var(--tx2)} strong{color:var(--tx)}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px} a:hover{color:#e7e8ea}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.95rem} td,th{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:var(--tx)} code{background:var(--panel);border:1px solid var(--line);padding:2px 6px;border-radius:0;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:12px 14px;overflow-x:auto}
+pre code{border:0;padding:0}
+
 </style></head><body><nav><div><a href="index.html"><img src="assets/mark.png" alt="">Waypoint</a></div></nav>
 <main><div class="markdown-heading"><h1 class="heading-element">Waypoint Privacy Policy</h1><a id="user-content-waypoint-privacy-policy" class="anchor" aria-label="Permalink: Waypoint Privacy Policy" href="#waypoint-privacy-policy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Effective date: December 1, 2026</strong> (updated to say exactly what error reports and phone alerts can contain, and to
-add the free Gemini key, referrals, shared images, order lists and the coming broker connection. These updates
-describe what Waypoint already does; nothing new is collected. Waypoint was called Ballast before)</p>
+<p><strong>Effective date: the day this version was posted on waypointpropath.com</strong> (version of December 6, 2026, written for
+Waypoint 1.13.0. What changed: the AI assistant runs only on your own key; once a day, Waypoint sends the ticker
+symbols of the funds in your plan to that assistant for a fund check, which you can turn off; news and the assistant
+that ran on your PC are gone; phone alerts can carry fund events and automatic trading notes; and you can link an
+Alpaca paper account. Section 4 says what versions before 1.13.0 also do. Waypoint was called Ballast before)</p>
 <p>Waypoint is a portfolio tracker and backtesting app for Windows that runs on your own computer. This policy explains
 what information is collected when you use Waypoint or its website, why, who handles it, and the choices you have.
 "We", "us" and "the developer" mean the independent developer of Waypoint, who is based in California, USA, and who
@@ -24,32 +32,41 @@ decides how the information below is used. "You" means the person using Waypoint
 <p><strong>The short version:</strong> your holdings, portfolios, backtests, results and settings stay on your PC and aren't sent to
 us. To give you an account, we keep your username, email address and a few account details. When something breaks,
 Waypoint sends us a technical error report (you can turn this off), and its text can include a figure or name the
-program was working on (section 2). Payments are handled by Stripe, and if
-you connect an online AI assistant, what you send it goes to the provider you picked (section 4). Waypoint also
-downloads market data, update checks and announcements, which sends nothing about you. The broker connection is
-"Coming soon" in the current version; once it's available, if you connect your own broker account, your API keys
-stay encrypted on your PC, and your orders and balances travel only between your PC and that broker, never to us
-(section 3). We don't sell or share your information. Neither the app nor the website uses cookies, analytics, advertising pixels or any other tracking.</p>
+program was working on (section 2). Payments are handled by Stripe. If you connect an AI assistant with your own key,
+what Waypoint sends it goes to the provider you picked: your messages, what they need (which can include your
+holdings) and, once a day unless you turn it off, the ticker symbols of the funds in your plan (section 4). Waypoint
+also downloads market data, update checks and announcements; those requests carry no account details (section 3). If
+you link your own Alpaca paper account, your API keys stay encrypted on your PC, and your orders and balances travel
+only between your PC and Alpaca, never to us (section 3). We don't sell or share your information. Neither the app
+nor the website uses cookies, analytics, advertising pixels or any other tracking.</p>
 <div class="markdown-heading"><h2 class="heading-element">1. What stays on your computer</h2><a id="user-content-1-what-stays-on-your-computer" class="anchor" aria-label="Permalink: 1. What stays on your computer" href="#1-what-stays-on-your-computer"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Waypoint does its work locally. The following are stored only in your Windows user folder (<code>%APPDATA%\Ballast</code>,
 which keeps its original name so nothing is lost when you update) and are <strong>never sent to us</strong>, apart from what an
 automatic error report's text can contain (section 2):</p>
 <ul>
-<li>the holdings, share counts, prices paid, cash and accounts you type into My Dashboard</li>
+<li>the holdings, share counts, prices paid, cash and accounts you enter in Portfolios → What I hold now (My Dashboard
+in earlier versions), or that Sync copies from a linked Alpaca account</li>
 <li>your portfolios, glidepaths, goals, settings and theme</li>
 <li>backtest results, saved backtests, forecasts and logs, including the local error log (<code>errors.log</code>)</li>
 <li>daily backups of your data and any exports you make</li>
 <li>the market-data and economic-data caches</li>
 <li>your conversations with the AI assistant (see section 4)</li>
-<li>any API keys you add for Grok, Gemini, ChatGPT, Claude or Perplexity (encrypted by Windows for your user account)</li>
-<li>order lists you copy or save (as text, a CSV file or a basket file for your broker)</li>
+<li>any API keys you add for Gemini, ChatGPT, Claude or Grok (encrypted by Windows for your user account). A key saved
+by an earlier version for an assistant Waypoint no longer offers stays there too, unused</li>
+<li>order lists you copy or save (as text or a CSV file)</li>
 <li>images you make to share (saved or copied on your PC; Waypoint uploads nothing). They show your username, which is
 your referral code</li>
-<li>once the broker connection is available, if you connect a broker account: its API keys (encrypted the same way),
-the last four digits of its account number, the record of orders Waypoint sent, and the activity log of what
-automatic placing did</li>
-<li>announcements already downloaded, and which ones you've dismissed</li>
+<li>if you link an Alpaca account: its API keys (encrypted the same way), the last four digits of its account number,
+the record of orders Waypoint sent, the activity log of what automatic trading did, and a sealed record of the plan
+you confirmed for automatic trading</li>
+<li>if you set up authenticator codes: the secret and a second key (both encrypted by Windows), your unused backup codes
+(as scrambled values), which code was used last and the times of recent wrong codes, in one file. The secret is
+shown once, as a QR code and a key for your authenticator app to read, and otherwise stays on your PC. It is never
+sent to us</li>
+<li>announcements already downloaded, the notices in your mailbox, and which ones you've dismissed</li>
 </ul>
+<p>The opening screen (from 1.13.0) plays a video and sounds stored in Waypoint's own install folder. Nothing is
+collected or sent to play it, and whether you turned it or its sounds off is saved only on your PC.</p>
 <p>Uninstalling Waypoint keeps this folder so you don't lose your work. Delete the folder yourself to remove it.</p>
 <div class="markdown-heading"><h2 class="heading-element">2. What we collect</h2><a id="user-content-2-what-we-collect" class="anchor" aria-label="Permalink: 2. What we collect" href="#2-what-we-collect"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>When you create an account and use Waypoint, we store:</p>
@@ -147,34 +164,38 @@ the app's version. No account information is sent.</p>
 </li>
 <li>
 <p><strong>Announcements (waypointpropath.com):</strong> when it starts and about every 6 hours, Waypoint downloads a small file of
-announcements from waypointpropath.com (hosted on GitHub Pages) and shows new ones in a banner. This is a plain
-download: nothing about you, your account or your data is sent, though the website host can see your IP address.
+announcements from waypointpropath.com (hosted on GitHub Pages) and posts new ones in the mailbox at the top of the
+app. This is a plain download: nothing about you, your account or your data is sent, though the website host can
+see your IP address.
 The file and the notes you've dismissed are kept on your PC.</p>
 </li>
 <li>
-<p><strong>Yahoo Finance (market data):</strong> prices, dividends, fund details and news headlines are downloaded <strong>directly from
-your computer</strong>, not through us. Yahoo can see your IP address and which tickers are requested, under Yahoo's own
-terms. This includes the tickers in your holdings.</p>
+<p><strong>Yahoo Finance (market data):</strong> prices, dividends, splits, earnings dates, fund details and market lists are
+downloaded <strong>directly from your computer</strong>, not through us. Yahoo can see your IP address, which tickers are
+requested and the names you type to look up a fund, under Yahoo's own terms. This includes the tickers in your
+holdings.</p>
 </li>
 <li>
-<p><strong>Federal Reserve Bank of St. Louis (FRED):</strong> economic indicators (for example on the Recession risk page and for
-inflation) come from FRED, either through our account service, which fetches them and sends nothing about you,
+<p><strong>Federal Reserve Bank of St. Louis (FRED):</strong> economic indicators (for example on the Recession risk page, for
+the 2 of 4 rule and for inflation) come from FRED, either through our account service, which fetches them and sends nothing about you,
 or directly from your computer. FRED sees an IP address and which public indicators are requested, nothing about
 you.</p>
 </li>
 <li>
 <p><strong>ntfy (optional phone alerts, Pro):</strong> if you turn on phone notifications, Waypoint sends your alerts and
 notifications to the free ntfy service (ntfy.sh) under a private random topic, and the ntfy app on your phone shows
-them. They can include Today's buy (for example "Buy 2 VOO (about $1,000)") and the amount to invest, price moves,
-dip and switch alerts, the recession reading, headlines about something you hold, trial reminders and, if you turn
-on the weekly summary, your portfolio's value or the week's change in dollars and percent. They don't include your
-name, email address, passwords or keys. Alerts about automatic placing, once it is available, say only how many
-orders were sent or that something needs a look. The ntfy service and anyone who knows your topic can read them, so
-keep the topic private. Turn this off at any time where you set it up.</p>
-</li>
-<li>
-<p><strong>Ollama:</strong> if you set up Waypoint Agent, your computer downloads the free Ollama engine and the AI model from
-Ollama's servers once. After that the assistant runs offline on your PC.</p>
+them. Alerts made while Waypoint is still checking your plan at start-up are held, and dropped if your plan no
+longer includes phone alerts. They can include Today's buy (for example "Your plan's list: 2 VOO (about $1,000)";
+"Buy 2 VOO" in versions before 1.13.0) and the amount to invest, dip and switch
+alerts, the recession reading, fund events (a split, a fund whose prices stopped, or a change your AI found; these
+name the fund's ticker, not your accounts), rebalance reminders, dividend and earnings dates, your goal chance,
+milestones (the round value your portfolio just passed), trial reminders and, if you turn on the weekly summary, your
+portfolio's value or the week's change in dollars and percent. Some name the account they are about, by the name you
+gave it. Apart from an account name you typed, they don't include your name, email address, passwords or keys.
+Alerts about automatic trading use fixed words: how many paper orders were sent, that an order failed, that a switch
+didn't finish or that automatic trading is paused. They don't name the account or show an amount. The ntfy service
+and anyone who knows your topic can read them, so keep the topic private. Turn this off at any time on the phone
+notifications screen, which opens from the mailbox.</p>
 </li>
 <li>
 <p><strong>Stripe and Link (payments):</strong> Waypoint Pro is sold through <strong>Stripe Managed Payments</strong>, with Stripe (shown to you
@@ -187,13 +208,13 @@ the email used at checkout and a customer ID. Waypoint's checkout carries your a
 matched to your account.</p>
 </li>
 <li>
-<p><strong>Your broker, only if you connect one (coming soon; Alpaca first):</strong> in the current version Waypoint doesn't
-connect to any broker. Once you can and do connect one, Waypoint on your PC talks to the broker directly,
-using API keys you created there. It reads your account status, cash and positions and sends the orders you
-instruct. None of this passes through us, and we never receive your keys, balances, positions or orders, apart
-from a broker's message quoted in an error report (section 2). The broker
-handles that information under its own privacy policy, and can see your IP address. Deleting the keys in Settings,
-or revoking them at the broker, ends the connection.</p>
+<p><strong>Alpaca, only if you link an account (paper trading only in this version):</strong> Waypoint on your PC talks to Alpaca
+directly, using API keys you created there. It reads the account's status, the last four digits of its number, its
+cash and positions, the market's opening hours and fund details. With Pro or the trial, it sends the orders your
+plan works out to, and it cancels orders it sent that haven't filled if you ask it to. None of this passes through
+us, and we never receive your keys, balances, positions or orders, apart from a broker's message quoted in an error
+report (section 2). Alpaca handles that information under its own privacy policy, and can see your IP address.
+Deleting the keys in Waypoint's broker settings, or revoking them at Alpaca, ends the connection.</p>
 </li>
 </ul>
 <p>Google, GitHub and these providers may log technical information such as IP addresses when your computer
@@ -219,39 +240,58 @@ accounts.</li>
 </li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">4. How AI is used</h2><a id="user-content-4-how-ai-is-used" class="anchor" aria-label="Permalink: 4. How AI is used" href="#4-how-ai-is-used"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Inside the app.</strong> The AI assistant, AI news scans and AI notes under headlines are written by AI language models,
-not by a person, and can be wrong. You choose which assistant to use:</p>
+<p><strong>Inside the app.</strong> The AI assistant's answers, and the fund changes the daily fund check finds, are written by AI
+language models, not by a person, and can be wrong. Waypoint has no AI of its own: both run only when you connect an
+assistant with <strong>your own</strong> API key, and you choose which one:</p>
 <ul>
 <li>
-<strong>Waypoint Agent (default):</strong> runs entirely on your PC through Ollama. Your messages never leave your computer.</li>
+<strong>Gemini, ChatGPT, Claude or Grok (optional):</strong> if you connect one with <strong>your own</strong> API key, what you send goes to
+the provider <strong>you pick</strong> (<strong>Google</strong>, <strong>OpenAI</strong>, <strong>Anthropic</strong> or <strong>xAI</strong>) under its API terms, and any charge for
+it goes to your own account with them. On the Free plan that is your messages and a summary of your latest backtest. With Pro,
+it is also your portfolios and glidepaths and your holdings (each account's name, ticker symbols, share counts,
+purchase dates and prices, cash and current dollar values), so the assistant can answer about them and make the
+changes you ask for. With Pro, when your glidepath's live switch rule is the 2 of 4 rule, each message also sends
+the rule's latest reading: the rule in words, its call (Type A or Type B), which of its warnings are on, whether
+the 10-year yield check is holding it in Type A, and the 10-year Treasury yield with its date and its change over
+63 trading days. That reading is public market and Federal Reserve data; it tells the provider only that the 2 of 4
+rule is your live switch rule. Your Waypoint username, email address and sign-in details are never sent.</li>
 <li>
-<strong>Grok, Gemini, ChatGPT, Claude or Perplexity (optional):</strong> if you connect one with <strong>your own</strong> API key, what you
-send goes to the provider <strong>you pick</strong> (<strong>xAI</strong>, <strong>Google</strong>, <strong>OpenAI</strong>, <strong>Anthropic</strong> or <strong>Perplexity</strong>) under its
-API terms, and is billed to your own account with them. On the Free plan that is your messages and a summary of
-your latest backtest. With Pro, it is also your portfolios and glidepaths and the holdings in My Dashboard (ticker
-symbols, share counts, purchase dates and prices, cash and current dollar values), so the assistant can answer
-about them and make the changes you ask for. Your name, email and account details are never sent.</li>
+<strong>The daily fund check (on unless you turn it off):</strong> once you have saved a key, Waypoint asks the assistant you
+picked, once a day (around 6 pm New York time, or at the first start after it), to search the web for closures,
+mergers, ticker changes and other changes to the funds in your plan. Only <strong>the ticker symbols</strong> of the funds in
+your Type A and Type B portfolios and your holdings, and the date, are sent: never share counts, amounts, names or
+account details. If a try fails, Waypoint tries again an hour later, at most 3 tries a day; each try uses your key
+like any other request. The assistant searches with its own web search (with Gemini, that is Google Search), and
+each provider keeps what it receives under its own terms: Google's, for example, say it keeps requests that use its
+search, and the answers, for 30 days and may use them for debugging and testing. What it finds is posted in the
+mailbox and, with Pro, on your phone if phone notifications are on. Turn it off with <strong>Check my funds with my AI</strong>
+on the AI assistant page.</li>
 <li>
-<strong>News scans (optional):</strong> with one of those assistants connected, Waypoint asks it on a schedule (for example every
-two hours while the market is open) to search the news about <strong>the ticker symbols you hold</strong>. Only the symbols are
-sent (and the funds in your defensive Type B portfolio), never share counts, amounts or account details. You can
-turn news scans off where you set them up.</li>
-<li>
-<strong>AI notes under headlines (optional, Pro):</strong> to explain why a headline matters to you, Waypoint sends the
-headlines and, for each holding they mention, its ticker, its share of your portfolio (as a %), your gain or loss
-versus what you paid (as a %), and how many purchases you've made since when. No dollar amounts or account details
-are sent. If you have a Gemini key it is used for this; otherwise the assistant you picked.</li>
-<li>
-<strong>Updating your holdings in your own words (optional):</strong> when you ask an assistant to update My Dashboard (for example
-"I still have my Apple, but 20% is now AMD"), Waypoint sends it your message and your current holdings in that account:
-ticker symbols, share counts and their dollar values, so it can work out the change. With Waypoint Agent this stays on
-your PC. Nothing else from your account is sent, and nothing is saved until you confirm.</li>
+<strong>The Ask AI box in What I hold now (optional, any plan):</strong> when you describe a change there (for example "I still
+have my Apple, but 20% is now AMD"), Waypoint sends your message and that account's current holdings to the
+assistant you picked: ticker symbols, share counts, their dollar values and the account's cash, so it can work out
+the change. Nothing else from your account is sent. The box only fills in the form, and nothing is saved until you
+press Save.</li>
 </ul>
 <p>Some free tiers let the provider use your content to improve its products. <strong>Gemini's free key, which Waypoint
-suggests as the easiest way to start, is one of them:</strong> Google's terms for it allow Google to use what you send and
-the answers to improve its products, and to have people review them. With Pro, what you send includes your holdings
-(above). If you don't want that, use Waypoint Agent or a paid key. Apart from the cases above, your holdings and
-account details are not sent. Don't type private information into the chat.</p>
+points out as the free way to start, is one of them:</strong> Google's terms for it allow Google to use what you send and
+the answers to improve its products, and to have people review them. Waypoint says so in a note under Gemini when you
+set up the assistant, and on the AI assistant page while Gemini is picked. Google's terms also ask you not to send
+sensitive, confidential or personal information on a free key, and what you send can include your holdings: in the
+chat with Pro, and on any plan through the Ask AI box (above). If you don't want Google to use what you send, use a
+paid key (Google counts a key as paid when its Google Cloud project has an active billing account). For people in the
+European Economic Area, Switzerland and the UK, Google's terms say its paid-key data terms apply to free use too.
+OpenAI, Anthropic and xAI say that, by default, they don't train their models on what their API receives. Providers
+change their terms, so check your provider's current ones. Apart from the cases above, your holdings and account
+details are not sent. Don't type private information into the chat.</p>
+<p><strong>If you use a version before 1.13.0.</strong> Earlier versions also offer Waypoint Agent, an assistant that runs on your PC
+(setting it up downloads the free Ollama engine and an AI model from Ollama's servers), and Perplexity as an online
+assistant. They download news headlines from Yahoo Finance and show announcements in a banner. With an online
+assistant connected, their news scans send it the ticker symbols you hold (and the funds in your Type B portfolio) on
+a schedule, and with Pro their AI notes under headlines send it the headlines and, for each holding they mention, its
+ticker, its share of your portfolio, your gain or loss as a percentage and how many purchases you've made since when.
+Their phone alerts can also include price moves and headlines about something you hold. Updating to the current
+version ends all of this. A Perplexity key you saved stays in the encrypted file, unused.</p>
 <p><strong>We don't train AI on your data.</strong> We don't receive your holdings, portfolios or chats, apart from what an error
 report's text can contain (section 2), and we never use any of that, or your account information, to train a model.</p>
 <p><strong>Behind the app.</strong> The developer uses AI tools (such as Anthropic's Claude) to help write and test Waypoint and its
@@ -311,7 +351,8 @@ where the law requires it.</li>
 <li>
 <strong>Object to</strong> or <strong>limit</strong> how we use it, where the law gives you that right</li>
 <li>
-<strong>Turn off</strong> automatic error reports in Settings, and choose not to connect any online AI assistant</li>
+<strong>Turn off</strong> automatic error reports in Settings, choose not to connect any online AI assistant, and turn off the
+daily fund check (<strong>Check my funds with my AI</strong> on the AI assistant page)</li>
 </ul>
 <p>To ask for any of these, email <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong>, use <strong>Account → Feedback &amp; reviews</strong> in Waypoint with the
 type "Question", or reply to any email from Waypoint. We may need to confirm that the request comes from the account
