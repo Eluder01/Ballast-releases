@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waypoint — Are you on track? Projections, backtests and live portfolio tracking</title>
 <meta name="description" content="Waypoint tracks what you own, projects where it is heading and lets you test any change first, from a new fund to a growth-and-defensive strategy backtested to 1985. Free for Windows.">
+<meta name="color-scheme" content="dark">
 <meta property="og:title" content="Waypoint — are you actually on track?">
-<meta property="og:description" content="Projections, what-if trades, backtests to 1985 and a growth-and-defensive strategy, on top of live portfolio tracking. Free for Windows.">
+<meta property="og:description" content="Projections, backtests to 1985 and a growth-and-defensive strategy, on top of live portfolio tracking. Free for Windows.">
 <link rel="canonical" href="https://waypointpropath.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://waypointpropath.com/">
@@ -16,563 +17,688 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Waypoint — are you actually on track?">
-<meta name="twitter:description" content="Live portfolio tracking, projections, what-if trades and backtests to 1985. Free for Windows.">
+<meta name="twitter:description" content="Live portfolio tracking, projections and backtests to 1985. Free for Windows.">
 <meta name="twitter:image" content="https://waypointpropath.com/assets/share_card.png">
 <link rel="icon" href="assets/favicon.png">
 <style>
+/* Graphite, copied from ballast_ui/theme.py: flat and square, colour only on gains and losses */
 :root{
-  --bg:#07091a; --bg2:#0d1026; --panel:rgba(21,18,58,.55); --line:rgba(175,169,236,.16); --text:#eef0ff; --muted:#a5a9c8;
-  --dim:#6b7095; --a:#5DCAA5; --b:#AFA9EC; --blue:#7cb4ff; --amber:#fbbf24; --red:#f87171;
-  --grad:linear-gradient(90deg,#5DCAA5,#AFA9EC); --btn:linear-gradient(90deg,#14b886,#7c6cf0);
-  --r:18px; --max:1200px;
+  color-scheme:dark;
+  --bg:#0c0d0f; --panel:#131518; --raised:#1a1d21; --raised2:#22262b;
+  --line:#24272c; --line2:#33373e;
+  --tx:#e7e8ea; --tx2:#a4a8af; --tx3:#6d727a; --tx3b:#888e98; --h:#f4f5f6;
+  --a1:#d9dbde; --a1h:#f3f5f8; --on-a1:#0c0d0f;
+  --gain:#4fb286; --loss:#e0605a; --warn:#fbbf24;
+  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --light:"Segoe UI Light","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --side:220px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:var(--text);line-height:1.6;
-  background:radial-gradient(1100px 650px at 8% -12%,rgba(93,202,165,.16),transparent 60%),
-             radial-gradient(1000px 620px at 100% 0%,rgba(124,108,240,.22),transparent 60%),var(--bg);
-  background-attachment:fixed;-webkit-font-smoothing:antialiased}
-a{color:var(--blue);text-decoration:none}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,26,.74);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:66px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:var(--text)}
-.logo img{width:32px;height:32px}
-nav .links{display:flex;gap:22px;margin-left:auto}
-nav .links a{color:var(--muted);font-size:.95rem}
-nav .links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:12px;font-weight:650;
-  background:var(--btn);color:#fff;box-shadow:0 10px 30px rgba(93,202,165,.25);transition:transform .15s,filter .15s;border:0;cursor:pointer}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.ghost{background:rgba(21,18,58,.6);box-shadow:none;border:1px solid var(--line);color:var(--text)}
-.btn.pro{background:linear-gradient(90deg,#7c6cf0,#a78bfa);box-shadow:0 10px 30px rgba(124,108,240,.3)}
-.btn.sm{padding:9px 16px;font-size:.92rem}
-.btn svg{width:18px;height:18px}
-.hero{padding:80px 0 30px;text-align:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
-  background:rgba(21,18,58,.6);color:var(--muted);font-size:.88rem;margin-bottom:22px}
-.pill b{color:var(--a);font-weight:650}
-h1{font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.07;letter-spacing:-.025em;font-weight:800;max-width:980px;margin:0 auto}
-.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:780px;margin:22px auto 32px}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.fine{color:var(--dim);font-size:.88rem;margin-top:16px}
-.shot{margin:52px auto 0;border-radius:18px;border:1px solid rgba(175,169,236,.24);overflow:hidden;
-  box-shadow:0 40px 120px rgba(124,108,240,.22),0 10px 40px rgba(0,0,0,.6);background:var(--bg2)}
-.shot .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:rgba(13,16,38,.95);border-bottom:1px solid var(--line)}
-.shot .bar i{width:11px;height:11px;border-radius:50%;background:#2c2f55}
-.shot .bar span{margin-left:10px;color:var(--dim);font-size:.8rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px 0 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:center;backdrop-filter:blur(10px)}
-.stat .n{font-size:2rem;font-weight:800;letter-spacing:-.02em}
-.stat .l{color:var(--muted);font-size:.9rem;margin-top:4px}
-section{padding:100px 0 0}
-.eyebrow{color:var(--a);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
-.eyebrow.pro{color:var(--b)}
-h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub{color:var(--muted);font-size:1.1rem;max-width:740px}
-.center{text-align:center}.center .sub{margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;backdrop-filter:blur(10px);transition:border-color .2s,transform .2s}
-.card:hover{border-color:rgba(175,169,236,.45);transform:translateY(-3px)}
-.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
-  background:rgba(93,202,165,.12);border:1px solid rgba(93,202,165,.3);color:var(--a)}
-.ic.p{background:rgba(175,169,236,.12);border-color:rgba(175,169,236,.3);color:var(--b)}
-.ic svg{width:22px;height:22px}
-.card h3{font-size:1.12rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.card p{color:var(--muted);font-size:.96rem}
-.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;
-  background:rgba(93,202,165,.15);color:var(--a)}
-.tag.p{background:rgba(175,169,236,.16);color:var(--b)}
-.row{display:grid;grid-template-columns:1fr 1.3fr;gap:52px;align-items:center;margin-top:84px}
-.row.rev{grid-template-columns:1.3fr 1fr}
-.row.rev .txt{order:2}
-.imgbox{border-radius:var(--r);overflow:hidden;border:1px solid rgba(175,169,236,.22);box-shadow:0 24px 70px rgba(0,0,0,.5);background:var(--bg2)}
-.imgpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.row h3{font-size:1.7rem;letter-spacing:-.01em;margin:8px 0 12px;line-height:1.2}
-.row p{color:var(--muted);margin-bottom:14px}
-ul.check{list-style:none;margin-top:6px}
-ul.check li{padding-left:28px;position:relative;margin:9px 0;color:var(--text)}
-ul.check li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;
-  background:rgba(93,202,165,.18) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.5l2.5 2.5L12 5.5' stroke='%235DCAA5' stroke-width='2' fill='none' stroke-linecap='round'/></svg>") center/12px no-repeat}
-.inline-cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
-.band{margin-top:90px;padding:40px 36px;border-radius:24px;border:1px solid rgba(175,169,236,.24);display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  background:radial-gradient(500px 220px at 0% 0%,rgba(93,202,165,.18),transparent 70%),radial-gradient(500px 220px at 100% 100%,rgba(124,108,240,.22),transparent 70%),rgba(13,16,38,.8)}
-.band h3{font-size:1.6rem;line-height:1.2;max-width:640px}
-.band p{color:var(--muted);margin-top:6px}
-.acc{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin-top:44px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;backdrop-filter:blur(10px)}
-.panel h4{font-size:1.05rem;margin-bottom:4px}
-.panel .cap{color:var(--dim);font-size:.86rem;margin-bottom:14px}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);font-weight:600;font-size:.85rem}
-td.good{color:var(--a);font-weight:650}
-.legend{display:flex;gap:18px;font-size:.85rem;color:var(--muted);margin-top:8px}
-.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;margin:44px auto 0}
-.plan{padding:32px}
-.plan .price{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 4px}
-.plan .price small{font-size:1rem;color:var(--muted);font-weight:500}
-.plan.hl{border-color:rgba(175,169,236,.55);box-shadow:0 0 0 1px rgba(175,169,236,.25),0 30px 80px rgba(124,108,240,.22)}
-.plan .btn{width:100%;justify-content:center;margin-top:22px}
-.compare{max-width:960px;margin:28px auto 0}
-.compare td,.compare th{text-align:center}.compare td:first-child,.compare th:first-child{text-align:left}
-.yes{color:var(--a);font-weight:700}.no{color:var(--dim)}
-.faq{max-width:860px;margin:40px auto 0}
-details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:0 22px}
-summary{cursor:pointer;padding:18px 0;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:16px}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--tx);font-family:var(--font);font-size:14px;line-height:1.5;overflow-x:hidden}
+b,strong{font-weight:600}
+a{color:var(--a1)}
+img{max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-60px;z-index:200;background:var(--a1);color:var(--on-a1);padding:10px 14px;border-radius:2px;font-weight:600;text-decoration:none}
+.skip:focus{top:8px}
+
+/* icons: the app's 24x24 line icons */
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* sidebar (#Sidebar, #Brand, #Version, the Nav rows) */
+.side{position:fixed;z-index:80;left:0;top:0;bottom:0;width:var(--side);background:var(--panel);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;overflow-y:auto}
+.brandrow{display:flex;align-items:center;gap:8px;padding:16px 14px 0 16px;flex:none}
+.brandrow .mark{width:32px;height:32px;flex:none}
+.brandtxt{display:flex;flex-direction:column;min-width:0}
+.brand{font-size:22.6px;line-height:1.15;font-weight:600;color:var(--tx);padding:2px 0 0}
+.ver{color:var(--tx3b);font-size:12px;white-space:nowrap}
+.menubtn{display:none}
+.navwrap{display:flex;flex-direction:column;flex:1;padding:16px 0 12px}
+/* NavDelegate: rows 27 px (H), icon 16 px at PAD 14, text after a 10 px gap, headings 24 px (H_HEAD) */
+.nav a{position:relative;display:flex;align-items:center;gap:10px;height:27px;padding:0 14px;color:var(--tx2);text-decoration:none;font-size:13.33px}
+.nav a .i{color:var(--tx3)}
+.nav a:hover{background:var(--raised);color:var(--tx)}
+.nav a:hover .i{color:var(--tx2)}
+.nav a[aria-current]{background:var(--raised2);color:var(--tx)}
+.nav a[aria-current] .i{color:var(--tx)}
+.nav a[aria-current]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--tx)}
+.nav a:focus-visible{outline-offset:-2px}
+.nav{display:flex;flex-direction:column;flex:1 0 auto}
+.grp{display:flex;align-items:flex-end;height:24px;padding:0 16px 3px;color:var(--tx3b);font-size:12px;line-height:1.2}
+.nav-bottom{margin-top:auto;padding-top:10px}
+.dlwrap{padding:10px 14px 0}
+
+/* buttons: 2px corners, Primary is the light accent fill */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:7px 14px;background:var(--raised);color:var(--tx);
+  border:1px solid var(--line2);border-radius:2px;font:inherit;font-size:13.5px;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--tx3);background:var(--raised2)}
+.btn:active{background:var(--line2)}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--on-a1);font-weight:600;padding:8px 18px}
+.btn.primary:hover{background:var(--a1h);border-color:var(--a1h)}
+.btn.block{display:flex;width:100%}
+.btn:disabled{color:var(--tx3b);border-color:var(--line);background:transparent;cursor:default}
+.btn.primary:disabled,.btn.primary:disabled:hover{background:var(--line2);border-color:var(--line2);color:var(--tx3b)}
+.btn.sm{min-height:32px;padding:5px 12px}
+
+/* tags: square, monochrome (TagA filled, TagB outlined) */
+.tag{display:inline-block;padding:1px 7px;border-radius:2px;border:1px solid var(--a1);background:var(--a1);color:var(--on-a1);font-size:11px;font-weight:600;line-height:1.5;vertical-align:middle}
+.tag.o{background:transparent;border-color:var(--tx3);color:var(--tx2)}
+.kick,.pill{display:inline-block;margin-bottom:10px;padding:0 6px;border:1px solid var(--tx3);color:var(--tx2);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.7}
+
+/* main column */
+.main{margin-left:var(--side);padding:32px 28px 0;min-width:0}
+.main:focus{outline:none}
+.page{max-width:1180px;margin:0 auto}
+section{scroll-margin-top:12px;padding:44px 0 8px;border-top:1px solid var(--line)}
+section.first{border-top:0;padding-top:0}
+h1,h2{font-size:25.3px;line-height:1.25;font-weight:600;color:var(--h)}
+h3{font-size:17.3px;line-height:1.3;font-weight:600;color:var(--tx)}
+.sub{color:var(--tx2);margin-top:8px;max-width:78ch;font-size:14.5px}
+.dim,.muted{color:var(--tx3b);font-size:12px}
+.card h4 .muted{color:var(--tx3b)}
+.fine{color:var(--tx3b);font-size:12px;margin-top:12px;max-width:90ch}
+p{margin-top:10px;max-width:78ch;color:var(--tx2)}
+.pagehead{margin-bottom:22px}
+
+/* cards (DashCard, DashHero, CardTitle, BigNum, MidNum) */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:18px 20px;min-width:0}
+.card.hero{background:var(--raised);border-color:var(--line2)}
+.card h3.ct{font-size:16px;font-weight:600}
+.card h4{font-size:16px;font-weight:600;color:var(--tx);margin-bottom:8px}
+.big,.stat .n,.plan .price .big{font-family:var(--light);font-size:32px;font-weight:300;color:var(--h);line-height:1.1}
+.grid{display:grid;gap:12px;margin-top:22px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:30px}
+.row>*,.grid>*{min-width:0}
+.card p{font-size:13.5px;color:var(--tx2);margin-top:6px}
+.card .ic{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.card .ic .i{width:18px;height:18px;color:var(--tx2)}
+.card .ic h3{font-size:16px}
+.card>table,.starter table,.acc table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.card>table th,.card>table td,.starter th,.starter td,.acc th,.acc td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;color:var(--tx)}
+.card>table th:first-child,.card>table td:first-child,.starter th:first-child,.starter td:first-child,.acc th:first-child,.acc td:first-child{text-align:left;padding-left:0}
+.card>table th,.starter th,.acc th{color:var(--tx2);font-weight:600;font-size:12.5px}
+td.good{color:var(--gain);font-weight:600}
+
+/* lists */
+ul.check{list-style:none;margin-top:12px}
+ul.check li{position:relative;padding-left:18px;margin:6px 0;color:var(--tx2);font-size:13.5px}
+ul.check li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;background:var(--tx3)}
+ol.steps{list-style:none;counter-reset:st;margin-top:12px}
+ol.steps li{counter-increment:st;position:relative;padding-left:40px;margin:12px 0;color:var(--tx2);font-size:13.5px}
+ol.steps li b{color:var(--tx)}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;background:var(--raised2);border:1px solid var(--line2);border-radius:2px;
+  color:var(--tx);font-weight:600;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* screenshots in a 1px frame, each results or dashboard picture with one caption line */
+.frame{border:1px solid var(--line2);background:var(--panel);overflow:hidden;margin:0}
+.frame img{display:block;width:100%;height:auto}
+.frame.bare{border:0;background:transparent}
+.frame figcaption{margin:0;padding:8px 12px 10px;border-top:1px solid var(--line);max-width:none}
+.frame img[src]{cursor:zoom-in}
+.scrollwin figcaption{text-align:left}
+
+/* stats */
+.stat .n{display:block}
+.stat .l{display:block;margin-top:6px;font-size:12.5px;color:var(--tx3b)}
+
+/* hero */
+.hero h1{max-width:48ch}
+.hero .sub{max-width:80ch}
+.firstview{margin-top:22px}
+
+/* example dashboard cards: DashCard in its tile form (dash.py): the content first, then the label row in small dim
+   capitals with the card's buttons at the right; folding leaves only the label row on a thin line */
+.tile{display:flex;flex-direction:column;gap:8px;padding:14px 12px 12px}
+.tile>.tb{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tile>.tb>*{margin:0;max-width:none}
+.tile .fl{display:none;height:1px;background:var(--line)}
+.tl{display:flex;align-items:center;gap:2px;min-height:24px}
+.tl .lab{flex:1 1 auto;min-width:0;font-size:10.67px;line-height:1.3;letter-spacing:1.1px;text-transform:uppercase;color:var(--tx3b)}
+.ca{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;padding:0;background:transparent;border:0;border-radius:2px;color:var(--tx2);cursor:pointer}
+.ca:hover{color:var(--tx)}
+.ca .i{width:16px;height:16px}
+.tile.folded{align-self:start}
+.tile.folded>.tb{display:none}
+.tile.folded .fl{display:block}
+.tx2{color:var(--tx2)}
+.tile p{font-size:13.33px}
+.tile p.dim{font-size:12px;color:var(--tx3b)}
+
+/* the dashboard in first view B: Today's buy, the Calendar and Rebalance day */
+.dash{display:grid;align-items:start;gap:12px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"buy cal" "buy reb"}
+.d-buy{grid-area:buy}.d-cal{grid-area:cal}.d-reb{grid-area:reb}
+
+/* Today's buy (show_today: the amount at 15pt semibold, then the buy rows, grey notes, the buttons, the streak) */
+.amtrow{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.amt{font-size:20px;line-height:1.2;font-weight:600;color:var(--tx)}
+.amtrow .tag{margin-left:auto;align-self:center}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.33px}
+table.tbl td{padding:3px 0;color:var(--tx)}
+table.tbl td.act{font-weight:600;width:44px;color:#4fb286}table.tbl td.act.sell{color:#e0605a}
+table.tbl td.r{text-align:right;color:var(--tx2)}
+.bought{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* phone alerts */
+.phone{display:flex;flex-direction:column;gap:8px}
+.note{padding:10px 12px;background:var(--panel);border:1px solid var(--line)}
+.note b{display:block;color:var(--tx);font-size:13.5px}
+.note span{display:block;color:var(--tx2);font-size:13px;margin-top:2px}
+
+/* Rebalance day under Graphite: a plain countdown in the text colour (no clock) */
+.cdwrap{display:flex;flex-direction:column;gap:2px}
+.cdl{color:var(--tx);line-height:1.35}
+.cdl .cdd,.cdl .tdy{font-family:var(--light);font-size:26.67px;font-weight:300;color:var(--tx)}
+.cdl .cdh,.cdl .cdm{font-size:17.33px;font-weight:600}
+.cdl .cds{font-size:12px;font-weight:600}
+.cdl .u{color:var(--tx2)}
+.cdl .us{font-size:10.67px}
+.cdl .tdy,.cdl.isday>span{display:none}
+.cdl.isday>.tdy{display:inline}
+
+/* Calendar (MonthCalendar: month and weekdays on top, square cells on 1 px lines, weekends darker, past days tinted by
+   the size of the move with the % in the text colour, today outlined, market holidays in words) */
+.cal .mon{height:18px;line-height:18px;text-align:center;font-size:13.33px;color:var(--tx)}
+.cal .wds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:16px}
+.cal .wds span{text-align:center;font-size:10.67px;line-height:14px;color:var(--tx2)}
+.cal .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cal .days div{position:relative;height:38px;padding:2px 0 0 6px;color:var(--tx);font-size:12px;line-height:16px;min-width:0;overflow:hidden}
+.cal .days .out{color:var(--tx3b)}
+.cal .days .now{outline:1px solid var(--tx);outline-offset:-2px}
+.cal .days .pct{position:absolute;left:6px;bottom:2px;font-size:9.33px;line-height:12px;font-weight:600;color:var(--tx)}
+.cal .days .hw{position:absolute;left:6px;bottom:2px;font-size:8.67px;line-height:12px;color:var(--tx2);white-space:nowrap}
+
+/* glidepath fork chart: static, Type A and Type B in the theme's two greys */
+.fork{display:block;width:100%;height:auto;font-family:var(--font)}
+.fork .rec{fill:rgba(255,255,255,.035);stroke:var(--line2)}
+.fork text{font-weight:600}
+.fork .road{fill:none;stroke-width:3;stroke-linecap:round}
+
+/* the Owner's mix card (the app's own words, filled from site_numbers.json) */
+.starters{margin-top:22px;max-width:820px}
+.starter{padding:20px 22px}
+.starter h4{font-size:17.3px;margin-bottom:6px}
+.starter p{color:var(--tx2);font-size:13.5px;margin:6px 0 0}
+.starter .mx-risk{color:var(--warn);font-weight:600;margin:0 0 12px}
+.starter .mix{color:var(--tx);font-size:13.5px;margin-top:4px}
+.starter .mix b{color:var(--tx2);margin-right:6px}
+.starter .mx-blurb{color:var(--tx);margin-top:14px}
+.starter .mx-line{color:var(--tx);font-weight:600;margin:16px 0 4px}
+.starter .mx-note{font-size:12.5px;margin-top:10px}
+.starter .mx-pro{color:var(--tx);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.setuprow{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}
+
+/* misc parts */
+.realbadge{display:inline-flex;align-items:center;margin-top:12px;padding:6px 12px;background:var(--panel);border:1px solid var(--line2);color:var(--tx);font-size:13px;font-weight:600}
+.band{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:30px;padding:24px 26px}
+.band p{margin-top:4px}
+.acc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin-top:22px}
+.acc svg{display:block;width:100%;height:auto}
+.acc .cap{color:var(--tx3b);font-size:12px;margin:0 0 12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:0;margin-right:6px;vertical-align:middle}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.plan .price{margin:10px 0 4px}
+.plan .price small{font-family:var(--font);font-size:13px;color:var(--tx3b);margin-left:6px}
+.plan .btn{margin-top:16px}
+.cmpwrap{margin-top:12px;overflow-x:auto;border:1px solid var(--line)}
+table.cmp{width:100%;border-collapse:collapse;background:var(--panel);font-size:13.5px}
+table.cmp th{background:var(--raised);color:var(--tx2);font-weight:600;text-align:left;padding:8px 12px;border-bottom:1px solid var(--line2)}
+table.cmp td{padding:8px 12px;border-top:1px solid var(--line);color:var(--tx2)}
+table.cmp tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+table.cmp td:first-child,table.cmp td.yes{color:var(--tx)}
+table.cmp .no{color:var(--tx3b)}
+
+/* questions: flat rows, a drawn chevron */
+.faq{margin-top:12px;max-width:860px}
+details{background:var(--panel);border:1px solid var(--line);margin:8px 0;padding:0 16px}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;color:var(--tx);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--muted);font-size:1.3rem;line-height:1}
-details[open] summary:after{content:"–"}
-details p{color:var(--muted);padding:0 0 18px}
-.final{margin:110px 0 0;padding:64px 32px;text-align:center;border-radius:24px;border:1px solid rgba(175,169,236,.22);
-  background:radial-gradient(600px 300px at 50% 0%,rgba(124,108,240,.28),transparent 70%),rgba(13,16,38,.75)}
-.final img{width:72px;height:72px;margin:0 auto 18px}
-footer{margin-top:90px;border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);font-size:.88rem}
-footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
-footer a{color:var(--muted)}
-.disc{max-width:var(--max);margin:22px auto 0;padding:0 24px;color:var(--dim);font-size:.8rem;line-height:1.55}
-/* ---- moving parts ---- */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-.live{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;backdrop-filter:blur(10px)}
-.live h4{font-size:1.05rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.live .muted{color:var(--muted);font-size:.92rem}
-.clockrow{display:flex;gap:20px;align-items:center}
-.clock{width:96px;height:96px;flex:none;transform-origin:50% 60%}
-.clock.ring{animation:ring 2.4s infinite}
-@keyframes ring{0%,75%,100%{transform:rotate(0)}78%{transform:rotate(-12deg)}81%{transform:rotate(11deg)}84%{transform:rotate(-9deg)}
-  87%{transform:rotate(7deg)}90%{transform:rotate(-4deg)}93%{transform:rotate(2deg)}}
-.cd{font-weight:800;line-height:1.2}
-.cd .d{font-size:2.6rem}.cd .h{font-size:1.5rem}.cd .s{font-size:1rem}.cd small{color:var(--muted);font-weight:500;font-size:.9rem;margin:0 8px 0 3px}
-.buy{font-variant-numeric:tabular-nums}
-.buy .amt{font-size:2rem;font-weight:800}
-.buy table td{padding:7px 4px}
-.buy tr{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
-.buy tr.on{opacity:1;transform:none}
-.buy .why{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);
-  color:#fde68a;font-size:.86rem;opacity:0;transition:opacity .6s}
-.buy .why.on{opacity:1}
-.bought{margin-top:14px;display:flex;align-items:center;gap:14px}
-.bought .btn{padding:10px 18px;white-space:nowrap}
-.streak{color:var(--muted);font-size:.9rem}.streak b{color:var(--a)}
-.phone{position:relative;width:250px;margin:0 auto;border-radius:32px;border:2px solid rgba(175,169,236,.35);background:#05061a;padding:46px 12px 26px;
-  box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.phone:before{content:"";position:absolute;top:14px;left:50%;width:70px;height:8px;margin-left:-35px;border-radius:9px;background:#1b1d3a}
-.note{background:rgba(30,32,70,.95);border:1px solid var(--line);border-radius:16px;padding:11px 13px;font-size:.82rem;margin:8px 0;
-  opacity:0;transform:translateY(-16px) scale(.97);transition:all .6s cubic-bezier(.2,.9,.3,1.2)}
-.note.on{opacity:1;transform:none}
-.note b{display:block;font-size:.84rem}
-.note span{color:var(--muted)}
-.news{display:flex;flex-direction:column;gap:10px;min-height:330px}
-.nitem{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(13,16,38,.7);border:1px solid var(--line);
-  opacity:0;transform:translateY(-10px);transition:all .6s}
-.nitem.on{opacity:1;transform:none}
-.nitem .dot{width:9px;height:9px;border-radius:50%;margin-top:8px;flex:none}
-.nitem .t{font-weight:650;font-size:.95rem;line-height:1.35}
-.nitem .m{color:var(--dim);font-size:.8rem;margin-top:2px}
-.pin{font-size:.68rem;font-weight:800;letter-spacing:.06em;color:#fbbf24;border:1px solid rgba(251,191,36,.4);border-radius:6px;padding:1px 6px;margin-right:6px}
-.marquee{overflow:hidden;margin-top:30px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.marquee .track{display:flex;gap:44px;width:max-content;animation:scroll 38s linear infinite}
-.marquee span{color:var(--muted);font-weight:700;font-size:1.05rem;white-space:nowrap;letter-spacing:.01em}
-.marquee span i{font-style:normal;color:var(--dim);font-weight:500;margin-left:6px;font-size:.85rem}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.fork{width:100%;height:auto}
-.fork .road{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.6s ease}
-.fork.in .road{stroke-dashoffset:0}
-.fork .rec{opacity:0;transition:opacity 1s 1s}.fork.in .rec{opacity:1}
-.calmini{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:.78rem;text-align:center}
-.calmini div{border-radius:8px;padding:6px 0 4px;min-height:46px;background:rgba(13,16,38,.6)}
-.calmini .up{background:rgba(34,197,94,.22)}.calmini .dn{background:rgba(248,113,113,.2)}
-.calmini .h{color:var(--dim);background:none;min-height:auto;font-weight:600}
-.calmini em{display:block;font-style:normal;font-size:.68rem;font-weight:700}
-.calmini .hol{font-size:1.05rem;line-height:1.1}
-.realbadge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:12px;background:rgba(93,202,165,.1);
-  border:1px solid rgba(93,202,165,.35);color:var(--a);font-weight:700;font-size:.92rem;margin-top:12px}
-/* zoom a screenshot in place */
-.lightbox{position:fixed;inset:0;z-index:200;background:rgba(3,4,14,.86);backdrop-filter:blur(6px);display:flex;align-items:center;
-  justify-content:center;padding:4vh 4vw;opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
-.lightbox.on{opacity:1;pointer-events:auto}
-.lightbox img{max-width:100%;max-height:92vh;border-radius:14px;border:1px solid rgba(175,169,236,.3);box-shadow:0 40px 120px rgba(0,0,0,.7);
-  transform:scale(.94);transition:transform .25s;cursor:default}
-.lightbox.on img{transform:none}
-.lightbox .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
-  background:rgba(21,18,58,.85);color:var(--text);font-size:1.5rem;cursor:pointer;line-height:1}
-/* setup section: scrollable app window and starter chips */
-.scrollwin{margin:0;position:relative}
-.setuprow{grid-template-columns:.8fr 1.5fr;align-items:start}
-.scrollwin .view{max-height:470px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
-  scrollbar-color:rgba(175,169,236,.35) transparent}
-.scrollwin .view:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
-.scrollwin .view img{display:block;width:100%;height:auto}
-.scrollwin .fade{position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(7,9,26,0),rgba(7,9,26,.92));display:flex;align-items:flex-end;justify-content:center;
-  padding-bottom:14px;transition:opacity .3s}
-.scrollwin.end .fade{opacity:0}
-.scrollwin .hint{font-size:.8rem;font-weight:700;color:var(--text);background:rgba(21,18,58,.9);border:1px solid var(--line);
-  border-radius:999px;padding:5px 14px;display:flex;align-items:center;gap:6px}
-.scrollwin .hint svg{width:14px;height:14px}
-@media (prefers-reduced-motion:no-preference){.scrollwin .hint svg{animation:nudge 1.6s ease-in-out infinite}}
-@keyframes nudge{50%{transform:translateY(3px)}}
-ol.steps{list-style:none;counter-reset:st;margin:6px 0 14px}
-ol.steps li{counter-increment:st;position:relative;padding-left:40px;margin:12px 0;color:var(--muted)}
-ol.steps li b{color:var(--text)}
-ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;
-  background:rgba(93,202,165,.16);color:var(--a);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
-.starters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.starter{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:18px 18px 16px}
-.starter h4{font-size:1.02rem;color:var(--c);margin-bottom:6px}
-.starter p{color:var(--muted);font-size:.88rem;margin:4px 0 0}
-.starter .mix{color:var(--text);font-size:.9rem}
-@media (max-width:900px){.starters{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.starters{grid-template-columns:1fr}}
-@media (max-width:900px){
-  nav .links{display:none}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .grid{grid-template-columns:1fr 1fr}
-  .row,.row.rev,.acc,.plans,.imgpair{grid-template-columns:1fr !important}
-  .row.rev .txt{order:0}
+summary::after{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid var(--tx2);border-bottom:1.5px solid var(--tx2);transform:rotate(45deg);margin-top:-3px}
+details[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+details p{padding:0 0 14px;margin-top:0}
+.closing{margin-top:44px;padding:28px 24px;text-align:center}
+.closing img{width:56px;height:56px;margin:0 auto 12px;display:block}
+.closing .sub{margin-left:auto;margin-right:auto}
+.closing .ctas{justify-content:center}
+
+/* footer */
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px}
+footer .frow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .flogo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--tx)}
+footer .flogo .mark{width:24px;height:24px}
+footer nav{display:flex;gap:6px 22px;flex-wrap:wrap}
+footer nav a{color:var(--tx2);font-size:13px;display:inline-flex;align-items:center;min-height:32px}
+footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
+
+/* zoom a screenshot in place: flat, no blur */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(12,13,15,.96);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;border:1px solid var(--line2);cursor:default}
+.lightbox .x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line2);border-radius:2px;color:var(--tx);cursor:pointer}
+.lightbox .x .i{width:20px;height:20px}
+.toast{position:fixed;left:16px;right:16px;bottom:20px;z-index:99;padding:14px 18px;background:var(--raised);border:1px solid var(--line2);color:var(--tx);font-size:14px}
+
+@media (max-width:1180px){
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row,.setuprow,.acc{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:600px){.grid{grid-template-columns:1fr}}
+/* phones and narrow windows: the sidebar becomes a top bar with a menu panel */
+@media (max-width:899px){
+  .side{left:0;right:0;bottom:auto;width:auto;height:56px;overflow:hidden;border-right:0;border-bottom:1px solid var(--line);flex-direction:column}
+  .side.open{bottom:0;height:auto;overflow-y:auto}
+  .brandrow{height:56px;padding:0 8px 0 16px;gap:10px}
+  .brandrow .mark{width:28px;height:28px}
+  .brandtxt{flex:1}
+  .brand{font-size:20px;padding:0}
+  .ver{display:none}
+  .menubtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:transparent;border:1px solid var(--line2);border-radius:2px;color:var(--tx);cursor:pointer}
+  .menubtn:hover{background:var(--raised)}
+  .menubtn .i{width:20px;height:20px}
+  .menubtn .x{display:none}
+  .side.open .menubtn .x{display:block}
+  .side.open .menubtn .o{display:none}
+  .navwrap{display:none}
+  .side.open .navwrap{display:flex}
+  .nav a{height:44px;font-size:15px;padding:0 18px}
+  .nav a .i{width:18px;height:18px}
+  .grp{height:34px;padding:0 18px 4px}
+  .dlwrap{padding:12px 16px 16px}
+  .btn{min-height:44px}
+  .btn.sm{min-height:44px}
+  .main{margin-left:0;padding:72px 16px 0}
+  section{padding-top:32px;scroll-margin-top:68px}
+  section.first{padding-top:0}
+  .g2,.g3,.g4,.plans{grid-template-columns:minmax(0,1fr)}
+  .dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"buy" "reb" "cal"}
+  .ca{width:44px;height:44px}
+  .tl{min-height:44px}
+  h1,h2{font-size:23px}
+  .big,.stat .n,.plan .price .big{font-size:28px}
+  .card{padding:16px}
+  .ctas .btn{flex:1 1 100%}
+  summary{padding:12px 0}
+  footer nav a{min-height:44px}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav><div class="wrap">
-  <a class="logo" href="#"><img src="assets/mark.png" alt="">Waypoint</a>
-  <div class="links">
-    <a href="#setup">Get started</a><a href="#ontrack">Projections</a><a href="#daily">Today's buy</a><a href="#test">Test ideas</a><a href="#strategy">A/B strategy</a><a href="#dashboard">Dashboard</a>
-    <a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+<!-- icon sprite: the app's line icons (ballast_ui/icons.py) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
+  <symbol id="i-markets" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></symbol>
+  <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol>
+</svg>
+
+<!-- sidebar / top bar -->
+<aside class="side" id="side" aria-label="Site">
+  <div class="brandrow">
+    <img class="mark" src="assets/mark.png" width="32" height="32" alt="">
+    <div class="brandtxt"><span class="brand">Waypoint</span><span class="ver">for Windows 10 and 11</span></div>
+    <button class="menubtn" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navwrap">
+      <svg class="i o" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i x" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
-  <a class="btn sm dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free</a>
-</div></nav>
+  <div class="navwrap" id="navwrap">
+    <nav class="nav" aria-label="Page sections">
+      <a href="#top" data-sec="top" aria-current="location"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><span>Overview</span></a>
+      <a href="#setup" data-sec="setup"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Get started</span></a>
+      <div class="grp">Your money</div>
+      <a href="#ontrack" data-sec="ontrack"><svg class="i" aria-hidden="true"><use href="#i-forecast"/></svg><span>On track</span></a>
+      <a href="#daily" data-sec="daily"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span>Today's buy</span></a>
+      <a href="#dashboard" data-sec="dashboard"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Dashboard</span></a>
+      <div class="grp">Strategies</div>
+      <a href="#strategy" data-sec="strategy"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg><span>Glidepaths</span></a>
+      <div class="grp">Test and plan</div>
+      <a href="#test" data-sec="test"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg><span>Backtests</span></a>
+      <a href="#accuracy" data-sec="accuracy"><svg class="i" aria-hidden="true"><use href="#i-markets"/></svg><span>Real fund prices</span></a>
+      <div class="nav-bottom">
+        <a href="#pricing" data-sec="pricing"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Pricing</span></a>
+        <a href="#faq" data-sec="faq"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Questions</span></a>
+      </div>
+    </nav>
+    <div class="dlwrap"><a class="btn primary block dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free</a></div>
+  </div>
+</aside>
 
-<header class="hero"><div class="wrap">
-  <div class="pill"><b>●</b> New: answer four questions, get a ready-made starting plan · Free for Windows 10 &amp; 11</div>
-  <h1>Are you actually on track? <span class="grad">Find out in minutes.</span></h1>
-  <p class="lead">Waypoint tracks what you really own, projects where it's heading, and lets you test any change before
+<main class="main" id="main" tabindex="-1"><div class="page">
+
+<section id="top" class="first hero">
+  <div class="pill">New: set up your taxes and goal in a few minutes · Free for Windows 10 &amp; 11</div>
+  <h1>Are you actually on track? Find out in minutes.</h1>
+  <p class="sub">Waypoint tracks what you really own, projects where it's heading, and lets you test any change before
     you make it: a bigger monthly deposit, a new fund, a different mix, or a whole strategy back to 1985.</p>
-  <div class="cta">
-    <a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-      Download free for Windows</a>
-    <a class="btn ghost" href="#pricing">Try Pro free for 7 days</a>
+  <div class="ctas">
+    <a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free for Windows</a>
+    <a class="btn" href="#pricing">Try Pro free for 7 days</a>
   </div>
-  <p class="fine"><span class="dlsize">Windows installer</span> · No credit card · Never asks for your brokerage login</p>
-  <p class="fine" style="color:var(--muted)">A real tool for real people chasing real returns: real fund prices, real costs, real taxes.</p>
-  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Waypoint — My Dashboard</span></div>
-    <img src="assets/app_dashboard.webp" alt="Waypoint's My Dashboard: portfolio value vs the S&P 500, allocation, calendar and suggestions"></div>
-</div></header>
+  <p class="fine"><span class="dlsize">Windows installer</span> · No credit card · Never asks for your Alpaca password</p>
+  <p class="fine" style="color:var(--tx2)">A real tool for real people chasing real returns: real fund prices, real costs, real taxes.</p>
 
-<div class="wrap"><div class="stats">
-  <div class="stat"><div class="n grad" data-count="3000">3,000</div><div class="l">simulated futures behind every projection</div></div>
-  <div class="stat"><div class="n grad" data-count="1985" data-plain="1">1985</div><div class="l">backtests go back this far, with real costs and taxes</div></div>
-  <div class="stat"><div class="n grad" data-count="18">18</div><div class="l">official recession indicators watched for you</div></div>
-  <div class="stat"><div class="n grad">0</div><div class="l">brokerage logins: your data stays on your PC</div></div>
-</div></div>
+  <div class="firstview">
+    <div class="dash">
+      <div class="card tile d-buy" data-slot="buy"></div>
+      <div class="card tile d-cal" data-slot="cal"></div>
+      <div class="card tile d-reb" data-slot="clock"></div>
+    </div>
+    <p class="fine">Example cards: the same cards Waypoint shows on your Dashboard, with made-up numbers.</p>
+  </div>
 
-<section id="setup"><div class="wrap">
-  <div class="center"><div class="eyebrow">New · Setup in a few minutes</div>
-    <h2>Not sure where to start? <span class="grad">Answer four questions.</span></h2>
-    <p class="sub">The first time you open Waypoint, it asks about your taxes, your goal and how you'd handle a drop,
-      then shows four ready-made starting mixes side by side, each with its own plan for recessions.</p></div>
+  <div class="grid g4">
+    <div class="card stat"><div class="n">3,000</div><div class="l">simulated futures behind every projection</div></div>
+    <div class="card stat"><div class="n">1985</div><div class="l">backtests go back this far, with real costs and taxes</div></div>
+    <div class="card stat"><div class="n">18</div><div class="l">official recession indicators watched for you</div></div>
+    <div class="card stat"><div class="n">0</div><div class="l">broker passwords: Waypoint never asks for one</div></div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="pagehead"><span class="kick">New · Setup in a few minutes</span>
+    <h2>Set up your taxes and goal in a few minutes.</h2>
+    <p class="sub">The first time you open Waypoint, it asks about your taxes and your goal,
+      then about your plan: you build your own Type A and Type B in Portfolios.
+      If you choose to look at the owner's own mix, setup also shows it as the Owner's mix: 3x leveraged, high risk, and not a plan made for you.</p></div>
   <div class="row setuprow">
-    <div class="txt reveal"><div class="eyebrow">Step by step</div><h3>From a blank screen to a plan you understand</h3>
+    <div><span class="kick">Step by step</span><h3>From a blank screen to a plan you understand</h3>
       <ol class="steps">
         <li><b>Your taxes.</b> Filing status, state and income, so results are after tax.</li>
         <li><b>Your goal.</b> How much, by when, and what you can add each month.</li>
-        <li><b>Your comfort with drops.</b> One question: what would you do if your investments fell 30%?</li>
-        <li><b>A starting mix.</b> Compare all four: yearly growth, worst drop, your chance of reaching the goal and what
-          it needs a month. Waypoint suggests one; you choose.</li>
+        <li><b>Your plan.</b> Build your own Type A and Type B in Portfolios.
+          Or choose to look at the Owner's mix (Waypoint's owner's own mix, 3x leveraged, high risk; not a plan made for you): one more step shows it.
+          See its backtest and your chance of reaching the goal, then use it or build your own.</li>
+        <li><b>Review and save.</b> See what will change before anything is saved.</li>
       </ol>
-      <p>Each starter holds a growth mix (Type A) and moves to a defensive mix (Type B) when a recession is coming. Pick
-        one and Waypoint adds both portfolios and the plan, and Today's buy can follow it. Skip any step, change it later
+      <p>Setup shows the Owner's mix, Waypoint's owner's own mix (3x leveraged, high risk), only if you choose to look at it, and it is not a plan made for you. It holds a growth mix (Type A) and moves to a defensive mix (Type B) when a recession is coming. Use
+        it and Waypoint adds both portfolios and the plan, and Today's buy can follow it. Skip the taxes or goal step, change it later
         from Settings, or undo it in one click.</p>
-      <p class="fine">A starting idea, not financial advice. Switching into the recession mix is part of Pro.</p>
-      <div class="inline-cta"><a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free for Windows</a></div></div>
-    <figure class="shot scrollwin reveal" id="setupwin"><div class="bar"><i></i><i></i><i></i><span>Waypoint — Welcome to Waypoint</span></div>
-      <div class="view" tabindex="0" role="region" aria-label="The setup dialog's starting mix step. Scroll to see all four starters.">
-        <img src="assets/app_setup.webp" width="1920" height="2160" loading="lazy"
-          alt="Setup step 4, A starting mix: Careful, Balanced, Growth and Aggressive compared by yearly growth, worst drop, chance of a $350,000 goal and money needed a month"></div>
-      <div class="fade" aria-hidden="true"><span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll to see all four</span></div>
+      <p class="fine">Not financial advice: it is the owner's own mix, 3x leveraged, high risk. Using this mix needs Pro or its
+        7-day trial, for the recession switch. Building your own Type A works on every plan; a Type B needs Pro, free for 7 days, then $10 a month until you cancel.</p>
+      <div class="ctas"><a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free for Windows</a></div></div>
+    <figure class="shot scrollwin frame" id="setupwin"><div class="view">
+        <img src="assets/app_setup.webp" width="1920" height="356" loading="lazy"
+          alt="Setup step 3 of 3, Your plan: a line saying you build your plan in Portfolios, then two choices, Build my own Type A and Type B, picked, and See the owner's own mix (3x leveraged, high risk)"></div>
+      <figcaption class="fine">The app's Your plan step, the first plan choice every new user sees, from a sample account. Building your own is picked.
+        The Owner's mix, Waypoint's owner's own mix (3x leveraged, high risk), shows only if you choose it. Its backtest is on the card below.</figcaption>
     </figure>
   </div>
   <div class="starters">
-    <div class="starter reveal" style="--c:var(--a)"><h4>Careful</h4><div class="mix">SPY 40 · IEF 40 · GLD 20</div>
-      <p>Mostly bonds and gold. Smaller drops, slower growth.</p><p>In recessions: IEF 60 · GLD 40</p></div>
-    <div class="starter reveal" style="--c:var(--blue)"><h4>Balanced</h4><div class="mix">SPY 60 · IEF 30 · GLD 10</div>
-      <p>More S&amp;P 500, with bonds and gold to soften the drops.</p><p>In recessions: IEF 60 · GLD 40</p></div>
-    <div class="starter reveal" style="--c:var(--amber)"><h4>Growth</h4><div class="mix">SPY 80 · IEF 10 · GLD 10</div>
-      <p>Mostly S&amp;P 500. Grows faster, drops further.</p><p>In recessions: IEF 60 · GLD 40</p></div>
-    <div class="starter reveal" style="--c:var(--red)"><h4>Aggressive</h4><div class="mix">TQQQ 80 · MPC 20</div>
-      <p>3x leveraged Nasdaq 100. Drops of 60% or more have happened.</p><p>In recessions: TQQQ 20 · KR 40 · MPC 40</p></div>
+    <div class="starter card"><h4>Owner's mix</h4>
+      <p class="mx-risk">3x leveraged, high risk. Waypoint's owner's own mix; not advice.</p>
+      <div class="mix"><b>Type A</b> TQQQ 60 · MPC 20 · LLY 20</div>
+      <div class="mix"><b>In recessions (Type B)</b> KR 20 · AMZN 15 · WMT 25 · COST 20 · MPC 20</div>
+      <p class="mx-blurb">3x leveraged Nasdaq 100 with Marathon Petroleum and Eli Lilly, moving into Walmart, Kroger, Costco, Marathon and Amazon in recessions. Drops of 40% or more in testing. Its test starts in 2002, because Waypoint skips Amazon's first years after it listed; tested without its recession switch, it fell 93.2% from 2000 to 2002 (after fund and trading costs, before taxes and inflation). Waypoint's owner invests in this mix. That isn't advice to copy it.</p>
+      <p class="mx-line">May 22, 2002 to November 30, 2026, before tax and inflation, after fund and trading costs</p>
+      <table><tr><th></th><th>Owner's mix</th><th>Its Type A alone</th></tr>
+        <tr><td>Growth per year</td><td>29.6%</td><td>28.0%</td></tr>
+        <tr><td>Worst drop</td><td>−40.2%</td><td>−84.1%</td></tr></table>
+      <p class="mx-note">Timed by the 2 of 4 rule, which uses only what was known each day. Real results will differ.</p>
+      <p class="mx-pro">Using this mix needs Pro, for its recession switch: tested without it, this mix fell 93.2% from 2000 to 2002 (after fund and trading costs, before taxes and inflation). Pro is free for 7 days, then $10 a month until you cancel.</p></div>
   </div>
-  <p class="center fine" style="color:var(--muted);margin-top:18px">Figures in the app are tested on history and switch on
-    past recession dates, so live results will be weaker. Past results are not a promise.</p>
-</div></section>
+  <p class="fine">Backtests use history, and past results are not a promise.
+    Waypoint does the math; you choose.</p>
+</section>
 
-<section id="ontrack"><div class="wrap">
-  <div class="center"><div class="eyebrow">Projections</div>
-    <h2>See where your money is heading, <span class="grad">not just where it's been</span></h2>
+<section id="ontrack">
+  <div class="pagehead"><span class="kick">Projections</span>
+    <h2>See where your money is heading, not just where it's been</h2>
     <p class="sub">Waypoint replays your strategy's own history of booms and crashes thousands of times to show the
       realistic range of where you could end up, and the chance you hit your number.</p></div>
-  <div class="row">
-    <div class="txt"><div class="eyebrow pro">Goal planner · Pro</div><h3>“Will I reach $1 million in 20 years?”</h3>
+  <div class="row" style="margin-top:0">
+    <div><span class="kick">Goal planner · Pro</span><h3>“Will I reach $1 million in 20 years?”</h3>
       <p>Type your goal, your timeline and what you add each month. Waypoint works out your chance of getting there from
-        the holdings you actually own, and exactly how much more a month would make it likely.</p>
-      <ul class="check"><li>Your chance of success, in one number</li><li>“To make it 75% likely, add $X a month”</li><li>Rebalanced every January 1st, the way you'd really do it</li><li>Optional buy-the-dips: extra buys when your holdings drop, with the boost measured on your own strategy's history</li></ul>
-      <div class="inline-cta"><a class="btn pro" href="#pricing">Try Pro free for 7 days</a><a class="btn ghost dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try Waypoint free</a></div></div>
-    <div class="imgbox" style="max-width:420px;justify-self:center"><img src="assets/card_goal.webp" alt="Goal planner showing the chance of reaching a goal" loading="lazy"></div>
-  </div>
-  <div class="row rev">
-    <div class="txt"><div class="eyebrow pro">Forecasts · Pro</div><h3>The full range of outcomes, side by side</h3>
-      <p>Project any portfolio or strategy 5 to 40 years out. See the bad case, the likely case and the good case, the
-        worst drops along the way, and how different plans compare over the same future.</p>
-      <ul class="check"><li>Bad, likely and good outcomes for each strategy</li><li>Monthly deposits, inflation and a safety haircut</li><li>Chance of ending below what you put in</li><li>Confidence built in: diversified strategies get tighter, more trustworthy ranges; a few single stocks get honest, wider ones</li></ul>
-      <div class="inline-cta"><a class="btn pro" href="#pricing">Try Pro free for 7 days</a></div></div>
-    <div class="imgbox"><img src="assets/app_forecast.webp" alt="Forecast fan chart comparing strategies" loading="lazy"></div>
-  </div>
-</div></section>
-
-
-<section id="daily"><div class="wrap">
-  <div class="center reveal"><div class="eyebrow">New · Today's buy</div>
-    <h2>Waypoint does the math, <span class="grad">so you know what to buy for your strategy</span></h2>
-    <p class="sub">Tell Waypoint how much you invest and how often. Each time, it works out the exact shares your strategy calls for, putting new money
-      into whatever is furthest behind, so every deposit also rebalances you. During a recession it builds your Type B, and
-      if your strategy uses the Shock filter, Waypoint watches it for you and explains any change in one line.</p></div>
-  <div class="row" style="margin-top:50px">
-    <div class="live buy reveal" id="buycard"><h4>Today's buy <span class="tag">Due today</span></h4>
-      <div class="amt">$<span id="buyamt">0.00</span> <span class="muted" style="font-size:.95rem;font-weight:500">+$4.12 dividends · +$1.20 left over</span></div>
-      <table><tr><td><b style="color:var(--a)">Buy</b></td><td><b>0.0712</b> VOO</td><td style="text-align:right;color:var(--muted)">≈ $41.30</td></tr>
-        <tr><td><b style="color:var(--a)">Buy</b></td><td><b>0.2291</b> SCHD</td><td style="text-align:right;color:var(--muted)">≈ $6.42</td></tr>
-        <tr><td><b style="color:var(--a)">Buy</b></td><td><b>0.0253</b> GLD</td><td style="text-align:right;color:var(--muted)">≈ $7.60</td></tr></table>
-      <div class="why">Why this looks different: the Shock filter turned on yesterday (credit stress). Until it clears, part of your
-        mix builds up in gold. Waypoint switches back automatically.</div>
-      <div class="bought"><button class="btn sm" id="boughtbtn" type="button">✓ I bought it</button>
-        <span class="streak">Streak <b id="streak">11</b> in a row · <b>$2,640</b> invested with Waypoint</span></div>
-      <p class="fine" style="text-align:left">Example. Fractional or whole shares, your broker's rules. Missed days roll over.</p></div>
-    <div class="reveal"><div class="phone" id="phone">
-      <div class="note"><b>Waypoint · Today's buy: $55.32</b><span>Buy 0.0712 VOO, 0.2291 SCHD, 0.0253 GLD. Tap “I bought it” when you're done.</span></div>
-      <div class="note"><b>Waypoint · You just passed $25,000!</b><span>A milestone for your portfolio. Keep going: your plan is working.</span></div>
-      <div class="note"><b>Waypoint · Big news: one of your holdings</b><span>Pinned to your dashboard at 10:42 AM with why it matters.</span></div>
-    </div>
-      <p class="center fine">An hour before the close, on your PC and your phone (Pro, free ntfy app).</p></div>
-  </div>
-  <div class="grid">
-    <div class="card reveal"><h3>Every buy rebalances</h3><p>New money goes to what's furthest below your mix instead of an even split, so you stay on target without selling.</p></div>
-    <div class="card reveal"><h3>A/B and Shock aware <span class="tag p">Pro</span></h3><p>Recession signal on? Buys build your Type B. Shock filter on? Part goes to your safe holding, with a short note so it never feels random.</p></div>
-    <div class="card reveal"><h3>Streaks, milestones, tips</h3><p>“I bought it” updates your holdings. Dividends go into the next buy, and dip days can bring a week of deposits forward.</p></div>
-    <div class="card reveal"><h3>Buy the dips with future money <span class="tag">New</span></h3><p>When a holding falls by your chosen % in a day, put several days of <i>its</i> share in at once and skip it after. Same total, more of it on the dips. Backtest it first, then follow it daily.</p></div>
-    <div class="card reveal"><h3>Missed a day? <span class="tag">New</span></h3><p>The last 10 days of signals are saved with their exact shares and prices. Confirm one later and it's added at that day's prices, never counted twice.</p></div>
-    <div class="card reveal"><h3>Daily buy signals on your phone <span class="tag p">Pro</span></h3><p>Two-minute setup from My Dashboard with the free ntfy app. Buys, dips, big drops and the recession signal pop up with the full list.</p></div>
+        the holdings you actually own, and exactly how much more a month would raise it.</p>
+      <ul class="check"><li>Your chance of success, in one number</li><li>“For a 75% chance in the tests, add $X a month”</li><li>Rebalanced every January 1st, the way you'd really do it</li><li>Optional buy-the-dips: extra buys when your holdings drop, with the boost measured on your own strategy's history</li></ul>
+      <div class="ctas"><a class="btn primary" href="#pricing">Try Pro free for 7 days</a><a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try Waypoint free</a></div></div>
+    <div class="frame bare" style="max-width:420px;justify-self:center"><img src="assets/card_goal.webp" width="706" height="1794" alt="Goal planner showing the chance of reaching a goal" loading="lazy"></div>
   </div>
   <div class="row">
-    <div class="txt reveal"><div class="eyebrow">New · Buy the dips</div><h3>Prove it on 40 years, then let Waypoint call it</h3>
+    <div><span class="kick">Forecasts · Pro</span><h3>The full range of outcomes, side by side</h3>
+      <p>Project any portfolio or strategy 5 to 40 years out. See the bad case, the middle case and the good case, the
+        worst drops along the way, and how different plans compare over the same future.</p>
+      <ul class="check"><li>Bad, middle and good outcomes for each strategy</li><li>Monthly deposits, inflation and a safety haircut</li><li>Chance of ending below what you put in</li><li>Confidence built in: diversified strategies get tighter, more trustworthy ranges; a few single stocks get honest, wider ones</li></ul>
+      <div class="ctas"><a class="btn primary" href="#pricing">Try Pro free for 7 days</a></div></div>
+    <figure class="frame"><img src="assets/app_forecast.webp" width="3200" height="2400" loading="lazy" alt="Forecast fan chart comparing strategies">
+      <figcaption class="fine">Projection of the owner's own mix, 3x leveraged, high risk, before tax and in today's dollars, with $500 a month added: a range of simulated futures, not a prediction; its worst drop (the middle of the simulated runs) is the table's Worst drawdown (median) column. It switches on the 2 of 4 rule.</figcaption></figure>
+  </div>
+</section>
+
+<section id="daily">
+  <div class="pagehead"><span class="kick">New · Today's buy</span>
+    <h2>Waypoint does the math, so you know what to buy for your strategy</h2>
+    <p class="sub">Tell Waypoint how much you invest and how often. Each time, it works out the exact shares your strategy calls for, splitting new money
+      by your target mix, the same way the backtests do. During a recession it builds your Type B, and
+      if your strategy uses the Shock filter, Waypoint watches it for you and explains any change in one line.</p></div>
+  <div class="row" style="margin-top:0">
+    <div class="card tile" data-slot="buy"></div>
+    <div>
+      <div class="phone">
+        <div class="note"><b>Waypoint · Today's buy: $55.32</b><span>Buy 0.0712 VOO, 0.2291 SCHD, 0.0253 GLD. Tap “I bought it” when you're done.</span></div>
+        <div class="note"><b>Waypoint · You just passed $25,000!</b><span>A milestone for your portfolio. Keep going: your plan is working.</span></div>
+        <div class="note"><b>Waypoint · Recession risk is HIGH</b><span>Waypoint's signals say shift from your Type A portfolio to Type B.</span></div>
+      </div>
+      <p class="fine">An hour before the close, on your PC and your phone (Pro, free ntfy app).</p>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3 class="ct">Split by your mix</h3><p>New money is split by your target mix, the same way the backtests do, so your buys match what you tested.</p></div>
+    <div class="card"><h3 class="ct">A/B and Shock aware <span class="tag o">Pro</span></h3><p>Recession signal on? Buys build your Type B. Shock filter on? Part goes to your safe holding, with a short note so it never feels random.</p></div>
+    <div class="card"><h3 class="ct">Streaks, milestones, tips</h3><p>“I bought it” updates your holdings. Dividends go into the next buy, and dip days can bring a week of deposits forward.</p></div>
+    <div class="card"><h3 class="ct">Buy the dips with future money <span class="tag">New</span></h3><p>When a holding falls by your chosen % in a day, put several days of <i>its</i> share in at once and skip it after. Same total, more of it on the dips. Backtest it first, then follow it daily.</p></div>
+    <div class="card"><h3 class="ct">Missed a day? <span class="tag">New</span></h3><p>The last 10 days of signals are saved with their exact shares and prices. Confirm one later and it's added at that day's prices, never counted twice.</p></div>
+    <div class="card"><h3 class="ct">Daily buy signals on your phone <span class="tag o">Pro</span></h3><p>Two-minute setup from the mailbox with the free ntfy app. Today's buy, dips, the recession signal and changes to your funds pop up with the full list.</p></div>
+  </div>
+  <div class="row">
+    <div><span class="kick">New · Buy the dips</span><h3>Prove it on 40 years, then let Waypoint call it</h3>
       <p>Pick a drop (say 2%) and how many days of money to use (say 2). In backtests, every holding that falls that much
         gets two days of its share that day and none the next, so you can see if it would really have paid off for your
         portfolio. Turn it on and Today's buy follows the same rule, with an alert the moment a holding hits it, not hours
         later.</p>
       <ul class="check"><li>Adjustable drop % and days of money</li><li>Per holding: only the one that dipped gets more</li><li>Same total invested, timing moved into the dips</li></ul></div>
-    <div class="live reveal buy" id="dipcard"><h4>Today's buy <span class="tag">Dip</span></h4>
-      <div class="amt">$110.00 <span class="muted" style="font-size:.95rem;font-weight:500">2 buys due</span></div>
-      <table><tr class="on"><td><b style="color:var(--a)">Buy</b></td><td><b>0.30</b> AAPL</td><td style="text-align:right;color:var(--muted)">≈ $60.00</td></tr>
-        <tr class="on"><td><b style="color:var(--a)">Buy</b></td><td><b>0.30</b> AMD</td><td style="text-align:right;color:var(--muted)">≈ $30.00</td></tr>
-        <tr class="on"><td><b style="color:var(--a)">Buy</b></td><td><b>0.13</b> MPC</td><td style="text-align:right;color:var(--muted)">≈ $20.00</td></tr></table>
-      <div class="why on">Why this looks different: AMD is down 3.1% today, so this includes 2 buys' worth of AMD (your dip rule:
-        2%+). Its share is skipped next time, so you invest the same in total.</div>
-      <p class="fine" style="text-align:left">Example.</p></div>
+    <div class="card tile">
+      <div class="tb">
+        <div class="amtrow"><span class="amt">$110.00</span><span class="tx2">2 buys due</span><span class="tag o">Dip</span></div>
+        <table class="tbl"><tr><td class="act">Buy</td><td><b>0.30</b> AAPL</td><td class="r">≈ $60.00</td></tr>
+          <tr><td class="act">Buy</td><td><b>0.30</b> AMD</td><td class="r">≈ $30.00</td></tr>
+          <tr><td class="act">Buy</td><td><b>0.13</b> MPC</td><td class="r">≈ $20.00</td></tr></table>
+        <p class="tx2">Why this looks different: AMD is down 3.1% today, so this includes 2 buys' worth of AMD (your dip rule:
+          2%+). Its share is skipped next time, so you invest the same in total.</p>
+        <p class="dim">Example.</p>
+      </div>
+      <div class="fl"></div>
+      <div class="tl"><span class="lab">Today's buy</span></div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="news"><div class="wrap">
-  <div class="row rev">
-    <div class="txt reveal"><div class="eyebrow">New · News on My Dashboard</div><h3>Your AI reads the news, so you don't have to</h3>
-      <p>Headlines about what you own are free. Connect Grok, ChatGPT, Gemini, Claude or Perplexity and Waypoint has it
-        search live news every couple of hours while the market is open, ranks each story by how much it matters to
-        <i>your</i> holdings, pins the big ones to the top with the time it found them, and alerts you.</p>
-      <ul class="check"><li>Ranked 1 to 5 for your portfolio, opinion pieces pushed down</li><li>Pinned with a timestamp, kept for 48 hours</li><li>Choose how often, and what's worth an alert</li></ul></div>
-    <div class="live reveal"><h4>News <span class="muted" style="font-size:.8rem">Example feed</span></h4><div class="news" id="newsfeed">
-      <div class="nitem"><i class="dot" style="background:#f87171"></i><div><div class="t"><span class="pin">PINNED</span>Chipmaker guides below estimates; shares slide after hours</div><div class="m">Your holdings · NVDA · importance 5 · found 4:12 PM</div></div></div>
-      <div class="nitem"><i class="dot" style="background:#22c55e"></i><div><div class="t"><span class="pin">PINNED</span>Fund you own raises its quarterly dividend 8%</div><div class="m">Your holdings · SCHD · importance 4 · found 11:05 AM</div></div></div>
-      <div class="nitem"><i class="dot" style="background:#fbbf24"></i><div><div class="t">Fed minutes point to a slower pace of rate cuts</div><div class="m">Market · importance 3 · found 2:00 PM</div></div></div>
-      <div class="nitem"><i class="dot" style="background:#94a3b8"></i><div><div class="t">Defensive sectors lead as bond yields ease</div><div class="m">Idea to research · importance 2 · found 9:48 AM</div></div></div>
-    </div></div>
+<section id="dashboard">
+  <div class="pagehead"><span class="kick">My Dashboard · free</span>
+    <h2>Your whole portfolio, live, in one place</h2>
+    <p class="sub">Type what you own once, in plain English (“10 shares of Apple, 5 VOO, $2,000 cash”). Waypoint keeps
+      it priced, compares it with the S&amp;P 500, lists in Today's buy what your schedule says to add, and turns your own numbers into a
+      short to-do list.</p></div>
+  <figure class="frame"><img src="assets/app_dashboard.webp" width="2720" height="1720" alt="Waypoint's My Dashboard for a sample account holding the owner's own mix (3x leveraged, high risk): the portfolio value and total gain cards, the Performance chart on five years against the S&amp;P 500, Today's buy, the recession signal card with its Type B, the holdings table, the allocation donut and the calendar">
+    <figcaption class="fine">On paper: sample account (made-up share counts, not a real account) holding the owner's own mix, 3x leveraged, high risk, bought at the real closing prices of December 3, 2021 and shown since then, to December 4, 2026, on the five-year range, before tax and inflation. Its worst drop since then: −38.2%, from December 27, 2021 to June 17, 2022.</figcaption></figure>
+  <div class="grid g3">
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg><h3>You vs the market</h3></div><p>Live value, and how you're doing against the S&amp;P 500 this week, this year and over 12 months. Every account together or apart.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><h3>A calendar of every day</h3></div><p>Each day shows how you did, dividends included. Market holidays are marked in words (Closed or Early close), and dividends and earnings are marked too.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-dollar"/></svg><h3>Dividends, fees and taxes</h3></div><p>Your yearly dividend income, what your funds really charge (and cheaper twins), and tax-loss opportunities you can act on.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-pie"/></svg><h3>Diversification score</h3></div><p>Looks inside your funds to find hidden overlap and the companies you're really betting on, then scores the mix out of 100.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><h3>Rebalance day</h3></div><p>A live countdown to January 1st, plus the exact trades to get back to your mix.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><h3>Alerts, even when closed</h3></div><p>Drift from your mix, tomorrow's dividends and earnings, and milestones, from the system tray, plus an optional Sunday summary.</p></div>
   </div>
-  <p class="center fine reveal" style="margin-top:34px">Headlines from Yahoo Finance and, with a connected AI, live searches of outlets like</p>
-  <div class="marquee"><div class="track">
-    <span>Reuters</span><span>Bloomberg</span><span>CNBC</span><span>The Wall Street Journal</span><span>MarketWatch</span><span>Barron's</span>
-    <span>Financial Times</span><span>Yahoo Finance</span><span>Associated Press</span><span>Investor's Business Daily</span><span>Federal Reserve <i>FRED data</i></span>
-    <span>Reuters</span><span>Bloomberg</span><span>CNBC</span><span>The Wall Street Journal</span><span>MarketWatch</span><span>Barron's</span>
-    <span>Financial Times</span><span>Yahoo Finance</span><span>Associated Press</span><span>Investor's Business Daily</span><span>Federal Reserve <i>FRED data</i></span>
-  </div></div>
-</div></section>
-
-<section id="test"><div class="wrap">
-  <div class="center"><div class="eyebrow">Test ideas</div>
-    <h2>Change anything. <span class="grad">See what it does before you do it.</span></h2>
-    <p class="sub">Most apps show you a number. Waypoint lets you play with it: try a trade, a new mix, a different
-      deposit or a whole new strategy, and see the effect on your future, your risk, your fees and your taxes.</p></div>
-  <div style="margin-top:44px" class="center"><div class="eyebrow">What if… · free</div><h3 style="font-size:1.7rem;margin:8px 0 10px">Try trades before you make them</h3>
-    <p class="sub" style="margin:0 auto 26px">“Sell half my AAPL, buy $2,000 of VXUS.” See what happens to your diversification, fees,
-      dividends and taxes first. Nothing is traded.</p></div>
-  <div class="imgbox"><img src="assets/card_whatif.webp" alt="What-if trades: before and after" loading="lazy"></div>
   <div class="row">
-    <div class="txt"><div class="eyebrow">Backtests</div><h3>How would it have held up since 1985?</h3>
+    <div><span class="kick">Weekly suggestions</span><h3>A short to-do list from your own numbers</h3>
+      <p>No generic tips. Waypoint checks your drift, concentration, fees, cash and tax losses every week and lists
+        what it finds, in plain English.</p>
+      <ul class="check"><li>Exact trades to get back to your mix</li><li>Tax-loss swaps that keep you invested</li><li>Cheaper funds that track the same index</li></ul>
+      <div class="ctas"><a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try it free</a></div></div>
+    <div class="grid g2" style="margin-top:0">
+      <div class="frame bare"><img src="assets/card_suggestions.webp" width="2168" height="1368" loading="lazy" alt="The “This week's suggestions” card: a short to-do list from a sample account's own numbers"></div>
+      <div class="card tile" data-slot="cal2" data-example></div>
+    </div>
+  </div>
+  <div class="row">
+    <div><span class="kick">New · Ideas, tested for you</span><h3>Diversify with proof, not guesses</h3>
+      <p>Leaning hard on one area? Waypoint finds funds and large, steady companies that cover what you're missing, then
+        quietly backtests each one with your holdings in the background, and with Pro projects both 20 years ahead.
+        You see the verdict, not a sales pitch: better, a trade-off, or not worth it.</p>
+      <ul class="check"><li>Funds need $1B+ in assets, low fees and 5+ years of history</li><li>Companies need a $10B+ market cap, real trading volume and calm swings</li><li>Tiny, thin or wild stocks are never suggested, however well they did</li></ul></div>
+    <div class="card"><h4>Tested for you: 7% in COST <span class="muted" style="font-size:.8rem">$489.7B company</span></h4>
+      <p style="color:var(--tx);font-weight:600;margin-bottom:8px">A trade-off: worst drop 3 points smaller, for 1.3% a year less growth.</p>
+      <p style="color:var(--tx2);font-weight:600;margin:0 0 6px">2012 to 2026, before tax and inflation</p>
+      <table><tr><th></th><th>As it is</th><th>With 7% COST</th></tr>
+        <tr><td>Growth per year</td><td class="good">41.3%</td><td>40.0%</td></tr>
+        <tr><td>Worst drop</td><td>−60.6%</td><td class="good">−57.5%</td></tr>
+        <tr><td>Sharpe</td><td>1.00</td><td class="good">1.01</td></tr></table>
+      <p class="fine" style="text-align:left">Example: someone holding the Type A of the Owner's mix (Waypoint's owner's own mix, 3x leveraged, high risk) as 60% 3x Nasdaq 100 (TQQQ), 20% Marathon Petroleum and 20% Eli Lilly. Over 2012 to 2026, the years this test has real Marathon Petroleum prices for (the Owner's mix card models it further back); before tax and inflation, after fund and trading costs. Pro adds a 20-year projection of both. A test, not advice.</p></div>
+  </div>
+  <div class="row">
+    <div><span class="kick">Show it off</span><h3>Share a snapshot in one click</h3>
+      <p>Turn any backtest, or your past year against the S&amp;P 500, into a clean image for a group chat or social post.
+        Dashboard snapshots show percentages only, never your dollar amounts, and your referral code earns you free Pro
+        when friends buy.</p>
+      <p class="fine" style="text-align:left">The example card: the Owner's mix (Waypoint's owner's own mix, 3x leveraged, high risk) on the 2 of 4 rule, May 22, 2002 to November 30, 2026, before tax and inflation, after fund and trading costs: 29.6% a year with a worst drop of 40.2%. Its Type A alone made 28.0% a year over the same years, with a worst drop of 84.1%, so the switch's value here is the smaller drop, not more growth. The test starts on May 22, 2002 because Waypoint skips Amazon's first years after it listed; by then its Type A alone had already fallen 86.5% from its March 2000 peak, and it fell 93.2% in all by October 2002. A test, not advice.</p></div>
+    <div class="frame"><img src="assets/share_card.webp" width="2400" height="1260" loading="lazy" alt="A shareable card for the Owner's mix (Waypoint's owner's own mix, 3x leveraged, high risk): its glidepath and its Type A alone, with four stats"></div>
+  </div>
+  <div class="row">
+    <div><span class="kick">AI assistant</span><h3>Ask in plain English, with your own AI.</h3>
+      <p>Connect your own key from Gemini, ChatGPT, Claude or Grok. Gemini's key is free (a free key lets Google use what you send to improve its products; a paid key avoids this). Ask what a number means, update your holdings in your own words (“I still have my Apple, but 20% is now AMD”), or (Pro) describe a portfolio and have it entered for you.</p></div>
+    <div class="frame"><img src="assets/app_ai.webp" width="2720" height="1720" loading="lazy" alt="The AI assistant page: choose Gemini, ChatGPT, Claude or Grok and paste your own key"></div>
+  </div>
+</section>
+
+<section id="strategy">
+  <div class="pagehead"><span class="kick">The A/B strategy · Pro</span>
+    <h2>Two portfolios. One plan for good times and bad.</h2>
+    <p class="sub">Hold a growth portfolio (Type A) while the economy is healthy, move into a defensive one (Type B)
+      when a recession is coming, and switch back once it's over. Waypoint lets you build both, prove the plan on 40 years
+      of history, and shows when your plan says to switch, with the math done for you.</p></div>
+  <div class="grid g3" style="margin-top:0">
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg><h3>Build your A and your B</h3></div><p>Any growth mix as Type A, any defensive mix as Type B, or use the Owner's mix from setup (Waypoint's owner's own mix, 3x leveraged, high risk). Your real holdings become your Type A automatically.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg><h3>Prove it on real history</h3></div><p>Backtest the switch through 2000, 2008, 2020 and 2022, with costs and taxes, and project it decades ahead. Compare it with just holding A.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><h3>Know when, and how, to switch</h3></div><p>Waypoint watches 18 official economic indicators, alerts you when to move to B and back, and lists every trade with share counts.</p></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <svg class="fork" id="fork" viewBox="0 0 1100 230" role="img" aria-label="Type A road splitting into Type B during recessions and rejoining after">
+      <rect class="rec" x="300" y="10" width="170" height="210"/>
+      <rect class="rec" x="700" y="10" width="140" height="210"/>
+      <text x="385" y="34" fill="#a4a8af" font-size="15" text-anchor="middle">2008 recession</text>
+      <text x="770" y="34" fill="#a4a8af" font-size="15" text-anchor="middle">2020</text>
+      <path class="road" stroke="#d9dbde" d="M20 160 C120 150 200 120 280 110 C 330 104 350 196 392 192 S 452 150 482 104 S 640 70 700 80 C 728 84 750 176 780 172 S 838 112 860 74 S 1000 40 1080 30"/>
+      <path class="road" stroke="#686d75" d="M282 110 C 320 118 360 130 400 128 S 456 112 482 104"/>
+      <path class="road" stroke="#686d75" d="M700 80 C 726 88 754 102 780 100 S 840 84 860 74"/>
+      <text x="1080" y="58" fill="#d9dbde" font-size="15" text-anchor="end">Type A: growth</text>
+      <text x="385" y="62" fill="#a4a8af" font-size="14" text-anchor="middle">Type B: lose less</text>
+      <text x="392" y="214" fill="#888e98" font-size="13" text-anchor="middle">holding A alone</text>
+    </svg>
+  </div>
+  <div class="row">
+    <div><span class="kick">Allocation over time</span><h3>See every switch the plan would have made</h3>
+      <p>The Events view shows when the strategy moved between A and B, what it held at every point, and every rebalance
+        along the way, so you understand the plan before you trust it with real money.</p>
+      <ul class="check"><li>Every switch and rebalance, dated</li><li>What it held, day by day</li><li>Dividends and taxes included</li></ul>
+      <div class="ctas"><a class="btn" href="#pricing">Try Pro free for 7 days</a></div></div>
+    <figure class="frame"><img src="assets/app_events.webp" width="2720" height="1720" loading="lazy" alt="Allocation over time showing switches between Type A and Type B">
+      <figcaption class="fine">The owner's own mix, 3x leveraged, high risk, over the years the picture shows, before tax and inflation; it shows when the plan held Type B and its rebalances. It switches on the 2 of 4 rule.</figcaption></figure>
+  </div>
+  <div class="row">
+    <div><span class="kick">When it's time</span><h3>The exact trades, ready to go</h3>
+      <p>Pick your Type B once. When the economy turns, Waypoint works out the trades your plan calls for, with share counts at
+        today's prices, across all your accounts. On January 1st it lists the trades to rebalance.</p>
+      <ul class="check"><li>Share-by-share switch list</li><li>Recession dashboard with a 0–100 score</li><li>Alerts when your plan says to switch, and back</li></ul></div>
+    <div class="grid g2" style="margin-top:0">
+      <div class="frame bare"><img src="assets/card_switch.webp" width="704" height="594" loading="lazy" alt="Switch to Type B trade list"></div>
+      <div class="card tile" data-slot="clock2" data-example></div>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="pagehead"><span class="kick">Test ideas</span>
+    <h2>Change anything. See what it does before you do it.</h2>
+    <p class="sub">Most apps show you a number. Waypoint lets you play with it: try a new mix, a different
+      deposit or a whole new strategy, and see the effect on your future, your risk, your fees and your taxes.</p></div>
+  <div class="row" style="margin-top:0">
+    <div><span class="kick">Backtests</span><h3>How would it have held up since 1985?</h3>
       <p>Test your own holdings free, or (Pro) any other portfolio you're curious about: a friend's, a famous one, a
         brand-new idea. Run it back through 40 years of booms and crashes, then thousands of futures, with real fund costs and
         real US taxes.</p>
       <div class="realbadge">Real TQQQ, UPRO, QLD and SSO prices for every day they've existed</div>
       <ul class="check"><li>Calm, readable charts: every line labeled at its end, recessions shaded, your best strategy up front</li><li>Growth, worst drops, rolling and yearly returns</li><li>Every rebalance, with the allocation over time</li><li>Dividends collected and taxes paid</li><li>Costs, taxes, dip buying and withdrawals set right on the page, behind one Options button</li></ul></div>
-    <div class="imgbox"><img src="assets/app_backtest.webp" alt="Backtest results table and performance chart" loading="lazy"></div>
+    <figure class="frame"><img src="assets/app_backtest.webp" width="3200" height="2400" loading="lazy" alt="Backtest results table and performance chart">
+      <figcaption class="fine">The owner's own mix, 3x leveraged, high risk, over the years the picture shows, before tax and inflation; its worst drop is the table's Max Drawdown column. It switches on the 2 of 4 rule.</figcaption></figure>
   </div>
-  <div class="row rev">
-    <div class="txt"><div class="eyebrow">New · Leaderboard</div><h3>One winning number can hide a miserable ride</h3>
+  <div class="row">
+    <div><span class="kick">New · Leaderboard</span><h3>One winning number can hide a miserable ride</h3>
       <p>Every strategy you backtest is added automatically. The leaderboard ranks them on six tests at once: growth over
-        the same period, a typical start date, a bad start date, worst drop, risk-adjusted return, and how deep and how long
+        the same period, a middle start date, a bad start date, worst drop, risk-adjusted return, and how deep and how long
         you sat underwater. A strategy that wins one test but is miserable to hold drops down the list.</p>
       <ul class="check"><li>The score is the average percentile across all six tests</li><li>A “Lived through” column shows which crashes (2000, 2008, 2022) each strategy's history covers</li><li>Rank over 3, 5 or 10-year windows</li></ul></div>
-    <div class="imgbox"><img src="assets/app_leaderboard.webp" alt="Leaderboard ranking backtested strategies across six tests, with a Lived through column for the 2000, 2008 and 2022 crashes" loading="lazy"></div>
+    <figure class="frame"><img src="assets/app_leaderboard.webp" width="2720" height="1720" loading="lazy" alt="Leaderboard ranking backtested strategies across six tests, with a Lived through column for the 2008 and 2022 crashes">
+      <figcaption class="fine">The owner's own mix, 3x leveraged, high risk, over the years the picture shows, before tax and inflation; its worst drop is in the picture's table, in the Owner's mix (A, B in recessions) row, measured at month ends (the Backtest picture's Max Drawdown is daily, so it is deeper). It switches on the 2 of 4 rule.</figcaption></figure>
   </div>
   <div class="row">
-    <div class="txt"><div class="eyebrow">New · Start dates</div><h3>Your result depends on when you start</h3>
+    <div><span class="kick">New · Start dates</span><h3>Your result depends on when you start</h3>
       <p>Pick a horizon of 3, 5, 10, 15 or 20 years and Waypoint shows how a strategy did from every possible start
         month, so you see the whole range instead of one lucky or unlucky case.</p>
-      <ul class="check"><li>For each start: the annual return, the deepest fall below what you put in, and the longest stretch underwater</li><li>Worst, median and best, plus the share of start months that lost money</li></ul></div>
-    <div class="imgbox"><img src="assets/app_startdates.webp" alt="Start-date test showing a strategy's annual return, deepest fall and time underwater for every possible start month" loading="lazy"></div>
+      <ul class="check"><li>For each start: the annual return, the deepest fall below what you put in, and the longest stretch underwater</li><li>Worst, middle and best, plus the share of start months that lost money</li></ul></div>
+    <figure class="frame"><img src="assets/app_startdates.webp" width="2720" height="1720" loading="lazy" alt="Start-date test showing a strategy's annual return, deepest fall and time underwater for every possible start month">
+      <figcaption class="fine">The owner's own mix, 3x leveraged, high risk, from every possible start month in the years the picture shows, before tax and inflation; the deepest fall below what you started with is in the picture. It switches on the 2 of 4 rule.</figcaption></figure>
   </div>
-  <div class="grid">
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 15l5-5 4 4 7-7"/></svg></div><h3>Any mix you can imagine</h3><p>Any Yahoo Finance ticker, leveraged versions, cash and gold, rebalanced yearly to daily. Describe it in plain English and Waypoint builds it.</p></div>
-    <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-5M12 3v5M12 16c-6-1-6-7 0-8M12 16c6-1 6-7 0-8"/></svg></div><h3>Glidepaths <span class="tag p">Pro</span></h3><p>Shift between two portfolios on any schedule you like, gradually or all at once, and see how the timing changes the result.</p></div>
-    <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6M18 14l2 2 2-4"/></svg></div><h3>Thousands of variations <span class="tag p">Pro</span></h3><p>The shuffler and optimizers try thousands of mixes and schedules for you, with an out-of-sample check so a lucky fit doesn't fool you.</p></div>
+  <div class="grid g3">
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><h3>Any mix you can imagine</h3></div><p>Any Yahoo Finance ticker, leveraged versions, cash and gold, rebalanced yearly to daily. Describe it in plain English and have it entered for you.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg><h3>Glidepaths <span class="tag o">Pro</span></h3></div><p>Shift between two portfolios on any schedule you like, gradually or all at once, and see how the timing changes the result.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><h3>Thousands of variations <span class="tag o">Pro</span></h3></div><p>The shuffler and optimizers try thousands of mixes and schedules for you, with an out-of-sample check so a lucky fit doesn't fool you.</p></div>
   </div>
-  <div class="band"><div><h3>Stop guessing whether you're on the right path.</h3><p>Start free today. Upgrade to Pro inside the app whenever you're ready.</p></div>
-    <a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download Waypoint free</a></div>
-</div></section>
+  <div class="card hero band"><div><h3>Stop guessing whether you're on the right path.</h3><p>Start free today. Upgrade to Pro inside the app whenever you're ready.</p></div>
+    <a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download Waypoint free</a></div>
+</section>
 
-<section id="strategy"><div class="wrap">
-  <div class="center"><div class="eyebrow pro">The A/B strategy · Pro</div>
-    <h2>Two portfolios. <span class="grad">One plan for good times and bad.</span></h2>
-    <p class="sub">Hold a growth portfolio (Type A) while the economy is healthy, move into a defensive one (Type B)
-      when a recession is coming, and switch back once it's over. Waypoint lets you build both, prove the plan on 40 years
-      of history, and shows when your plan says to switch, with the math done for you.</p></div>
-  <div class="grid">
-    <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-5M12 3v5M12 16c-6-1-6-7 0-8M12 16c6-1 6-7 0-8"/></svg></div><h3>Build your A and your B</h3><p>Any growth mix as Type A, any defensive mix as Type B, or start from one of the four ready-made starters in setup. Your real holdings become your Type A automatically.</p></div>
-    <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 15l5-5 4 4 7-7"/></svg></div><h3>Prove it on real history</h3><p>Backtest the switch through 2000, 2008, 2020 and 2022, with costs and taxes, and project it decades ahead. Compare it with just holding A.</p></div>
-    <div class="card"><div class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h7M4 17h11M17 9l3 3-3 3"/></svg></div><h3>Know when, and how, to switch</h3><p>Waypoint watches 18 official economic indicators, alerts you when to move to B and back, and lists every trade with share counts.</p></div>
-  </div>
-  <div class="reveal" style="margin-top:50px"><svg class="fork" id="fork" viewBox="0 0 1100 230" role="img" aria-label="Type A road splitting into Type B during recessions and rejoining after">
-    <rect class="rec" x="300" y="10" width="170" height="210" rx="10" fill="rgba(248,113,113,.07)" stroke="rgba(248,113,113,.25)"/>
-    <rect class="rec" x="700" y="10" width="140" height="210" rx="10" fill="rgba(248,113,113,.07)" stroke="rgba(248,113,113,.25)"/>
-    <text class="rec" x="385" y="34" fill="#f87171" font-size="15" text-anchor="middle" font-weight="700">2008 recession</text>
-    <text class="rec" x="770" y="34" fill="#f87171" font-size="15" text-anchor="middle" font-weight="700">2020</text>
-    <path class="road" style="--len:1400" stroke="#5DCAA5" d="M20 160 C120 150 200 120 280 110 C 330 104 350 196 392 192 S 452 150 482 104 S 640 70 700 80 C 728 84 750 176 780 172 S 838 112 860 74 S 1000 40 1080 30"/>
-    <path class="road" style="--len:300" stroke="#AFA9EC" d="M282 110 C 320 118 360 130 400 128 S 456 112 482 104"/>
-    <path class="road" style="--len:250" stroke="#AFA9EC" d="M700 80 C 726 88 754 102 780 100 S 840 84 860 74"/>
-    <text x="1080" y="58" fill="#5DCAA5" font-size="15" text-anchor="end" font-weight="700">Type A: growth</text>
-    <text class="rec" x="385" y="62" fill="#AFA9EC" font-size="14" text-anchor="middle" font-weight="700">Type B: lose less</text>
-    <text class="rec" x="392" y="214" fill="#6b7095" font-size="13" text-anchor="middle">holding A alone</text>
-  </svg></div>
-  <div class="row">
-    <div class="txt"><div class="eyebrow pro">Allocation over time</div><h3>See every switch the plan would have made</h3>
-      <p>The Events view shows when the strategy moved between A and B, what it held at every point, and every rebalance
-        along the way, so you understand the plan before you trust it with real money.</p>
-      <ul class="check"><li>Every switch and rebalance, dated</li><li>What it held, day by day</li><li>Dividends and taxes included</li></ul>
-      <div class="inline-cta"><a class="btn pro" href="#pricing">Try Pro free for 7 days</a></div></div>
-    <div class="imgbox"><img src="assets/app_events.webp" alt="Allocation over time showing switches between Type A and Type B" loading="lazy"></div>
-  </div>
-  <div class="row rev">
-    <div class="txt"><div class="eyebrow pro">When it's time</div><h3>The exact trades, ready to go</h3>
-      <p>Pick your Type B once. When the economy turns, Waypoint works out the trades your plan calls for, with share counts at
-        today's prices, across all your accounts. On January 1st it lists the trades to rebalance.</p>
-      <ul class="check"><li>Share-by-share switch list</li><li>Recession dashboard with a 0–100 score</li><li>Alerts when your plan says to switch, and back</li></ul></div>
-    <div class="imgpair" style="grid-template-columns:0.95fr 1.19fr"><div class="imgbox"><img src="assets/card_switch.webp" alt="Switch to Type B trade list" loading="lazy"></div>
-      <div class="live" id="clockcard"><h4>Rebalance day</h4><div class="clockrow">
-        <svg class="clock" id="clock" viewBox="-50 -50 100 100" aria-hidden="true">
-          <g id="clk"><path d="M-30 -36 A16 16 0 0 1 -12 -44 Z" /><path d="M30 -36 A16 16 0 0 0 12 -44 Z"/>
-          <line x1="-20" y1="30" x2="-28" y2="42" stroke-width="5" stroke-linecap="round"/><line x1="20" y1="30" x2="28" y2="42" stroke-width="5" stroke-linecap="round"/>
-          <circle r="34" fill-opacity=".14" stroke-width="5"/></g>
-          <g stroke="#cbd5e1" stroke-width="1.5">
-            <line y1="-29" y2="-24"/><line y1="29" y2="24"/><line x1="-29" x2="-24"/><line x1="29" x2="24"/></g>
-          <line id="hh" y2="-15" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
-          <line id="mh" y2="-23" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-          <line id="sh" y1="5" y2="-26" stroke-width="1.5" stroke-linecap="round"/><circle r="3" id="hub"/></svg>
-        <div><div class="cd"><span class="d" id="cdd">0</span><small>days</small><span class="h" id="cdh">0</span><small>h</small><span class="h" id="cdm">0</span><small>min</small><span class="s" id="cds">00</span><small>s</small></div>
-          <div class="muted">until January 1: rebalance back to your mix. Green while there's time, amber as it nears, a ringing red alarm in the last 10 days.</div></div></div></div></div>
-  </div>
-</div></section>
-
-<section id="dashboard"><div class="wrap">
-  <div class="center"><div class="eyebrow">My Dashboard · free</div>
-    <h2>Your whole portfolio, <span class="grad">live, in one place</span></h2>
-    <p class="sub">Type what you own once, in plain English (“10 shares of Apple, 5 VOO, $2,000 cash”). Waypoint keeps
-      it priced, compares it with the S&amp;P 500, adds your automatic investments for you and turns your own numbers into a
-      short to-do list.</p></div>
-  <div class="grid">
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>You vs the market</h3><p>Live value, today's movers, and how you're doing against the S&amp;P 500 this week, this year and over 12 months. Every account together or apart.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>A calendar of every day</h3><p>Each day shows how you did, dividends included. Market holidays get their own icon (a turkey for Thanksgiving, a present for Christmas), and dividends and earnings are marked too.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></div><h3>Dividends, fees and taxes</h3><p>Your yearly dividend income, what your funds really charge (and cheaper twins), and tax-loss opportunities you can act on.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg></div><h3>Diversification score</h3><p>Looks inside your funds to find hidden overlap and the companies you're really betting on, then scores the mix out of 100.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Rebalance day</h3><p>A live alarm-clock countdown to January 1st that turns amber, then rings red, plus the exact trades to get back to your mix.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div><h3>Alerts, even when closed</h3><p>Big drops, big movers, drift from your mix and tomorrow's dividends, from the system tray, plus an optional Sunday summary.</p></div>
-  </div>
-  <div class="row">
-    <div class="txt"><div class="eyebrow">Weekly suggestions</div><h3>A short to-do list from your own numbers</h3>
-      <p>No generic tips. Waypoint checks your drift, concentration, fees, cash and tax losses every week and lists
-        what it finds, in plain English.</p>
-      <ul class="check"><li>Exact trades to get back to your mix</li><li>Tax-loss swaps that keep you invested</li><li>Cheaper funds that track the same index</li></ul>
-      <div class="inline-cta"><a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try it free</a></div></div>
-    <div class="imgpair" style="grid-template-columns:1.2fr 1fr"><div class="imgbox"><img src="assets/card_suggestions.webp" alt="This week's suggestions" loading="lazy"></div>
-      <div class="live"><h4>Calendar <span class="muted" style="font-size:.8rem">every day, holidays marked</span></h4><div class="calmini" id="calmini"></div></div></div>
-  </div>
-  <div class="row rev">
-    <div class="txt reveal"><div class="eyebrow">New · Ideas, tested for you</div><h3>Diversify with proof, not guesses</h3>
-      <p>Leaning hard on one area? Waypoint finds funds and large, steady companies that cover what you're missing, then
-        quietly backtests each one with your holdings in the background, and with Pro projects both 20 years ahead.
-        You see the verdict, not a sales pitch: better, a trade-off, or not worth it.</p>
-      <ul class="check"><li>Funds need $1B+ in assets, low fees and 5+ years of history</li><li>Companies need a $10B+ market cap, real trading volume and calm swings</li><li>Tiny, thin or wild stocks are never suggested, however well they did</li></ul></div>
-    <div class="live reveal"><h4>Tested for you: 15% in XLV <span class="muted" style="font-size:.8rem">$49B fund</span></h4>
-      <p style="color:var(--amber);font-weight:700;margin-bottom:8px">A trade-off: worst drop 5 points smaller, for 3.6% a year less growth.</p>
-      <table><tr><th></th><th>As it is</th><th>With 15% XLV</th></tr>
-        <tr><td>Growth per year</td><td class="good">40.1%</td><td>36.4%</td></tr>
-        <tr><td>Worst drop</td><td>−70%</td><td class="good">−65%</td></tr>
-        <tr><td>Sharpe</td><td>0.88</td><td>0.88</td></tr></table>
-      <p class="fine" style="text-align:left">Example from a 3x Nasdaq portfolio. Pro adds a 20-year projection of both. A test, not advice.</p></div>
-  </div>
-  <div class="row rev">
-    <div class="txt"><div class="eyebrow">Show it off</div><h3>Share a snapshot in one click</h3>
-      <p>Turn any backtest, or your past year against the S&amp;P 500, into a clean image for a group chat or social post.
-        Dashboard snapshots show percentages only, never your dollar amounts, and your referral code earns you free Pro
-        when friends buy.</p></div>
-    <div class="imgbox"><img src="assets/share_card.webp" alt="A shareable backtest snapshot image" loading="lazy"></div>
-  </div>
-  <div class="row">
-    <div class="txt"><div class="eyebrow">AI assistant</div><h3>Ask in plain English. It runs on your PC.</h3>
-      <p>Waypoint Agent is free and private: it runs on your own computer with one-click setup. Ask what a number means,
-        update your holdings in your own words (“I still have my Apple, but 20% is now AMD”), or (Pro) have it build
-        portfolios. Prefer Grok, Gemini, ChatGPT, Claude or Perplexity? Connect your own key.</p></div>
-    <div class="imgbox"><img src="assets/app_ai.webp" alt="AI assistant building a portfolio" loading="lazy"></div>
-  </div>
-</div></section>
-
-<section id="accuracy"><div class="wrap">
-  <div class="center"><div class="eyebrow">Real prices, real returns</div>
-    <h2>The real fund, <span class="grad">not a model of it</span></h2>
+<section id="accuracy">
+  <div class="pagehead"><span class="kick">Real prices, real returns</span>
+    <h2>The real fund, not a model of it</h2>
     <p class="sub">This is a real tool for real people looking for real returns. Leveraged legs use the actual TQQQ, UPRO,
       QLD and SSO prices for every day those funds have existed. Only the years before they launched (like the 2000 and 2008
       crashes for TQQQ) are filled in by a model, and we checked that model against the real funds: within half a percent a
       year, erring on the cautious side.</p></div>
   <div class="acc">
-    <div class="panel"><h4>How good is the model for the years before TQQQ? Model vs the real fund</h4>
+    <div class="card"><h4>How good is the model for the years before TQQQ? Model vs the real fund</h4>
       <div class="cap">Monthly, log scale, 2010 to 2026. Both include fund costs and dividends.</div>
-      <svg viewBox="0 0 760 330" width="100%" role="img" aria-label="Waypoint model vs real TQQQ, growth of $1"><line x1="46" x2="750" y1="293.7" y2="293.7" stroke="rgba(148,163,184,.14)"/><text x="40" y="297.7" text-anchor="end" fill="#64748b" font-size="11">$1</text><line x1="46" x2="750" y1="187.6" y2="187.6" stroke="rgba(148,163,184,.14)"/><text x="40" y="191.6" text-anchor="end" fill="#64748b" font-size="11">$10</text><line x1="46" x2="750" y1="81.5" y2="81.5" stroke="rgba(148,163,184,.14)"/><text x="40" y="85.5" text-anchor="end" fill="#64748b" font-size="11">$100</text><text x="46.0" y="324" text-anchor="middle" fill="#64748b" font-size="11">2010</text><text x="168.6" y="324" text-anchor="middle" fill="#64748b" font-size="11">2013</text><text x="294.7" y="324" text-anchor="middle" fill="#64748b" font-size="11">2016</text><text x="420.8" y="324" text-anchor="middle" fill="#64748b" font-size="11">2019</text><text x="546.9" y="324" text-anchor="middle" fill="#64748b" font-size="11">2022</text><text x="672.9" y="324" text-anchor="middle" fill="#64748b" font-size="11">2025</text><polyline fill="none" stroke="#fbbf24" stroke-width="2.2" points="46.0,290.3 49.5,280.2 53.0,277.5 56.5,289.4 60.0,299.1 63.5,290.0 67.0,297.5 70.5,281.0 74.0,272.8 77.5,273.4 81.0,267.1 84.5,263.5 88.0,259.5 91.5,260.6 95.0,256.8 98.5,258.8 102.0,262.2 105.5,260.2 109.0,270.2 112.5,277.3 116.0,264.7 119.6,269.6 123.1,271.0 126.6,260.0 130.1,251.5 133.6,244.9 137.1,246.9 140.6,257.5 144.1,253.2 147.6,252.1 151.1,245.3 154.6,244.3 158.1,252.1 161.6,250.7 165.1,251.6 168.6,248.2 172.1,247.9 175.6,244.0 179.1,240.9 182.6,236.3 186.1,240.1 189.6,231.7 193.1,232.4 196.6,226.0 200.1,219.7 203.6,215.2 207.1,211.3 210.6,214.3 214.1,207.7 217.6,211.7 221.1,212.7 224.6,206.8 228.1,202.7 231.6,201.3 235.1,194.7 238.6,196.0 242.1,193.0 245.6,186.9 249.1,190.5 252.6,193.8 256.1,184.3 259.7,187.9 263.2,185.6 266.7,182.8 270.2,186.4 273.7,180.6 277.2,191.7 280.7,195.6 284.2,181.0 287.7,180.4 291.2,183.1 294.7,194.1 298.2,196.9 301.7,188.2 305.2,192.8 308.7,187.2 312.2,191.0 315.7,181.6 319.2,180.3 322.7,177.7 326.2,179.9 329.7,179.4 333.2,178.2 336.7,171.4 340.2,165.6 343.7,163.1 347.2,159.5 350.7,154.5 354.2,158.4 357.7,153.0 361.2,150.7 364.7,151.2 368.2,145.3 371.7,142.8 375.2,142.2 378.7,131.0 382.2,133.9 385.7,140.5 389.2,140.7 392.7,133.5 396.2,132.5 399.8,129.2 403.3,121.6 406.8,122.4 410.3,136.6 413.8,138.0 417.3,152.4 420.8,141.4 424.3,137.6 427.8,132.8 431.3,125.7 434.8,138.4 438.3,128.8 441.8,126.0 445.3,129.8 448.8,128.9 452.3,123.5 455.8,118.2 459.3,113.3 462.8,109.6 466.3,118.6 469.8,140.8 473.3,123.2 476.8,115.3 480.3,107.7 483.8,98.4 487.3,84.6 490.8,94.2 494.3,99.2 497.8,85.5 501.3,79.1 504.8,79.3 508.3,79.9 511.8,78.9 515.3,71.3 518.8,73.5 522.3,65.3 525.8,61.6 529.3,56.1 532.8,64.5 536.3,54.4 539.9,52.0 543.4,51.2 546.9,64.9 550.4,72.4 553.9,67.7 557.4,89.1 560.9,93.7 564.4,108.5 567.9,93.3 571.4,101.7 574.9,118.5 578.4,114.7 581.9,109.3 585.4,123.3 588.9,110.4 592.4,112.0 595.9,100.4 599.4,100.5 602.9,90.9 606.4,83.2 609.9,78.5 613.4,81.6 616.9,89.5 620.4,93.3 623.9,79.9 627.4,73.0 630.9,71.3 634.4,65.0 637.9,63.9 641.4,71.0 644.9,63.2 648.4,55.4 651.9,58.9 655.4,58.7 658.9,56.0 662.4,58.0 665.9,51.6 669.4,51.8 672.9,49.8 676.4,54.4 680.0,66.6 683.5,68.6 687.0,57.4 690.5,49.4 694.0,46.6 697.5,46.0 701.0,39.2 704.5,33.6 708.0,36.7 711.5,38.2 715.0,37.1 718.5,41.1 722.0,49.0 725.5,29.6 729.0,16.4 732.5,18.3 736.0,28.7 739.5,23.7 743.0,19.9 746.5,30.5 750.0,45.0"/><polyline fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-dasharray="6 4" points="46.0,290.4 49.5,280.3 53.0,277.6 56.5,289.7 60.0,299.1 63.5,290.0 67.0,297.8 70.5,281.1 74.0,272.9 77.5,273.5 81.0,267.3 84.5,263.8 88.0,259.8 91.5,260.9 95.0,257.2 98.5,259.2 102.0,262.6 105.5,260.7 109.0,270.8 112.5,278.0 116.0,265.3 119.6,270.2 123.1,271.5 126.6,260.5 130.1,252.2 133.6,245.6 137.1,247.7 140.6,258.2 144.1,254.0 147.6,253.0 151.1,246.3 154.6,245.3 158.1,253.2 161.6,251.8 165.1,252.7 168.6,249.4 172.1,249.2 175.6,245.2 179.1,242.2 182.6,237.5 186.1,241.3 189.6,233.0 193.1,233.8 196.6,227.5 200.1,221.1 203.6,216.5 207.1,212.7 210.6,215.7 214.1,209.1 217.6,213.2 221.1,214.2 224.6,208.4 228.1,204.2 231.6,202.9 235.1,196.3 238.6,197.6 242.1,194.6 245.6,188.6 249.1,192.1 252.6,195.5 256.1,186.1 259.7,189.7 263.2,187.3 266.7,184.5 270.2,188.3 273.7,182.5 277.2,193.5 280.7,197.4 284.2,182.9 287.7,182.3 291.2,185.1 294.7,196.1 298.2,199.0 301.7,190.2 305.2,195.0 308.7,189.4 312.2,193.2 315.7,183.9 319.2,182.6 322.7,179.9 326.2,182.2 329.7,181.9 333.2,180.6 336.7,173.9 340.2,168.1 343.7,165.6 347.2,162.1 350.7,157.1 354.2,160.8 357.7,155.6 361.2,153.2 364.7,153.9 368.2,148.0 371.7,145.6 375.2,145.0 378.7,133.8 382.2,136.7 385.7,143.5 389.2,143.6 392.7,136.4 396.2,135.3 399.8,132.0 403.3,124.6 406.8,125.3 410.3,139.5 413.8,141.0 417.3,155.2 420.8,144.3 424.3,140.6 427.8,135.8 431.3,128.8 434.8,141.4 438.3,131.9 441.8,129.2 445.3,133.0 448.8,132.1 452.3,126.7 455.8,121.5 459.3,116.5 462.8,112.8 466.3,122.6 469.8,143.2 473.3,125.9 476.8,117.7 480.3,110.1 483.8,101.0 487.3,87.1 490.8,96.9 494.3,102.2 497.8,88.2 501.3,81.9 504.8,82.1 508.3,82.8 511.8,81.6 515.3,74.0 518.8,76.2 522.3,68.1 525.8,64.4 529.3,58.9 532.8,67.3 536.3,57.2 539.9,54.8 543.4,54.0 546.9,67.6 550.4,75.2 553.9,70.2 557.4,91.9 560.9,96.3 564.4,111.0 567.9,95.7 571.4,104.1 574.9,120.9 578.4,117.0 581.9,111.4 585.4,125.5 588.9,112.5 592.4,114.1 595.9,102.6 599.4,102.6 602.9,93.0 606.4,85.4 609.9,80.8 613.4,83.9 616.9,91.8 620.4,95.7 623.9,82.3 627.4,75.4 630.9,73.8 634.4,67.4 637.9,66.4 641.4,73.6 644.9,66.1 648.4,58.0 651.9,61.6 655.4,61.4 658.9,58.8 662.4,60.8 665.9,54.3 669.4,54.6 672.9,52.5 676.4,57.1 680.0,69.3 683.5,71.3 687.0,60.1 690.5,52.1 694.0,49.3 697.5,48.7 701.0,42.0 704.5,36.5 708.0,39.5 711.5,41.0 715.0,39.9 718.5,43.9 722.0,51.7 725.5,32.3 729.0,19.1 732.5,20.9 736.0,31.4 739.5,26.5 743.0,22.6 746.5,33.2 750.0,47.8"/></svg>
-      <div class="legend"><span><i style="background:#60a5fa"></i>Waypoint model</span><span><i style="background:#fbbf24"></i>Real TQQQ</span></div>
+      <svg viewBox="0 0 760 330" width="100%" role="img" aria-label="Waypoint model vs real TQQQ, growth of $1"><line x1="46" x2="750" y1="293.7" y2="293.7" stroke="#24272c"/><text x="40" y="297.7" text-anchor="end" fill="#888e98" font-size="11">$1</text><line x1="46" x2="750" y1="187.6" y2="187.6" stroke="#24272c"/><text x="40" y="191.6" text-anchor="end" fill="#888e98" font-size="11">$10</text><line x1="46" x2="750" y1="81.5" y2="81.5" stroke="#24272c"/><text x="40" y="85.5" text-anchor="end" fill="#888e98" font-size="11">$100</text><text x="46.0" y="324" text-anchor="middle" fill="#888e98" font-size="11">2010</text><text x="168.6" y="324" text-anchor="middle" fill="#888e98" font-size="11">2013</text><text x="294.7" y="324" text-anchor="middle" fill="#888e98" font-size="11">2016</text><text x="420.8" y="324" text-anchor="middle" fill="#888e98" font-size="11">2019</text><text x="546.9" y="324" text-anchor="middle" fill="#888e98" font-size="11">2022</text><text x="672.9" y="324" text-anchor="middle" fill="#888e98" font-size="11">2025</text><polyline fill="none" stroke="#d9dbde" stroke-width="2.2" points="46.0,290.3 49.5,280.2 53.0,277.5 56.5,289.4 60.0,299.1 63.5,290.0 67.0,297.5 70.5,281.0 74.0,272.8 77.5,273.4 81.0,267.1 84.5,263.5 88.0,259.5 91.5,260.6 95.0,256.8 98.5,258.8 102.0,262.2 105.5,260.2 109.0,270.2 112.5,277.3 116.0,264.7 119.6,269.6 123.1,271.0 126.6,260.0 130.1,251.5 133.6,244.9 137.1,246.9 140.6,257.5 144.1,253.2 147.6,252.1 151.1,245.3 154.6,244.3 158.1,252.1 161.6,250.7 165.1,251.6 168.6,248.2 172.1,247.9 175.6,244.0 179.1,240.9 182.6,236.3 186.1,240.1 189.6,231.7 193.1,232.4 196.6,226.0 200.1,219.7 203.6,215.2 207.1,211.3 210.6,214.3 214.1,207.7 217.6,211.7 221.1,212.7 224.6,206.8 228.1,202.7 231.6,201.3 235.1,194.7 238.6,196.0 242.1,193.0 245.6,186.9 249.1,190.5 252.6,193.8 256.1,184.3 259.7,187.9 263.2,185.6 266.7,182.8 270.2,186.4 273.7,180.6 277.2,191.7 280.7,195.6 284.2,181.0 287.7,180.4 291.2,183.1 294.7,194.1 298.2,196.9 301.7,188.2 305.2,192.8 308.7,187.2 312.2,191.0 315.7,181.6 319.2,180.3 322.7,177.7 326.2,179.9 329.7,179.4 333.2,178.2 336.7,171.4 340.2,165.6 343.7,163.1 347.2,159.5 350.7,154.5 354.2,158.4 357.7,153.0 361.2,150.7 364.7,151.2 368.2,145.3 371.7,142.8 375.2,142.2 378.7,131.0 382.2,133.9 385.7,140.5 389.2,140.7 392.7,133.5 396.2,132.5 399.8,129.2 403.3,121.6 406.8,122.4 410.3,136.6 413.8,138.0 417.3,152.4 420.8,141.4 424.3,137.6 427.8,132.8 431.3,125.7 434.8,138.4 438.3,128.8 441.8,126.0 445.3,129.8 448.8,128.9 452.3,123.5 455.8,118.2 459.3,113.3 462.8,109.6 466.3,118.6 469.8,140.8 473.3,123.2 476.8,115.3 480.3,107.7 483.8,98.4 487.3,84.6 490.8,94.2 494.3,99.2 497.8,85.5 501.3,79.1 504.8,79.3 508.3,79.9 511.8,78.9 515.3,71.3 518.8,73.5 522.3,65.3 525.8,61.6 529.3,56.1 532.8,64.5 536.3,54.4 539.9,52.0 543.4,51.2 546.9,64.9 550.4,72.4 553.9,67.7 557.4,89.1 560.9,93.7 564.4,108.5 567.9,93.3 571.4,101.7 574.9,118.5 578.4,114.7 581.9,109.3 585.4,123.3 588.9,110.4 592.4,112.0 595.9,100.4 599.4,100.5 602.9,90.9 606.4,83.2 609.9,78.5 613.4,81.6 616.9,89.5 620.4,93.3 623.9,79.9 627.4,73.0 630.9,71.3 634.4,65.0 637.9,63.9 641.4,71.0 644.9,63.2 648.4,55.4 651.9,58.9 655.4,58.7 658.9,56.0 662.4,58.0 665.9,51.6 669.4,51.8 672.9,49.8 676.4,54.4 680.0,66.6 683.5,68.6 687.0,57.4 690.5,49.4 694.0,46.6 697.5,46.0 701.0,39.2 704.5,33.6 708.0,36.7 711.5,38.2 715.0,37.1 718.5,41.1 722.0,49.0 725.5,29.6 729.0,16.4 732.5,18.3 736.0,28.7 739.5,23.7 743.0,19.9 746.5,30.5 750.0,45.0"/><polyline fill="none" stroke="#888e98" stroke-width="2.2" stroke-dasharray="6 4" points="46.0,290.4 49.5,280.3 53.0,277.6 56.5,289.7 60.0,299.1 63.5,290.0 67.0,297.8 70.5,281.1 74.0,272.9 77.5,273.5 81.0,267.3 84.5,263.8 88.0,259.8 91.5,260.9 95.0,257.2 98.5,259.2 102.0,262.6 105.5,260.7 109.0,270.8 112.5,278.0 116.0,265.3 119.6,270.2 123.1,271.5 126.6,260.5 130.1,252.2 133.6,245.6 137.1,247.7 140.6,258.2 144.1,254.0 147.6,253.0 151.1,246.3 154.6,245.3 158.1,253.2 161.6,251.8 165.1,252.7 168.6,249.4 172.1,249.2 175.6,245.2 179.1,242.2 182.6,237.5 186.1,241.3 189.6,233.0 193.1,233.8 196.6,227.5 200.1,221.1 203.6,216.5 207.1,212.7 210.6,215.7 214.1,209.1 217.6,213.2 221.1,214.2 224.6,208.4 228.1,204.2 231.6,202.9 235.1,196.3 238.6,197.6 242.1,194.6 245.6,188.6 249.1,192.1 252.6,195.5 256.1,186.1 259.7,189.7 263.2,187.3 266.7,184.5 270.2,188.3 273.7,182.5 277.2,193.5 280.7,197.4 284.2,182.9 287.7,182.3 291.2,185.1 294.7,196.1 298.2,199.0 301.7,190.2 305.2,195.0 308.7,189.4 312.2,193.2 315.7,183.9 319.2,182.6 322.7,179.9 326.2,182.2 329.7,181.9 333.2,180.6 336.7,173.9 340.2,168.1 343.7,165.6 347.2,162.1 350.7,157.1 354.2,160.8 357.7,155.6 361.2,153.2 364.7,153.9 368.2,148.0 371.7,145.6 375.2,145.0 378.7,133.8 382.2,136.7 385.7,143.5 389.2,143.6 392.7,136.4 396.2,135.3 399.8,132.0 403.3,124.6 406.8,125.3 410.3,139.5 413.8,141.0 417.3,155.2 420.8,144.3 424.3,140.6 427.8,135.8 431.3,128.8 434.8,141.4 438.3,131.9 441.8,129.2 445.3,133.0 448.8,132.1 452.3,126.7 455.8,121.5 459.3,116.5 462.8,112.8 466.3,122.6 469.8,143.2 473.3,125.9 476.8,117.7 480.3,110.1 483.8,101.0 487.3,87.1 490.8,96.9 494.3,102.2 497.8,88.2 501.3,81.9 504.8,82.1 508.3,82.8 511.8,81.6 515.3,74.0 518.8,76.2 522.3,68.1 525.8,64.4 529.3,58.9 532.8,67.3 536.3,57.2 539.9,54.8 543.4,54.0 546.9,67.6 550.4,75.2 553.9,70.2 557.4,91.9 560.9,96.3 564.4,111.0 567.9,95.7 571.4,104.1 574.9,120.9 578.4,117.0 581.9,111.4 585.4,125.5 588.9,112.5 592.4,114.1 595.9,102.6 599.4,102.6 602.9,93.0 606.4,85.4 609.9,80.8 613.4,83.9 616.9,91.8 620.4,95.7 623.9,82.3 627.4,75.4 630.9,73.8 634.4,67.4 637.9,66.4 641.4,73.6 644.9,66.1 648.4,58.0 651.9,61.6 655.4,61.4 658.9,58.8 662.4,60.8 665.9,54.3 669.4,54.6 672.9,52.5 676.4,57.1 680.0,69.3 683.5,71.3 687.0,60.1 690.5,52.1 694.0,49.3 697.5,48.7 701.0,42.0 704.5,36.5 708.0,39.5 711.5,41.0 715.0,39.9 718.5,43.9 722.0,51.7 725.5,32.3 729.0,19.1 732.5,20.9 736.0,31.4 739.5,26.5 743.0,22.6 746.5,33.2 750.0,47.8"/></svg>
+      <div class="legend"><span><i style="border-top:3px dashed #888e98"></i>Waypoint model</span><span><i style="background:#d9dbde;height:3px"></i>Real TQQQ</span></div>
     </div>
-    <div class="panel"><h4>Measured results</h4><div class="cap">Full fund history, total return</div>
+    <div class="card"><h4>Measured results</h4><div class="cap">Full fund history, total return</div>
       <table>
         <tr><th></th><th>3x · TQQQ</th><th>2x · QLD</th></tr>
         <tr><td>Years compared</td><td>16.8</td><td>20.4</td></tr>
@@ -580,239 +706,339 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:1px;width:26
         <tr><td>Waypoint model, per year</td><td>37.43%</td><td>22.83%</td></tr>
         <tr><td>Difference</td><td class="good">-0.50%</td><td class="good">-0.24%</td></tr>
         <tr><td>Monthly correlation</td><td class="good">0.9998</td><td class="good">0.9997</td></tr>
-        <tr><td>Typical yearly gap</td><td>0.9%</td><td>0.6%</td></tr>
+        <tr><td>Median yearly gap (either way)</td><td>0.9%</td><td>0.6%</td></tr>
       </table>
       <p class="cap" style="margin-top:14px">A slightly negative difference means Waypoint's backtests come out a little
         <i>below</i> what the real fund delivered: never flattering.</p>
     </div>
   </div>
-</div></section>
+</section>
 
-<section id="pricing"><div class="wrap">
-  <div class="center"><div class="eyebrow">Pricing</div><h2>Start free. Add Pro for the full toolkit.</h2>
-    <p class="sub">Tracking your portfolio, the news and a monthly buy list are free. Pro adds projections, daily buy lists,
+<section id="pricing">
+  <div class="pagehead"><span class="kick">Pricing</span>
+    <h2>Start free. Add Pro for the full toolkit.</h2>
+    <p class="sub">Tracking your portfolio and a monthly buy list are free. Pro adds projections, daily buy lists,
       the A/B strategy and the full research lab.</p></div>
-  <div class="plans">
-    <div class="card plan"><span class="tag">Free</span><h3 style="margin-top:12px">Waypoint</h3>
-      <div class="price">$0 <small>forever, no card</small></div>
-      <ul class="check"><li>My Dashboard: live value, calendar, movers</li><li>Today's buy for monthly investing</li><li>News headlines, plus AI scans morning and evening</li><li>Dividends, fees, diversification, tax-loss hints</li><li>What-if trades and past performance of your portfolio</li><li>Alerts, the weekly summary and Waypoint Agent</li></ul>
+  <div class="plans" style="margin-top:0">
+    <div class="card plan"><span class="tag o">Free</span><h3 style="margin-top:12px">Waypoint</h3>
+      <div class="price"><span class="big">$0</span><small>forever, no card</small></div>
+      <ul class="check"><li>My Dashboard: live value and calendar</li><li>Today's buy for monthly investing</li><li>A mailbox for splits, updates and fund changes</li><li>Dividends, fees, diversification, tax-loss hints</li><li>Alerts, the weekly summary and the AI assistant on your own key</li></ul>
       <a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free</a></div>
-    <div class="card plan hl"><span class="tag p">Pro · 7 days free</span><h3 style="margin-top:12px">Waypoint Pro</h3>
-      <div class="price">$10 <small>a month after a 7-day free trial · cancel any time</small></div>
-      <ul class="check"><li>Forecasts and the goal planner</li><li>Daily buy signals on your phone, dip buying, A/B and Shock aware</li><li>AI news scans every 1 to 4 hours, phone alerts</li><li>The A/B strategy: Type B portfolios, switch alerts and exact trades</li><li>Backtest any portfolio or strategy, full history</li><li>Recession dashboard, optimizers and AI that builds portfolios</li></ul>
-      <a class="btn pro dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download and start your free trial</a>
+    <div class="card hero plan"><span class="tag">Pro · 7 days free</span><h3 style="margin-top:12px">Waypoint Pro</h3>
+      <div class="price"><span class="big">$10</span><small>a month after a 7-day free trial · cancel any time</small></div>
+      <ul class="check"><li>Forecasts and the goal planner</li><li>Daily buy signals on your phone, dip buying, A/B and Shock aware</li><li>Phone notifications, fund changes included</li><li>The A/B strategy: Type B portfolios, switch alerts and exact trades</li><li>Backtest any portfolio or strategy, full history</li><li>Recession dashboard, optimizers, and AI that enters the portfolios you describe</li></ul>
+      <a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download and start your free trial</a>
       <p class="fine">Start the trial from Account in the app. Secure checkout by Stripe; Waypoint never sees your card.</p></div>
   </div>
-  <table class="compare panel">
-    <tr><th></th><th>Free</th><th>Pro</th></tr>
-    <tr><td>Live portfolio tracking, all accounts</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-    <tr><td>Calendar returns, dividends, fees, diversification</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-    <tr><td>What-if trades, tax-loss hints, shareable snapshots</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-    <tr><td>Recession dashboard (18 Federal Reserve indicators)</td><td class="no">—</td><td class="yes">✓</td></tr>
-    <tr><td>Type B portfolios, switch alerts and exact trades</td><td class="no">—</td><td class="yes">✓</td></tr>
-    <tr><td>Backtests of every strategy, back to 1985</td><td class="no">Your portfolio</td><td class="yes">✓</td></tr>
-    <tr><td>Forecasts and the goal planner</td><td class="no">—</td><td class="yes">✓</td></tr>
-    <tr><td>Today's buy: exact shares, every buy rebalances</td><td>Monthly</td><td class="yes">Daily, weekly, monthly</td></tr>
-    <tr><td>News about your holdings</td><td>Headlines + 2 AI scans a day</td><td class="yes">Every 1–4 hours, phone alerts</td></tr>
+  <div class="cmpwrap"><table class="cmp">
+    <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+    <tr><td>Live portfolio tracking, all accounts</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>Calendar returns, dividends, fees, diversification</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>Tax-loss hints, shareable snapshots</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>Recession dashboard (18 Federal Reserve indicators)</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+    <tr><td>Type B portfolios, switch alerts and exact trades</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+    <tr><td>Backtests of every strategy, back to 1985</td><td class="no">Your portfolio</td><td class="yes">Included</td></tr>
+    <tr><td>Forecasts and the goal planner</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+    <tr><td>Today's buy: exact shares, split by your target mix</td><td>Monthly</td><td class="yes">Daily, weekly, monthly</td></tr>
+    <tr><td>Fund changes in the mailbox (splits, and closures your AI finds)</td><td class="yes">Included</td><td class="yes">Included, plus phone alerts</td></tr>
     <tr><td>Buy the dips with future money</td><td>In backtests</td><td class="yes">Backtests + Today's buy, instant alerts</td></tr>
     <tr><td>Diversification ideas tested in the background</td><td>Backtests</td><td class="yes">Backtests + 20-year projections</td></tr>
-    <tr><td>AI assistant</td><td>Answers questions</td><td class="yes">Builds portfolios too</td></tr>
-  </table>
-  <p class="center" style="color:var(--muted);margin-top:22px">Refer a friend who buys Pro and get a month of Pro free, up to 4 months each from your 15th buyer.</p>
-</div></section>
+    <tr><td>AI assistant (your own key)</td><td>Answers questions</td><td class="yes">Enters the portfolios you describe too</td></tr>
+  </table></div>
+  <p style="color:var(--tx2);margin-top:16px">Refer a friend who buys Pro and get a month of Pro free, up to 4 months each from your 15th buyer.</p>
+</section>
 
-<section id="faq"><div class="wrap">
-  <div class="center"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
+<section id="faq">
+  <div class="pagehead"><span class="kick">FAQ</span>
+    <h2>Questions</h2></div>
   <div class="faq">
     <details><summary>How does the free trial work?</summary><p>Start it from Account in the app. Pro is free for 7 days, then $10 a month. Cancel any time before the trial ends and you won't be charged; Waypoint reminds you two days before. One trial per person. Payments are handled by Stripe (shown as Link), which also adds any sales tax or VAT where you live.</p></details>
-    <details><summary>I don't know what to invest in. Where do I start?</summary><p>Answer the four setup questions when you first open Waypoint (or later from Settings, "Set up taxes and goals"). It compares four ready-made starters, Careful, Balanced, Growth and Aggressive, against your own goal and suggests one. Each is a starting idea, not advice: you choose, and you can undo it.</p></details>
+    <details><summary>I don't know what to invest in. Where do I start?</summary><p>Answer the setup questions when you first open Waypoint (or later from Settings, "Set up taxes and goals"). Then build your own plan: set your own Type A mix and, with Pro or the trial, a Type B for recessions, and backtest it before you use it. Setup shows the Owner's mix, Waypoint's owner's own mix (3x leveraged, high risk), only if you choose to look at it; you can use it or build your own, and it is not a plan made for you. Nothing here is advice: you choose, and you can undo it.</p></details>
     <details><summary>Is Waypoint financial advice?</summary><p>No. Waypoint is an educational tool. Its signals and suggestions are rules of thumb based on public data and your own numbers, and past results don't predict the future. Talk to a licensed professional before acting.</p></details>
-    <details><summary>Do I have to link my brokerage?</summary><p>No, and Waypoint will never ask for your brokerage login. You type in what you own once (plain English works), and it prices everything with public market data.</p></details>
-    <details><summary>Does my data get uploaded anywhere?</summary><p>No. Your holdings, portfolios, results and AI chats stay in your own Windows user folder. Online we keep only what an account needs, plus technical error reports you can turn off. Read the <a href="privacy.html">Privacy Policy</a>.</p></details>
+    <details><summary>Which broker does Waypoint work with?</summary><p>Alpaca. You can link an Alpaca paper account with API keys (never your password), and Sync shows it in Waypoint. You can also type in what you own; plain English works. Your keys stay on your PC.</p></details>
+    <details><summary>Does my data get uploaded anywhere?</summary><p>Your holdings, portfolios, results and AI chats are kept in your own Windows user folder, not sent to us. If you connect an AI assistant with your own key, what you send goes to the provider you picked. On the Free plan that is your messages and a summary of your latest backtest; with Pro, it also includes your portfolios, glidepaths and holdings. On any plan, the Ask AI box in What I hold now sends your message and that account's holdings (ticker symbols, share counts, their dollar values and the cash), so it can work out the change. Once a day the fund check sends only your funds' tickers and the date. Online we keep only what an account needs, plus technical error reports you can turn off. Read the <a href="privacy.html">Privacy Policy</a>.</p></details>
     <details><summary>How does the recession signal work?</summary><p>It scores 18 official indicators from the Federal Reserve (jobs, output, housing, credit, the yield curve and more) green, yellow or red, and combines them into a 0–100 score. Recessionary, or cautionary while markets are also stressed, means switch to your Type B portfolio.</p></details>
     <details><summary>I used Ballast. Is this the same app?</summary><p>Yes. Ballast is now Waypoint. It updates in place, and your portfolios, holdings and settings carry over.</p></details>
     <details><summary>Does it work on Mac?</summary><p>Not yet. Waypoint supports Windows 10 and 11 (64-bit).</p></details>
     <details><summary>Windows says "Windows protected your PC". Is it safe?</summary><p>Windows shows that for new apps that aren't code-signed yet. Click <b>More info → Run anyway</b>. The installer needs no administrator rights and adds a normal uninstaller under Settings → Apps.</p></details>
   </div>
-  <div class="final"><img src="assets/icon.png" alt="">
-    <h2>Pick your road before the market picks it for you.</h2>
-    <p class="sub" style="margin:0 auto 28px">Free for Windows. Your data stays yours.</p>
-    <div class="cta"><a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-      Download Waypoint <span class="dlver"></span></a><a class="btn ghost" href="#pricing">Compare Free and Pro</a></div></div>
-</div></section>
+</section>
+
+<div class="card hero closing"><img src="assets/icon.png" width="56" height="56" alt="">
+  <h2>Pick your road before the market picks it for you.</h2>
+  <p class="sub">Free for Windows. Your data stays yours.</p>
+  <div class="ctas"><a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download Waypoint <span class="dlver"></span></a><a class="btn" href="#pricing">Compare Free and Pro</a></div></div>
 
 <footer>
-  <div class="wrap">
-    <div><a class="logo" href="#" style="font-size:1.05rem"><img src="assets/mark.png" alt="" style="width:24px;height:24px">Waypoint</a></div>
-    <div style="display:flex;gap:22px;flex-wrap:wrap"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="disclaimers.html">Disclaimers</a>
-      <a href="https://github.com/Eluder01/Ballast-releases/releases">All releases</a></div>
+  <div class="frow">
+    <div class="flogo"><img class="mark" src="assets/mark.png" width="24" height="24" alt="">Waypoint</div>
+    <nav aria-label="Legal"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="disclaimers.html">Disclaimers</a>
+      <a href="https://github.com/Eluder01/Ballast-releases/releases">All releases</a></nav>
   </div>
   <p class="disc">Waypoint is an educational tool, not financial, investment or tax advice. All results are hypothetical and based on
     historical or simulated data. Past performance does not guarantee future results. Leveraged funds are high-risk and can lose
-    most of their value. TQQQ, QLD, UPRO and SSO are trademarks of ProShares. News outlets named above are listed only as examples of public sources an
-    AI search can read; none is affiliated with or endorses Waypoint. Example cards on this page are illustrations, not real data.
+    most of their value. TQQQ, QLD, UPRO and SSO are trademarks of ProShares. Other company and product names belong to their owners; none is affiliated with or endorses Waypoint. Example cards on this page are illustrations, not real data.
     Glidepath backtests switch on recession dates known only afterwards, or on a rule chosen by testing on the same past data,
     so live results would be lower. Where this page says Waypoint tells you, calls it, or shows what to buy, sell or switch, it
     means Waypoint works out what the plan and rules you chose say; nothing here is a recommendation. The "Tested for you"
-    example uses a 3x leveraged, high-risk Nasdaq portfolio, not a typical result or one Waypoint suggests. "Federal Reserve"
+    example uses a 3x leveraged, high-risk Nasdaq portfolio, not a result to expect or one Waypoint suggests. "Federal Reserve"
     indicators are public economic data from the FRED® database, many published by other agencies. This product uses the
-    FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. The AI assistant and AI news notes are
-    written by AI and can be wrong, and some of our videos use an AI-generated voice. "No credit card" means the download and
+    FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. The AI assistant and the fund changes
+    your AI finds are written by AI and can be wrong, and some of our videos use an AI-generated voice. "No credit card" means the download and
     the Free plan: starting the Pro trial needs a payment method. Pro is free for 7 days, then $10 a month, renewing
     automatically every month until you cancel.</p>
 </footer>
 
-<script>
-(function(){var w=document.getElementById('setupwin');if(!w)return;var v=w.querySelector('.view');
-  function f(){w.classList.toggle('end',v.scrollTop+v.clientHeight>=v.scrollHeight-8)}
-  v.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();
-  var im=v.querySelector('img');if(im&&!im.complete)im.addEventListener('load',f);})();
-</script>
-<script>
-// point every download button at the newest installer
-fetch("https://api.github.com/repos/Eluder01/Ballast-releases/releases/latest").then(r => r.json()).then(rel => {
-  const as = rel.assets || [];
-  const a = as.find(x => /^Waypoint-Setup-.*\.exe$/.test(x.name)) || as.find(x => /^Ballast-Setup-.*\.exe$/.test(x.name));
-  if (!a) return;
-  document.querySelectorAll("a.dl").forEach(el => el.href = a.browser_download_url);
-  document.querySelectorAll(".dlver").forEach(el => el.textContent = (rel.tag_name || "").replace(/^v/, "v"));
-  document.querySelectorAll(".dlsize").forEach(el => el.textContent = Math.round(a.size / 1e6) + " MB");
-}).catch(() => {});
+</div></main>
 
-// phones and tablets: Waypoint is for Windows PCs, so "Download" sends the link to your computer instead
-const onPhone = matchMedia("(pointer:coarse)").matches && innerWidth < 900;
-if (onPhone) {
-  document.querySelectorAll("a.dl").forEach(el => {
-    const label = el.classList.contains("sm") ? "Get it for PC" : "Send to my PC";
-    const svg = el.querySelector("svg");
-    el.textContent = label;
-    if (svg) el.prepend(svg);
-    el.addEventListener("click", async e => {
-      e.preventDefault();
-      const url = location.href.split("#")[0].split("?")[0];
-      try {
-        if (navigator.share) { await navigator.share({title: "Waypoint for Windows", text: "Download Waypoint on my PC", url}); return; }
-        await navigator.clipboard.writeText(url);
-      } catch (_) { /* cancelled */ }
-      toast("Waypoint runs on Windows PCs. Link copied: open it on your computer to download.");
+<!-- the example dashboard cards, cloned into the data-slot boxes: DashCard tiles (content first, label row last) -->
+<template id="t-buy">
+  <div class="tb">
+    <div class="amtrow"><span class="amt">$55.32</span><span class="tx2">+$4.12 dividends · +$1.20 saved from before</span><span class="tag o">Due today</span></div>
+    <table class="tbl"><tr><td class="act">Buy</td><td><b>0.0712</b> VOO</td><td class="r">≈ $41.30</td></tr>
+      <tr><td class="act">Buy</td><td><b>0.2291</b> SCHD</td><td class="r">≈ $6.42</td></tr>
+      <tr><td class="act">Buy</td><td><b>0.0253</b> GLD</td><td class="r">≈ $7.60</td></tr></table>
+    <p class="tx2">Why this looks different: the Shock filter turned on yesterday (credit stress). Until it clears, part of your
+      mix builds up in gold. Waypoint switches back automatically.</p>
+    <div class="bought"><button class="btn primary boughtbtn" type="button">I bought it</button></div>
+    <p class="dim">Streak <b class="streak">11</b> in a row · <b>$2,640</b> invested with Waypoint</p>
+    <p class="dim">Example. Fractional or whole shares, as you choose. Missed days roll over.</p>
+  </div>
+  <div class="fl"></div>
+  <div class="tl"><span class="lab">Today's buy</span></div>
+</template>
+
+<template id="t-clock">
+  <div class="tb">
+    <div class="cdwrap">
+      <p class="cdl" role="timer"><span class="tdy">Today</span><span class="cdd">0</span><span class="u">&nbsp;days </span><span class="cdh">0</span><span class="u">&nbsp;h&nbsp;</span><span class="cdm">0</span><span class="u">&nbsp;min&nbsp;</span><span class="cds">00</span><span class="u us">&nbsp;s</span></p>
+      <p class="tx2">until January 1: rebalance back to your mix.</p>
+    </div>
+  </div>
+  <div class="fl"></div>
+  <div class="tl"><span class="lab">Rebalance day</span></div>
+</template>
+
+<template id="t-cal">
+  <div class="tb">
+    <div class="cal"><div class="mon"></div>
+      <div class="wds" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="days"></div></div>
+    <p class="dim">every day, holidays marked</p>
+  </div>
+  <div class="fl"></div>
+  <div class="tl"><span class="lab">Calendar</span><button class="ca calprev" type="button" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button class="ca calnext" type="button" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+</template>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  // shared example cards
+  var slots={buy:'t-buy',clock:'t-clock',clock2:'t-clock',cal:'t-cal',cal2:'t-cal'};
+  $$('[data-slot]').forEach(function(el){el.appendChild(document.getElementById(slots[el.dataset.slot]).content.cloneNode(true));
+    if(el.hasAttribute('data-example')){var p=document.createElement('p');p.className='dim';p.textContent='Example.';el.querySelector('.tb').appendChild(p)}});
+
+  // point every download button at the newest installer
+  fetch("https://api.github.com/repos/Eluder01/Ballast-releases/releases/latest").then(function(r){return r.json()}).then(function(rel){
+    var as=rel.assets||[];
+    var a=as.find(function(x){return /^Waypoint-Setup-.*\.exe$/.test(x.name)})||as.find(function(x){return /^Ballast-Setup-.*\.exe$/.test(x.name)});
+    if(!a)return;
+    $$("a.dl").forEach(function(el){el.href=a.browser_download_url});
+    $$(".dlver").forEach(function(el){el.textContent=(rel.tag_name||"").replace(/^v/,"v")});
+    $$(".dlsize").forEach(function(el){el.textContent=Math.round(a.size/1e6)+" MB"});
+  }).catch(function(){});
+
+  // phones and tablets: Waypoint is for Windows PCs, so "Download" sends the link to your computer instead
+  function toast(msg){
+    var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;
+    document.body.appendChild(t);setTimeout(function(){t.remove()},4500);
+  }
+  if(matchMedia("(pointer:coarse)").matches&&innerWidth<900){
+    $$("a.dl").forEach(function(el){
+      el.textContent=el.classList.contains("sm")?"Get it for PC":"Send to my PC";
+      el.addEventListener("click",async function(e){
+        e.preventDefault();
+        var url=location.href.split("#")[0].split("?")[0];
+        try{
+          if(navigator.share){await navigator.share({title:"Waypoint for Windows",text:"Download Waypoint on my PC",url:url});return}
+          await navigator.clipboard.writeText(url);
+        }catch(_){ /* cancelled */ }
+        toast("Waypoint runs on Windows PCs. Link copied: open it on your computer to download.");
+      });
+    });
+  }
+
+  // click a screenshot to see it bigger, right here; click anywhere (or Esc) to close
+  var lb=document.createElement("div");
+  lb.className="lightbox";
+  lb.innerHTML='<button class="x" type="button" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button><img alt="">';
+  document.body.appendChild(lb);
+  var lbImg=$("img",lb);
+  function closeLb(){lb.classList.remove("on");document.body.style.overflow=""}
+  lb.addEventListener("click",function(e){if(e.target!==lbImg)closeLb()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("on"))closeLb()});
+  $$(".frame img").forEach(function(img){
+    img.addEventListener("click",function(){
+      lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt;lb.classList.add("on");document.body.style.overflow="hidden";
     });
   });
-}
-function toast(msg) {
-  const t = document.createElement("div");
-  t.textContent = msg;
-  t.style.cssText = "position:fixed;left:16px;right:16px;bottom:20px;z-index:99;padding:14px 18px;border-radius:14px;" +
-    "background:#15123a;border:1px solid rgba(175,169,236,.4);color:#eef0ff;font-size:.95rem;box-shadow:0 10px 40px rgba(0,0,0,.6)";
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 4500);
-}
-// click a screenshot to see it bigger, right here; click anywhere (or Esc) to close
-const lb = document.createElement("div");
-lb.className = "lightbox";
-lb.innerHTML = '<button class="x" aria-label="Close">×</button><img alt="">';
-document.body.appendChild(lb);
-const lbImg = lb.querySelector("img");
-const closeLb = () => { lb.classList.remove("on"); document.body.style.overflow = ""; };
-lb.addEventListener("click", e => { if (e.target !== lbImg) closeLb(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
-document.querySelectorAll(".imgbox img, .shot img").forEach(img => {
-  img.style.cursor = "zoom-in";
-  img.addEventListener("click", () => {
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt;
-    lb.classList.add("on");
-    document.body.style.overflow = "hidden";
-  });
-});
 
-// fade sections in as they scroll into view; play each demo once it's visible
-const seen = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add("in");
-  if (e.target.id === "buycard") playBuy();
-  if (e.target.parentElement && e.target.querySelector && e.target.querySelector("#phone")) playPhone();
-  if (e.target.dataset.count) countUp(e.target);
-  seen.unobserve(e.target);
-}), {threshold: .25});
-document.querySelectorAll(".reveal, #fork, [data-count]").forEach(el => seen.observe(el));
-
-function countUp(el) {
-  const to = +el.dataset.count, plain = el.dataset.plain, from = plain ? to - 40 : 0, t0 = performance.now();
-  const step = t => { const f = Math.min(1, (t - t0) / 1400), v = Math.round(from + (to - from) * (1 - Math.pow(1 - f, 3)));
-    el.textContent = plain ? v : v.toLocaleString(); if (f < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-
-function playBuy() {
-  const rows = document.querySelectorAll("#buycard tr"), amt = document.getElementById("buyamt"), why = document.querySelector("#buycard .why");
-  const t0 = performance.now();
-  const tick = t => { const f = Math.min(1, (t - t0) / 1100); amt.textContent = (55.32 * (1 - Math.pow(1 - f, 3))).toFixed(2);
-    if (f < 1) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-  rows.forEach((r, i) => setTimeout(() => r.classList.add("on"), 500 + i * 380));
-  setTimeout(() => why.classList.add("on"), 1900);
-}
-document.getElementById("boughtbtn").addEventListener("click", e => {
-  const s = document.getElementById("streak");
-  s.textContent = +s.textContent + 1;
-  e.currentTarget.textContent = "✓ All caught up";
-  e.currentTarget.disabled = true;
-});
-
-function playPhone() {
-  document.querySelectorAll("#phone .note").forEach((n, i) => setTimeout(() => n.classList.add("on"), 400 + i * 1500));
-}
-
-// the news feed: stories arrive one by one, newest pinned on top
-(function () {
-  const items = [...document.querySelectorAll("#newsfeed .nitem")];
-  const feed = new IntersectionObserver(es => { if (es[0].isIntersecting) { items.forEach((n, i) => setTimeout(() => n.classList.add("on"), 300 + i * 700)); feed.disconnect(); } }, {threshold: .3});
-  feed.observe(document.getElementById("newsfeed"));
-})();
-
-// live rebalance clock: real hands, a real countdown to January 1, colour by how close it is
-(function () {
-  const $ = id => document.getElementById(id);
-  const tick = () => {
-    const now = new Date(), jan1 = new Date(now.getFullYear() + 1, 0, 1), left = Math.max(0, jan1 - now) / 1000;
-    const d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = Math.floor(left % 60);
-    $("cdd").textContent = d; $("cdh").textContent = h; $("cdm").textContent = m; $("cds").textContent = String(s).padStart(2, "0");
-    const col = d > 45 ? "#22c55e" : d > 10 ? "#fbbf24" : "#f87171";
-    $("cdd").style.color = col;
-    const g = $("clk"); g.setAttribute("fill", col); g.setAttribute("stroke", col);
-    $("sh").setAttribute("stroke", col); $("hub").setAttribute("fill", col);
-    $("clock").classList.toggle("ring", d <= 10);
-    const sec = now.getSeconds(), min = now.getMinutes() + sec / 60, hr = now.getHours() % 12 + min / 60;
-    $("hh").setAttribute("transform", `rotate(${hr * 30})`);
-    $("mh").setAttribute("transform", `rotate(${min * 6})`);
-    $("sh").setAttribute("transform", `rotate(${sec * 6})`);
-  };
-  tick(); setInterval(tick, 1000);
-})();
-
-// a little calendar: this month, tinted days, holidays with their icons
-(function () {
-  const el = document.getElementById("calmini"); if (!el) return;
-  const now = new Date(), y = now.getFullYear(), mo = now.getMonth();
-  const nth = (m, wd, n) => { const d = new Date(y, m, 1); let c = 0; while (true) { if (d.getDay() === wd && ++c === n) return d.getDate(); d.setDate(d.getDate() + 1); } };
-  const last = (m, wd) => { const d = new Date(y, m + 1, 0); while (d.getDay() !== wd) d.setDate(d.getDate() - 1); return d.getDate(); };
-  const hol = {"0-1": "🎉", ["0-" + nth(0, 1, 3)]: "🕊️", "1-14": "❤️", ["1-" + nth(1, 1, 3)]: "🎩", "2-17": "☘️", ["4-" + last(4, 1)]: "🎖️",
-    "5-19": "⭐", "6-4": "🎆", ["8-" + nth(8, 1, 1)]: "🛠️", "9-31": "🎃", "10-11": "🎖️", ["10-" + nth(10, 4, 4)]: "🦃",
-    ["10-" + (nth(10, 4, 4) + 1)]: "🛍️", "11-24": "🎄", "11-25": "🎁", "11-31": "🥂"};
-  ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach(d => el.insertAdjacentHTML("beforeend", `<div class="h">${d}</div>`));
-  const first = (new Date(y, mo, 1).getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
-  for (let i = 0; i < first; i++) el.insertAdjacentHTML("beforeend", "<div style='background:none'></div>");
-  let seed = mo * 31 + 7;
-  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let d = 1; d <= days; d++) {
-    const wd = (first + d - 1) % 7, ic = hol[mo + "-" + d], past = d < now.getDate();
-    const closed = ic && /🎉|🕊️|🎩|🎖️|⭐|🎆|🛠️|🦃|🎁/.test(ic) && !(mo === 10 && d === 11);  // NYSE holidays (not Veterans Day)
-    let cls = "", sub = "";
-    if (wd < 5 && past && !closed) { const v = (rnd() - .45) * 3; cls = v >= 0 ? "up" : "dn"; sub = `<em style="color:${v >= 0 ? "#bbf7d0" : "#fecaca"}">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</em>`; }
-    if (ic) sub += `<span class="hol">${ic}</span>` + (closed && wd < 5 ? `<em style="color:#6b7095">Closed</em>` : "");
-    el.insertAdjacentHTML("beforeend", `<div class="${cls}"${d === now.getDate() ? " style='outline:1.5px solid #e2e8f0'" : ""}>${d}${sub}</div>`);
+  // sidebar: highlight the part in view, click to scroll, and move focus to that part's heading
+  var links=$$('.nav a[data-sec]'), secs=links.map(function(a){return document.getElementById(a.dataset.sec)});
+  secs.forEach(function(s){var h=$('h1,h2',s);if(h)h.setAttribute('tabindex','-1')});
+  var current='';
+  function mark(id){
+    if(id===current)return;current=id;
+    links.forEach(function(a){if(a.dataset.sec===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
   }
+  // The part in view is the last one whose top has passed a line near the top of the window (140 px at most, so a
+  // short part still wins when it is scrolled to the top); at the very bottom, the last part.
+  var lock=0, lockT;
+  function spy(){
+    if(lock)return;
+    var y=Math.min(innerHeight*.35,140), id=secs[0].id, i;
+    for(i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=y)id=secs[i].id}
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)id=secs[secs.length-1].id;
+    mark(id);
+  }
+  // while a clicked row's scroll is still moving, its row stays highlighted instead of flickering through the parts
+  function unlockSoon(ms){clearTimeout(lockT);lockT=setTimeout(function(){lock=0;spy()},ms)}
+  addEventListener('scroll',function(){if(lock)unlockSoon(180);else spy()},{passive:true});
+  addEventListener('resize',spy);
+  addEventListener('load',spy);
+  links.forEach(function(a){a.addEventListener('click',function(){
+    mark(a.dataset.sec);lock=1;unlockSoon(900);closeMenu();
+    // the browser's own jump to #id clears focus afterwards, so the heading takes it a moment later
+    var h=$('h1,h2',document.getElementById(a.dataset.sec));if(h)setTimeout(function(){h.focus({preventScroll:true})},30);
+  })});
+  // a page opened on #faq (or any part) starts with that row selected
+  var want=location.hash.slice(1);
+  if(want&&links.some(function(a){return a.dataset.sec===want})){mark(want);lock=1;unlockSoon(900)}
+  else spy();
+
+  // phones: menu panel
+  var side=$('#side'), mb=$('#menubtn');
+  function closeMenu(){side.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');document.body.style.overflow=''}
+  function openMenu(){side.classList.add('open');mb.setAttribute('aria-expanded','true');mb.setAttribute('aria-label','Close menu');document.body.style.overflow='hidden'}
+  mb.addEventListener('click',function(){side.classList.contains('open')?closeMenu():openMenu()});
+  $$('.dlwrap a').forEach(function(a){a.addEventListener('click',closeMenu)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&side.classList.contains('open')){closeMenu();mb.focus()}});
+  matchMedia('(max-width:899px)').addEventListener('change',function(m){if(!m.matches)closeMenu()});
+
+  // the cards' fold arrow (DashCard: "Fold this card up"); the Calendar's arrows go before it
+  $$('.tile .tl').forEach(function(row){
+    var b=document.createElement('button');
+    b.type='button';b.className='ca fold';b.title='Fold this card up';
+    b.setAttribute('aria-label','Fold or unfold this card');b.setAttribute('aria-expanded','true');
+    b.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-up"/></svg>';
+    row.appendChild(b);
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.ca.fold');if(!b)return;
+    var c=b.closest('.tile'), f=!c.classList.contains('folded');
+    c.classList.toggle('folded',f);b.setAttribute('aria-expanded',String(!f));
+    b.title=f?'Unfold this card':'Fold this card up';
+    $('use',b).setAttribute('href',f?'#i-down':'#i-up');
+  });
+
+  // Today's buy: "I bought it" (the app says "Saved", then the card is caught up)
+  $$('.boughtbtn').forEach(function(b){b.addEventListener('click',function(){
+    var s=$('.streak',b.closest('.tile'));if(s)s.textContent=+s.textContent+1;
+    b.textContent='Saved';b.disabled=true;
+    setTimeout(function(){b.textContent='All caught up'},1500);
+  })});
+
+  // Rebalance day: a real countdown to January 1, in the text colour (Graphite shows no clock)
+  function countdown(){
+    var now=new Date(), jan1=new Date(now.getFullYear()+1,0,1), left=Math.max(0,jan1-now)/1000;
+    var d=Math.floor(left/86400), h=Math.floor(left%86400/3600), m=Math.floor(left%3600/60), s=Math.floor(left%60);
+    var isday=now.getMonth()===0&&now.getDate()===1;
+    $$('.cdl').forEach(function(b){
+      b.classList.toggle('isday',isday);
+      $('.cdd',b).textContent=d;$('.cdh',b).textContent=h;$('.cdm',b).textContent=m;$('.cds',b).textContent=String(s).padStart(2,'0');
+    });
+  }
+  countdown();setInterval(countdown,1000);
+
+  // Calendar: this month as MonthCalendar draws it, with made-up results on the past trading days (the same seeded
+  // numbers as the live site); the arrows change the month
+  (function(){
+    var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var PANEL=[19,21,24], WEEKEND=[14,15,17], GAIN=[79,178,134], LOSS=[224,96,90];
+    function hex(c){return '#'+c.map(function(v){return ('0'+Math.round(v).toString(16)).slice(-2)}).join('')}
+    function mix(a,b,t){return [0,1,2].map(function(i){return a[i]*(1-t)+b[i]*t})}
+    function key(d){return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
+    function day(y,m,d){return new Date(y,m,d)}
+    function wd(d){return (d.getDay()+6)%7}  // Mon=0, as in Python
+    function easter(y){
+      var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30,
+        i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31);
+      return day(y,mo-1,(h+l-7*mm+114)%31+1);
+    }
+    var cache={};
+    function hols(y){  // dash.holidays(): name and the market's day ('closed', 'early' or '')
+      if(cache[y])return cache[y];
+      var out={};
+      function add(d,name,mk){var k=key(d);if(!(k in out))out[k]={name:name,mk:mk||''}}
+      function nth(m,w,n){var a=[],last=day(y,m+1,0).getDate();for(var i=1;i<=last;i++){var d=day(y,m,i);if(wd(d)===w)a.push(d)}return n<0?a[a.length+n]:a[n-1]}
+      function obs(d){var w=wd(d);return w===5?day(d.getFullYear(),d.getMonth(),d.getDate()-1):w===6?day(d.getFullYear(),d.getMonth(),d.getDate()+1):d}
+      var nyd=day(y,0,1);
+      if(wd(nyd)!==5)add(obs(nyd),"New Year's Day",'closed');
+      add(nyd,"New Year's Day");
+      add(nth(0,0,3),'Martin Luther King Jr. Day','closed');
+      add(day(y,1,14),"Valentine's Day");
+      add(nth(1,0,3),"Presidents' Day",'closed');
+      add(day(y,2,17),"St. Patrick's Day");
+      var e=easter(y);add(day(e.getFullYear(),e.getMonth(),e.getDate()-2),'Good Friday','closed');add(e,'Easter');
+      add(nth(4,6,2),"Mother's Day");
+      add(nth(4,0,-1),'Memorial Day','closed');
+      add(nth(5,6,3),"Father's Day");
+      if(y>=2022)add(obs(day(y,5,19)),'Juneteenth','closed');
+      var j4=day(y,6,4);add(obs(j4),'Independence Day','closed');add(j4,'Independence Day');
+      if(wd(j4)>=1&&wd(j4)<=3)add(day(y,6,3),'Day before Independence Day','early');
+      add(nth(8,0,1),'Labor Day','closed');
+      add(day(y,9,31),'Halloween');add(day(y,10,11),'Veterans Day');
+      var tg=nth(10,3,4);add(tg,'Thanksgiving','closed');add(day(y,10,tg.getDate()+1),'Black Friday','early');
+      var xm=day(y,11,25);add(obs(xm),'Christmas','closed');add(xm,'Christmas');
+      add(day(y,11,24),'Christmas Eve',[0,5,6].indexOf(wd(xm))<0?'early':'');
+      add(day(y,11,31),"New Year's Eve");
+      return cache[y]=out;
+    }
+    function render(box){
+      var y=+box.dataset.y, m=+box.dataset.m, now=new Date(), today=day(now.getFullYear(),now.getMonth(),now.getDate());
+      var first=day(y,m,1), last=day(y,m+1,0), lead=wd(first), n=lead+last.getDate()+(6-wd(last));
+      var H=hols(y), seed=m*31+7, html='', cells=box.querySelector('.days'), wide=cells.clientWidth/7>=60;
+      function rnd(){return (seed=(seed*9301+49297)%233280)/233280}
+      box.querySelector('.mon').textContent=MONTHS[m]+' '+y;
+      for(var i=0;i<n;i++){
+        var d=day(y,m,1-lead+i), inside=d.getMonth()===m, w=wd(d), hd=inside?H[key(d)]:null, mk=hd?hd.mk:'';
+        var bg=w>=5?WEEKEND:PANEL, sub='', cls=[];
+        if(inside&&w<5&&d<today&&mk!=='closed'){
+          var v=(rnd()-.45)*3;
+          bg=mix(bg,v>=0?GAIN:LOSS,Math.min(.55,.10+Math.abs(v)*.11));
+          sub='<span class="pct">'+(v>=0?'+':'')+v.toFixed(1)+'%</span>';
+        }else if(mk){
+          sub='<span class="hw">'+(mk==='closed'?'Closed':wide?'Early close':'Early')+'</span>';
+        }
+        if(!inside)cls.push('out');
+        if(+d===+today)cls.push('now');
+        html+='<div'+(cls.length?' class="'+cls.join(' ')+'"':'')+' style="background:'+hex(bg)+'"'+(hd?' title="'+hd.name+'"':'')+'>'+d.getDate()+sub+'</div>';
+      }
+      cells.innerHTML=html;
+    }
+    var now=new Date();
+    $$('.tile .cal').forEach(function(box){
+      box.dataset.y=now.getFullYear();box.dataset.m=now.getMonth();render(box);
+      var tile=box.closest('.tile');
+      [['.calprev',-1],['.calnext',1]].forEach(function(p){
+        $(p[0],tile).addEventListener('click',function(){
+          var t=day(+box.dataset.y,+box.dataset.m+p[1],1);box.dataset.y=t.getFullYear();box.dataset.m=t.getMonth();render(box);
+        });
+      });
+    });
+    var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){$$('.tile .cal').forEach(render)},150)});
+  })();
 })();
 </script>
 </body>
