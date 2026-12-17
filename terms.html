@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms of Use — Waypoint</title><link rel="icon" href="assets/favicon.png">
+<title>Terms of Use — Waypoint</title><link rel="icon" href="favicon.ico?v=3" sizes="16x16 20x20 24x24 32x32 40x40 48x48"><link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
 <style>
 
 :root{--page:#0c0d0f;--panel:#131518;--line:#24272c;--tx:#e7e8ea;--tx2:#a4a8af;--accent:#d9dbde}
@@ -23,14 +23,15 @@ pre code{border:0;padding:0}
 <p><em>Waypoint was called Ballast before version 1.6. These terms apply to both names.</em></p>
 <p><strong>Effective date:</strong> for an account created after this version was posted on waypointpropath.com, the day the account
 is created. For accounts created before then, <strong>December 21, 2026</strong>; until then the earlier version that applied to
-your account keeps applying, except that the parts about the Alpaca link apply to you from the day you first link an
-account, and the parts about the daily fund check from the day it first runs on your key (section 15). This is the
-version of December 6, 2026, written for Waypoint 1.13.0.</p>
+your account keeps applying, except that the parts about the brokerage link apply to you from the day you first link an
+account, the parts about hosted trading from the day you first set it up, and the parts about the daily fund check
+from the day it first runs on your key (section 15). This is the version of December 12, 2026, written for Waypoint
+1.14.0.</p>
 <p>These terms are an agreement between you and the independent developer of Waypoint, who is based in California, USA
 ("we", "us", "the developer"). You agree to them, to the <a href="privacy.html">Privacy Policy</a> and to the
 <a href="disclaimers.html">Disclaimers</a> when you accept them while installing Waypoint, when you tick the box or continue with
 Google to create an account, and each time you use Waypoint. If you don't agree, don't install or use Waypoint. You
-can reach us at <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong>.</p>
+can reach us at <strong><a href="mailto:waypointpropath@gmail.com">waypointpropath@gmail.com</a></strong>.</p>
 <p><strong>These terms cover Waypoint as it is and as it changes.</strong> They apply to every version of the app, to the website,
 and to our emails, announcements, posts, videos and ads, with every feature, strategy, number, chart, label and word
 in them, including ones added after you agree and ones these documents don't name. Descriptions of features here are
@@ -41,9 +42,12 @@ up class actions and jury trials. You can opt out of arbitration within 30 days 
 <p><strong>The short version:</strong> Waypoint is a calculator and research tool, not an adviser. Its backtests, forecasts and
 chances are tests on past or simulated data, not promises, wherever they appear (in the app, on the website or in an
 ad) and whether or not they say so. Nobody at Waypoint looks at your situation. You make
-every investment decision yourself. Every order is yours: you place it yourself, or, only if you link your own Alpaca
-paper account and have Waypoint send orders, Waypoint sends it from your PC on your instruction. <strong>You use Waypoint at
-your own risk</strong> (sections 1 and 2). Most disputes are settled by individual arbitration, not in court (section 14).</p>
+every investment decision yourself. Every order is yours: you place it yourself, or, only if you link your own brokerage
+account and turn on automatic trading, Waypoint sends it on your instruction, from your PC or, if you turn on hosted
+trading, from Waypoint's servers, with real money if the account is a live one. <strong>You use Waypoint at your own risk</strong>
+(sections 1 and 2). Waypoint is free; Pro (US$10 a month, with no free trial from version 1.14.0) adds only automatic
+trading on a real-money brokerage account, on your PC or hosted (section 5).
+Most disputes are settled by individual arbitration, not in court (section 14).</p>
 <div class="markdown-heading"><h2 class="heading-element">1. Not financial, investment or tax advice</h2><a id="user-content-1-not-financial-investment-or-tax-advice" class="anchor" aria-label="Permalink: 1. Not financial, investment or tax advice" href="#1-not-financial-investment-or-tax-advice"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Waypoint is an educational and research tool.</strong> It is not financial, investment, tax or legal advice. The developer
 is not a registered investment adviser, broker-dealer, financial planner or tax professional, and no adviser, client
@@ -53,27 +57,48 @@ or fiduciary relationship exists between you and the developer.</p>
 <strong>The same tool for everyone.</strong> Waypoint gives every user the same calculations. It doesn't know your full
 financial situation, and nobody at Waypoint reviews your account, your goals or your results.</li>
 <li>
-<strong>"Today's buy", order lists, rebalance lists, switch alerts, dip alerts and the weekly summary are arithmetic.</strong>
+<strong>Switch alerts, the weekly summary and, before version 1.14.0, "Today's buy", order lists, rebalance lists and dip
+alerts are arithmetic.</strong>
 They apply the target mix, the
 amounts and the rules <strong>you</strong> chose or accepted to current prices. "Buy 2 VOO" or "Your plan's list: 2 VOO" means
 "this is what your own
 plan's numbers work out to today". It is not a recommendation that the purchase is right for you.</li>
 <li>
-<strong>The owner's mix is the developer's own, not a plan for you.</strong> Setup shows it only if you ask to see it. It is the
-developer's own 3x leveraged, high-risk mix, shown as one person's choices; nobody chose it for you or checked that
+<strong>The Waypoint mix (called the owner's mix before version 1.14.0) is the developer's own, not a plan for you.</strong>
+Waypoint shows it as a starter. It is the developer's own 3x leveraged, high-risk mix, with individual stocks
+(from 1.14.0: Type A the 3x Nasdaq-100 fund, Marathon Petroleum and Eli Lilly; Type B Walmart, Dollar Tree, Eli
+Lilly, Johnson &amp; Johnson and the utilities fund XLU), shown as one person's choices; nobody chose it for you or checked that
 it suits you. If your plan uses it, your plan follows it: when a later version of Waypoint changes it, you are asked,
 and nothing changes until you choose. The developer changes it for the developer's own reasons and money. Following
 a change, keeping your copy or stopping is your decision, and whichever you choose is your own plan. Earlier
 versions also offered starter mixes and could mark one as suggested after comparing a few fixed mixes with the goal
 figures you typed; that didn't judge whether any of them suited you either.</li>
 <li>
-<strong>Signals are fixed formulas.</strong> The economy check, the recession score, the 2 of 4 rule and their "switch"
-messages come from fixed formulas applied to public market and economic data, the same for everyone. Nobody looks
-at the economy and makes a call. They can be late, miss a downturn or warn when nothing happens. Choosing one to
-time your glidepath, to alert you or to place orders is your decision, and from then on it is your own rule.</li>
+<strong>Signals are fixed formulas.</strong> Waypoint's algorithm (from version 1.14.0, Algorithm 1.3, which builds on
+Algorithm 1.0), the economy check, the recession score and their "switch" messages and alerts
+come from fixed formulas applied to public market and economic data, the same for everyone. Nobody looks at the
+economy and makes a call. They can be late, miss a downturn or warn when nothing happens. From 1.14.0 the algorithm
+makes the Type A or Type B call for every glidepath that isn't on its own dates, and the economy check's charts are
+shown for reference only (its verdict is gone). Keeping a glidepath on the algorithm instead of giving it its own dates, and using the algorithm to
+time your glidepath, to alert you or to place orders, is your decision, and from then on it is your own rule.</li>
 <li>
-<strong>Other hints are lookups.</strong> Ideas, tax-loss hints and the fund swaps they name, fee notes, weekly suggestions,
-market lists (such as top gainers, losers and most active) and, in versions before 1.13.0, what-if trades come
+<strong>The algorithm's funds are its own choices, not picks for you.</strong> Algorithm 1.3 changes the mix your glidepath
+holds in ways you didn't set yourself. In rough markets it holds less of Type A's 3x funds and puts the rest in your
+Type B mix. During a Type B call it holds half your Type B mix and half a fund it chooses, which it changes from time
+to time, and for a while it can move your own half of Type B into safe funds it chooses. On Waypoint's servers only,
+its step aside can also sell part of the 3x fund (TQQQ) during the day and buy it back (section 1, "Sending orders
+to your brokerage"). <strong>Its rules are private.</strong> Waypoint's servers work out its decisions, and the app downloads only the
+decisions, never the rules, so you see what it decides, not how. Its rules and settings are the same for everyone
+and were chosen by testing on past data. A fund being chosen or held is not a view that it suits you or will do well.
+Its alerts (when it changes the 3x share, changes its fund, or moves your half of Type B, and what the step aside
+did) report what it did, not advice. Versions of the algorithm are numbered like the app's (Algorithm 1.0, 1.3 and
+later; 1.1 and 1.2 were tested steps, never released on their own). A later version can change any part of it, can
+be put in place on Waypoint's servers without an app update, and the results, alerts and orders that come from it
+change with it. The Disclaimers say more about it.</li>
+<li>
+<strong>Other hints are lookups.</strong> Tax-loss hints and the fund swaps they name, fee notes, weekly suggestions, Ideas
+and the Suggestions tab (before 1.14.0), market lists (such as top gainers, losers and most active; before 1.14.0)
+and what-if trades (before 1.13.0) come
 from fixed rules, screens and
 lists applied to market data and to the figures you entered. A swap, for example, comes from a fixed table that
 pairs one fund with a similar one. They don't know your goals, taxes or situation, and nobody chose them for you.</li>
@@ -86,66 +111,138 @@ calculation, a fixed rule, a fixed list or an AI model applied to the figures an
 is a recommendation, a personal judgement or advice to you. Encouragement such as "Your plan is working" means only
 that you kept to your schedule, not that your plan is making money or will.</li>
 <li>
-<strong>Every trade is your decision.</strong> Waypoint connects to a brokerage only if you link your own Alpaca account. It is
-optional, works with Alpaca's paper trading only in this version, and sending orders needs Pro or the trial.
-Otherwise Waypoint never buys or sells anything.</li>
+<strong>Every trade is your decision.</strong> Waypoint connects to a brokerage only if you link your own brokerage account, and
+it sends orders only through automatic trading that you turn on and confirm. Linking is optional. Automatic trading
+on a brokerage paper account is free; from version 1.14.0, automatic trading on a real-money (live) account needs Pro.
+(Before 1.14.0 only paper accounts could be linked, and sending orders needed Pro or the trial.) Otherwise Waypoint
+never buys or sells anything, and from 1.14.0 it no longer lists what to buy.</li>
 <li>
-<strong>Order lists.</strong> The order list (your plan's orders as text or a CSV file) is made and saved on your PC, and unless
-Waypoint sends them to your linked Alpaca paper account, you place those orders yourself. Share counts can include
+<strong>Pro pays for software, not advice.</strong> Pro's fee is a flat fee for a software feature (from 1.14.0, automatic
+trading on a live account, run on your PC or, with hosted trading, on Waypoint's servers). Hosted trading runs the
+same rules on the plan you confirmed; it doesn't add anyone's judgement. The fee doesn't depend on your account's
+size, your trades or your results. It isn't a fee for advice or for managing your money, and paying it doesn't make the developer your
+adviser, broker or fiduciary. The developer isn't registered with the SEC or any state as an investment adviser, or
+as a broker-dealer.</li>
+<li>
+<strong>Order lists (before 1.14.0).</strong> In versions before 1.14.0, the order list (your plan's orders as text or a CSV
+file) is made and saved on your PC, and unless Waypoint sends them to your linked brokerage paper account, you place
+those orders yourself. Share counts can include
 fractions of a share; if your broker trades only whole shares, what you can buy will differ from the list. Earlier
 versions also made basket files, such as one for Interactive Brokers, that weren't tried in the broker's own
 software. Check every line before you import or place it.</li>
 </ul>
-<div class="markdown-heading"><h3 class="heading-element">Sending orders to Alpaca (optional; paper trading only)</h3><a id="user-content-sending-orders-to-alpaca-optional-paper-trading-only" class="anchor" aria-label="Permalink: Sending orders to Alpaca (optional; paper trading only)" href="#sending-orders-to-alpaca-optional-paper-trading-only"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Waypoint can link your own Alpaca account. In this version it works with Alpaca's paper trading only: real-money
-accounts can't be linked. Any plan can link an account and Sync it; sending orders needs Pro or the trial, and
-automatic trading also needs authenticator codes. This section applies to you from the day you first link an account.
-If you link one, all of this applies:</p>
+<div class="markdown-heading"><h3 class="heading-element">Sending orders to your brokerage (optional; paper, or real money with Pro)</h3><a id="user-content-sending-orders-to-your-brokerage-optional-paper-or-real-money-with-pro" class="anchor" aria-label="Permalink: Sending orders to your brokerage (optional; paper, or real money with Pro)" href="#sending-orders-to-your-brokerage-optional-paper-or-real-money-with-pro"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Waypoint can link your own brokerage account: a paper trading account (simulated, no real money) or, from version
+1.14.0, a live account that trades real money. Any plan can link an account and Sync it. Automatic trading needs
+authenticator codes; on a paper account it is free, and on a live account it needs Pro. (Before 1.14.0 only paper
+accounts could be linked, and sending orders needed Pro or the trial.) This section applies to you from the day you
+first link an account, and its part on live trading from the day you first link a live account. If you link one, all
+of this applies:</p>
 <ul>
 <li>
 <strong>Your account and your keys.</strong> Link only an account you own and control, never one that belongs to someone else
-or that you manage for someone else. You create the API keys at Alpaca and can revoke them there at any time.
-Waypoint keeps them on your PC, encrypted by Windows. It never asks for your Alpaca username or password, never
-moves money in or out of your account, and never holds your money or your securities. Orders go straight from your
-PC to Alpaca with your keys; they never pass through a server of ours, and the developer can't see, place, change
-or cancel them. Waypoint is software you run yourself: linking it gives the developer, or anyone else, no access to
-or authority over your account. Waypoint isn't a broker, a member of FINRA or covered by SIPC.</li>
+or that you manage for someone else. You link it with API keys you create at your brokerage, which you can revoke there at
+any time, or, from version 1.14.0, with <strong>Link by sign-in</strong> (in the app, the button names your brokerage), where you sign in on your brokerage's own page and the brokerage gives
+Waypoint a sign-in token for that account. Waypoint keeps the keys or the token on your PC, encrypted by Windows;
+live keys (they start with "AK") are also tied to your authenticator codes. It never asks for your brokerage username
+or password, never moves money in or out of your account, and never holds your money or your securities. Orders go
+straight from your PC to your brokerage with your keys or token; they never pass through a server of ours, and the developer
+can't see, place, change or cancel them. Waypoint is software you run yourself: apart from the few minutes in the
+next bullet, linking it gives the developer, or anyone else, no access to or authority over your account. All of
+this is about trading from your PC.</li>
 <li>
-<strong>Your plan and your instruction.</strong> Waypoint sends only orders that your own target mix, amounts and rules work out
-to. An order is sent only when you press Send for it, or when automatic trading, which you turned on yourself, finds
-that your own schedule or your own switch rule calls for it. To turn automatic trading on, you confirm the plan it
+<strong>Linking by signing in to your brokerage.</strong> Link by sign-in needs Waypoint's servers and needs you signed in to your
+Waypoint account. The brokerage sends the sign-in token to Waypoint's servers, which keep it encrypted only until your PC
+collects it with a one-time secret it made (it can be collected for at most 15 minutes, and a token never collected is deleted within about a
+day). While it is there, the token could be used to trade your account, so this is the one moment a server of ours
+holds access to an account linked for trading from your PC; Waypoint doesn't use it there. Once it is on your PC,
+trading from your PC doesn't need Waypoint's servers. The token can do what your brokerage's page said you allowed, which
+can include changing the account's settings; Waypoint doesn't use it for that. Unlink deletes it from your PC but
+doesn't cancel it at your brokerage; to do that too, remove Waypoint's access at your brokerage (Waypoint says how). Real money
+through Link by sign-in opens only once the brokerage approves Waypoint's app; until then, a live account links with API
+keys. Hosted trading works
+differently, and the part on it below says how. Waypoint isn't a broker, a member of FINRA or covered by SIPC.</li>
+<li>
+<strong>Your plan and your instruction.</strong> Waypoint sends only orders that the plan you confirmed, its amounts and its
+rules work out to. From version 1.14.0, automatic trading needs one of five fixed splits for Type A (in % of the 3x
+Nasdaq-100 fund TQQQ / % of an S&amp;P 500 fund: 100/0, 80/20, 60/40, 40/60 or 20/80) with your own Type B mix; your own
+Type A mixes can't be traded automatically (the developer's own account keeps the Waypoint mix). When you pick a
+split, Waypoint can also set your Type B to the Waypoint mix's (Walmart, Dollar Tree, Eli Lilly, Johnson &amp; Johnson
+and XLU, 20% each), and the splits' figures use that Type B. The splits and that Type B are the developer's fixed
+choices, the same for everyone, picked by testing on past data, with stocks chosen knowing how they did. Each
+split shows tested growth, a worst drop and a risk line; those are backtests with hindsight (the Disclaimers explain
+them), not a forecast, and a split being offered isn't a view that it suits you. Which split you pick, and whether
+you automate any of them, and which Type B you use, is your decision. The mix traded is Algorithm 1.3's, worked out
+from that split, your Type B and the algorithm's own decisions (including, on Waypoint's servers, its step aside),
+so confirming automatic trading means you choose to have funds and stocks bought and sold
+that you didn't pick one by one. An order is sent only when automatic trading,
+which you turned on yourself, finds that your own schedule or your own switch rule calls for it, for the steps you
+tick (the scheduled buys, the Type A / Type B switches, or both); before 1.14.0, also when you pressed Send for it. To turn automatic trading on, you confirm the plan it
 follows (your mixes, schedule, switch rule, caps and account) with a code from your authenticator app. Waypoint
-keeps a sealed record of what you confirmed. A change to any of it, including moving the link to another Alpaca
+keeps a sealed record of what you confirmed. A change to any of it, including moving the link to another brokerage
 account or saving keys for a different one, pauses automatic trading until you confirm again, or until Undo puts
 back exactly what you confirmed, which lets it carry on. An update to Waypoint that changes how a switch rule you
-use works (as 1.13.0 does for the 2 of 4 rule) also pauses it until you confirm again. A switch rule you pick, such as the 2 of 4 rule or the economy check, is your own rule from then on. The
+use works also pauses it until you confirm again: 1.13.0 did this for Algorithm 1.0, and 1.14.0 pauses every
+agreement made for an earlier algorithm (including Algorithm 1.1) until you confirm Algorithm 1.3 and a split. The switch rule your plan uses (from 1.14.0 Waypoint's algorithm; in
+earlier versions Algorithm 1.0 or the economy check) and the mix it works out are your own from then on. The
 developer never chooses, reviews or approves an order, and has no discretion over your account.</li>
 <li>
-<strong>Automatic trading is a convenience, not a service you can rely on.</strong> It runs only while Waypoint is running on
-your PC, including when it is minimised to the system tray. It can be late, can miss a day and can fail. It buys
-your scheduled amount split by your target mix and makes the Type A / Type B switch, but it doesn't follow every
-rule Today's buy can (such as the Shock filter or the dip rule), so its orders can differ from Today's buy. It
-waits for the start-up plan check before its first run. It pauses when you change your plan; it turns off if Pro
-or the trial ends, when you sign out, and when you turn the codes off or reset them; deleting the linked account
+<strong>Automatic trading is a convenience, not a service you can rely on.</strong> On your PC it runs only while Waypoint is
+running there, including when it is minimised to the system tray; with hosted trading it runs on Waypoint's servers
+instead (below). Either way it can be late, can miss a day and can fail. From
+version 1.14.0, with its switch on, it moves the whole account to Algorithm 1.3's mix, selling what isn't in that
+mix and buying what is: at its first run after you confirm (which can sell most or all of what the account holds),
+on each switch, once a year (which sells and rebuys holdings to reset the mix), and at other times the app's automatic trading sets, such as after a move that didn't finish or when
+holdings have drifted from their targets (the
+activity log says why). These moves are set by the app's own automatic trading, not by the algorithm.
+Between moves, your scheduled buys build toward that mix. A move that doesn't finish is tried again on the next
+trading day, and the buys wait until it does. Without a fresh reading of the algorithm, nothing trades. (Earlier
+versions bought your scheduled amount split by your target mix and made the Type A / Type B switch. They never
+followed the Shock filter or a plan's dip rule, which backtests and the goal planner then followed; from 1.14.0
+neither exists, and saved settings for them are kept but not used.) Its orders and results can differ from
+backtests' and the goal planner's (and from Today's buy, in versions that had it). It
+waits for the start-up plan check before its first run. It pauses when you change your plan or switch the link
+between paper and live. On a live account it turns off when Pro ends (before 1.14.0, on any account when Pro or the
+trial ended), tells you so and never restarts by itself. It also turns off when you sign out, and when you turn the codes off or reset them; deleting the linked account
 stops a run under way; and you can turn it off at any time. When
 you do, you choose whether Waypoint cancels the orders it sent that haven't filled. You remain responsible for
 watching your account and your orders.</li>
 <li>
 <strong>Orders are market orders.</strong> They can fill at a different price from the one shown, and for a different amount.
-Waypoint cannot undo an order once it is sent. Undo in Waypoint changes only Waypoint's own records, never the
-orders at Alpaca.</li>
+Waypoint cannot undo an order once it is sent. Undo in Waypoint (its Undo buttons, and Ctrl+Z from version 1.14.0.1) changes only Waypoint's own
+records, never the
+orders at your brokerage.</li>
 <li>
 <strong>Authenticator codes are a guard, not a lock.</strong> They make changes to your automated plan need a code from your
 authenticator app. They can't stop software that runs as your own Windows user, and if you lose your phone and your
-backup codes, resetting them means entering your Alpaca keys again. Keep your phone, your backup codes and your
+backup codes, resetting them means entering your brokerage keys again (or linking again). Keep your phone, your backup codes and your
 Windows account safe.</li>
 <li>
 <strong>Caps and checks are safeguards, not guarantees.</strong> The order and daily caps you set, and the checks Waypoint runs
 before it sends (such as never using margin and never selling more than the broker says you hold), limit what
 Waypoint sends. They can fail, and they don't stop a market order filling for more or less than the amount shown.
-Your broker's own rules and limits also apply.</li>
+Your broker's own rules and limits also apply. From 1.14.0 a new link starts with caps of US$2,000 an order and
+US$5,000 a day, which you can change; the caps you keep or set are your decision. Caps limit what is sent each time
+and each day, not how much you can lose.</li>
 <li>
-<strong>Sync and switches replace your records.</strong> Sync, and every automatic switch, replace the linked Waypoint
+<strong>"Held up" means a step that was due didn't go.</strong> When a move or a scheduled buy that was due can't be carried
+out at all, because of your caps, funds in the account outside your plan (your mixes and, from 1.14.0, the
+algorithm's funds), a failed check (Waypoint's or the brokerage's), no cash for a scheduled buy, a buy worth less than
+one share in an account that takes whole shares only, a Type B that is only
+cash, or a missing or old reading of the algorithm, Waypoint says automatic trading is held up, on its light, in
+your mailbox and, if you turned phone alerts on, in one phone alert a day at most. Another step may still have gone
+that day: scheduled buys can be sent while a move that keeps the same call is held up. A move trades the whole
+account in one day, so each of its orders must fit your per-order cap and all of them together, sells included,
+must fit your per-day cap; every order must pass before the first is sent, and if one doesn't, none of the move is
+sent. While a move is held up, your account stays as it is, including in the mix it was moving away from, until you
+act or it clears (for example when the step stops
+being due or a later run gets through). A scheduled buy isn't all or nothing: an order that fails a cap or a check
+is left out and the others are still sent, so a buy can be only partly done without being held up. A message telling you how
+to clear it (such as raising your caps) only describes what the check found; whether to change anything is your
+decision. Waypoint never moves money into your account. These notices can be late, wrong or missing, so they don't
+replace checking your account.</li>
+<li>
+<strong>Sync and switches replace your records.</strong> Sync, and every automatic switch or move, replace the linked Waypoint
 account's holdings and cash with what the broker reports. Shares Waypoint didn't know about are recorded as bought
 on the day of the sync at the broker's average price, and shares the broker doesn't have are removed, oldest first.
 That changes the purchase dates, prices, gains and tax figures Waypoint shows for that account.</li>
@@ -153,30 +250,166 @@ That changes the purchase dates, prices, gains and tax figures Waypoint shows fo
 <strong>Paper trading is a simulation run by the broker.</strong> Its fills are not real, and it says nothing reliable about
 what real trading would have done.</li>
 <li>
-<strong>Alpaca's terms apply</strong> to your account and to your use of its API. If they don't let you use your API keys
+<strong>Your brokerage's terms apply</strong> to your account and to your use of its API. If they don't let you use your API keys
 with a third-party app like Waypoint, don't link it; if they require something first, do it before you link.
-Waypoint is not affiliated with Alpaca or any other broker, hasn't been reviewed or approved by Alpaca, is paid
-nothing by any broker and charges nothing per order. It works with Alpaca because Alpaca offers individuals an API;
-that isn't a recommendation of Alpaca.</li>
+Your brokerage may require its own approval for apps that trade other people's live accounts, or a limited power
+of attorney where someone else has authority over an account. Waypoint's position is that, linked on your PC (with
+keys or with Link by sign-in), it is software you run yourself and gives no one else authority over your account,
+but that hasn't been confirmed with the brokerage. For Link by sign-in and hosted trading, Waypoint is registered
+with the brokerage as an OAuth app, and real money through either opens to other people's accounts only once the
+brokerage approves it. If the brokerage disagrees, restricts it or closes your access, stop using Waypoint with that
+account.
+Waypoint is a software tool, not a broker. It doesn't open, hold or maintain brokerage accounts, never holds your
+money or securities, and doesn't provide brokerage services; your brokerage does. Waypoint is not affiliated with
+any brokerage, is paid nothing by any brokerage and charges nothing per order. It currently works with one
+brokerage, named in the app where you link an account, because that brokerage offers individuals an API; that isn't
+a recommendation of it.</li>
 <li>
 <strong>No promise that an order is sent, sent on time or sent correctly.</strong> The broker's service, your connection and
 Waypoint itself can each be unavailable or wrong. Sections 11 and 12 apply to orders that were sent, not sent, sent
 late or sent in error.</li>
 </ul>
-<p><strong>Live trading.</strong> In this version Waypoint works with Alpaca's paper trading only. If we later let Waypoint send live
-orders, we'll say so in the app and update these terms first. Everything in this section then also applies to real
+<p><strong>Live trading (real money; from version 1.14.0, with Pro).</strong> Everything in this section also applies to real
 orders, and so does this:</p>
 <ul>
-<li>Real orders use real money and can lose it quickly; in leveraged funds, most or all of it.</li>
+<li>
+<strong>Your instruction to trade real money.</strong> Before automatic trading starts on a live account, Waypoint shows the
+account's last four digits and your caps, and you tick a box saying you understand that this places real orders with real money in
+your brokerage account, and enter a code from your authenticator app. That tick and code are your instruction to place real
+orders in that account, following the plan you confirmed, until you turn automatic trading off or it pauses.
+Switching a link between paper and live pauses or turns off automatic trading until you confirm again. Orders
+the old mode already sent stay open at your brokerage until they fill or you cancel them there; Waypoint tells you if any
+are open.</li>
+<li>
+<strong>Live trading is new.</strong> It arrived in version 1.14.0. Before release it was tested with brokerage paper trading,
+not with real-money accounts, so it may have mistakes that paper trading didn't show. Check every order in your
+brokerage account, especially the first ones.</li>
+<li>Real orders use real money and can lose it quickly; in leveraged funds, most or all of it. A move can sell most or
+all of the account in one day.</li>
 <li>Your broker's rules apply, including settlement and cash-account rules (such as good-faith and free-riding
-violations), pattern day trading and account minimums. Frequent buying or switching can break them. Waypoint
-doesn't check them.</li>
+violations), day-trading rules and account minimums. Frequent buying or switching, and the step aside's several
+sales and buy-backs in a day, can break them. Waypoint doesn't check them.</li>
 <li>Selling can create tax. Selling at a loss and buying the same or a substantially identical fund within 30 days
-before or after (including through a scheduled buy, Today's buy or a switch back) can be a wash sale that cancels
-the loss. Waypoint doesn't track wash sales.</li>
+before or after (including through a scheduled buy, a switch back, one of the algorithm's moves, a step aside's
+buy-back or, before 1.14.0, Today's buy) can be a wash sale that cancels the loss. That includes a buy in an IRA
+after a loss sale of the same fund in another of your accounts, which can lose that loss for good. Waypoint doesn't
+track wash sales.</li>
 <li>Fees your broker or regulators charge may not be in Waypoint's figures.</li>
 <li>Your broker's confirmations, statements and tax forms are the official record. Where Waypoint's records differ,
 the broker's are right.</li>
+<li>
+<strong>Tax-sheltered accounts only.</strong> From version 1.14.0, automatic trading with real money runs only in an account
+whose name in Waypoint says it is an IRA, a Roth or another tax-sheltered kind (such as a 401(k) or an HSA).
+Waypoint goes by the name you give the account, word by word; it doesn't ask the brokerage what kind of account it is. A
+real-money account named as taxable can't use automatic trading, and renaming an account after you confirm pauses
+it. Automatic trading on a brokerage paper account works in any account. Naming the account correctly, and any tax
+its trades create if it isn't really tax-sheltered, are yours.</li>
+<li>In a retirement account (such as an IRA), the account's own rules apply, including limits on contributions,
+withdrawals and trading. Waypoint doesn't check them, and it doesn't know your age, taxes or when you will withdraw.</li>
+<li>
+<strong>When Pro ends</strong> (you cancel, a payment fails or complimentary access ends), automatic trading on a live account
+turns off and tells you so. It never restarts by itself, and nothing is sold or bought because Pro ended: your
+account stays as it is, including partway through a mix, until you act.</li>
+<li>
+<strong>Whether real-money trading suits you is your decision.</strong> Waypoint doesn't know your other accounts, savings,
+debts, taxes or goals, and doesn't check whether trading real money, leveraged funds or the algorithm suits you.</li>
+</ul>
+<p><strong>Hosted trading (Run on Waypoint's servers; optional, from version 1.14.0).</strong> In Settings → Broker you can have
+Waypoint's servers run your automatic trading on weekdays, even when your PC is off. Everything in this section also
+applies to hosted trading, and so does this:</p>
+<ul>
+<li>
+<strong>What you allow.</strong> You set up your PC, then connect your brokerage account: on your brokerage's own sign-in page or, if you linked the
+account with Link by sign-in, by your PC sending the servers the token it already holds. Either way, you give
+Waypoint's servers permission (through your brokerage's OAuth) to place and cancel orders in that brokerage account, read
+the account and market data, and change the account's settings. Waypoint never sees your brokerage password or API
+keys, and it doesn't use that permission to change your settings or to move money in or out. When you turn hosted
+trading on, you instruct Waypoint's servers to place, on your behalf, the orders the plan you confirmed in the app
+works out to, with the same rules, caps and agreement as on your PC plus Algorithm 1.3's step aside where it
+applies (below), until you turn it off, stop it or disconnect. While your account uses the step aside, the servers
+may also use your brokerage connection to read market prices (market data only) when the developer's own connection
+fails; those prices then go into the step aside's decisions and order sizes for every account that uses
+it that day, not only yours.
+Unlike a link made with keys on your PC, this gives Waypoint's servers, which the developer runs, access to that
+account for those purposes. The developer still doesn't choose, review or approve your orders and has no discretion
+over your account: the servers trade only the plan you confirmed.</li>
+<li>
+<strong>Paper and live.</strong> Hosted trading on a paper account is free. On a live account it needs Pro, and until the brokerage
+approves Waypoint's app it is open only to the developer's own account, so Pro on your account covers live trading
+from your PC until then. When it opens, it can be turned on for Pro accounts without an app update.</li>
+<li>
+<strong>When it runs.</strong> The servers run passes at about 9:50 a.m., 12:50 p.m. and 3:30 p.m. New York time on weekdays,
+with a check at about 4:10 p.m. They also try one extra run right after you turn hosted trading on, or confirm it
+again after a change, when that is on a trading day between 9:50 a.m. and 3:30 p.m. New York time (12:30 p.m. when
+the market closes early). That run is a pass like the others: the same plan and the same orders, and it doesn't
+repeat an order a pass already sent that day. It doesn't happen if the market is closed, the close is less than 30
+minutes away or the servers can't tell, and it can fail to start or wait behind a pass already running your
+account; then the next scheduled pass does the work. These times can change. A pass that is missed (because Google Cloud, your brokerage or
+Waypoint itself is down, late or wrong) isn't made up later, beyond what your plan's own rules would do on the next
+pass. While hosted trading is on for an account, your PC doesn't trade it, so if the servers miss a pass, nothing
+trades for that pass. On a PC set up for hosted trading, Waypoint also asks the servers, right before its own
+automatic trading would send orders, whether they trade that account. If the servers can't answer (for example during
+an outage, or when you are signed out or offline), that PC sends no orders for that run and says why, so an outage
+of Waypoint's servers can also stop trading from your PC.</li>
+<li>
+<strong>The step aside (Algorithm 1.3, on Waypoint's servers only).</strong> It runs only on accounts traded by the servers,
+only in a tax-sheltered account (as above, by its name in Waypoint) or a paper account, and only on some days when
+the plan is in Type A. During the day, when the market falls sharply, the servers can sell part of the account's 3x
+fund (TQQQ) with market orders, and buy it back with market orders when the market recovers. At the close every part
+sold is bought back (a closing-auction order at about 3:49 p.m., then market orders at about 3:59 p.m. New York
+time). If a buy-back fails, an opening-auction buy goes at about 9:20 a.m. the next trading day, and the 9:50 a.m.
+pass buys any rest. So on some days it sends many orders, each at the market's price then, and it can sell low and
+buy back higher. A sale goes only if it and its buy-back fit your per-order and per-day caps, but <strong>buy-backs are
+never held back by your caps.</strong> A change made outside Waypoint, turning automatic trading off or changing it, the
+developer's pause for everyone, or the brokerage refusing the connection stops it for the day; a pause or a refused
+connection sends nothing more, buy-backs included, until it ends, so <strong>a part sold can stay in cash overnight or
+longer</strong> and miss a rise. Accounts traded from your PC run Algorithm 1.3 without the step aside, and the app shows
+about how much growth a year that gave up in its tests. Whether an account is really tax-sheltered, and any tax its
+trades create, is yours to check.</li>
+<li>
+<strong>It's a hosted service, and it can stop.</strong> The developer can pause hosted trading for everyone, limit how many
+people it runs for, change it or end it, with or without notice. It can stop taking new people at any time, by the
+developer's choice or automatically (for example after many new people in a short time, or once it runs for a set
+number of people); then automatic trading stays on your PC. It can also turn requests away for a short time when it
+is busy. People it already runs for aren't turned away by these limits on new people. On a paper account it pauses after 60 days in which
+Waypoint wasn't opened, and a phone alert says so if phone alerts are on. On a live account it doesn't pause that
+way while Pro is paid. When Pro ends, hosted trading on a live account stops too, and nothing is sold or bought
+because of it.</li>
+<li>
+<strong>Your PC keeps the plan up to date.</strong> While Waypoint is open, it sends your confirmed plan to the servers after
+each change and checks in every few minutes, and it brings the servers' results into your PC's records. If your PC
+is off for a long time, the servers keep trading the last plan they received. When the servers' trades can't be
+brought onto this PC one by one (because another copy of your data already took them in, because the servers'
+record of them is gone after 90 days, or because one of them can't be applied), this PC instead takes the servers'
+holdings, cash and the day's buy marks for that account, in place of its own. That can happen in a regular check-in
+while trading is on the servers, when you turn hosted trading on, and when trading is handed back to this PC (turned
+off or disconnected). Your own settings stay, and the activity log says so. Check your brokerage account.</li>
+<li>
+<strong>Stop, pause, Unlink and Disconnect.</strong> Stop pauses hosted trading until you resume it. Pausing automatic trading
+in the app also stops the servers' trading for that account, and Unlink tells the servers to stop trading it, but
+your PC passes these on to the servers only while Waypoint is open and online, usually within a few minutes; until
+then, the servers keep trading. Unlink doesn't delete the servers' copy of your brokerage's permission; only Disconnect
+does. Disconnect, which asks first and can't be undone, deletes what the servers hold for you, including a sign-in
+link that is still waiting (the Privacy Policy lists it). Your PC keeps its own records. Orders
+already sent stay at your brokerage until they fill or you cancel them there. Disconnect deletes Waypoint's copy of
+your brokerage's permission, so Waypoint can't use it again, but it doesn't cancel the permission at your brokerage; to do that too,
+remove Waypoint at your brokerage if it offers a way, or ask your brokerage.</li>
+<li>
+<strong>The developer can see your hosted trading.</strong> To run and fix the service, the developer has a private page on
+Waypoint's servers that shows, for each person under a short tag made from their account ID (not a name, email or
+the ID itself), each pass's result and its orders (time, buy or sell, fund, dollars or shares, price and state),
+whether hosted trading is on, stopped or refused, paper or real money, the account number's last four characters,
+when your PC last checked in, and the activity lines of your newest pass (the Privacy Policy lists them). The developer can also look at what the servers hold for you
+(the Privacy Policy lists it) when that is needed to run or fix the service, or when the law requires. Seeing your
+orders doesn't mean the developer reviews or approves them, or watches your account for you.</li>
+<li>
+<strong>Security is a risk you accept.</strong> The permission is stored encrypted, and calls from your PC are signed. If
+Waypoint's servers, Google Cloud or the stored permission were ever misused or broken into, orders could be placed in
+your account that you didn't plan. If you think something is wrong, Disconnect, then check your brokerage account and
+tell us.</li>
+<li>
+<strong>Alerts from the servers</strong> use fixed words only and go to your private ntfy topic, if phone alerts are on. They can
+be late or missing, like any phone alert.</li>
 </ul>
 <p>The limits of backtests, forecasts, leveraged funds, tax figures, market data and AI output are set out in section 2
 and, in more detail, in the <a href="disclaimers.html">Disclaimers</a>, which are part of these terms.</p>
@@ -186,7 +419,11 @@ with all its returns, growth rates, ending balances, drops and chances. That hol
 images shared from the app and in our emails, posts, videos and ads, <strong>whether or not it is labelled "hypothetical"
 or "backtest"</strong>. No real account earned those results. Figures about your own holdings (their value, gains and returns)
 are worked out from what you typed in, from buys you marked as bought or that a schedule counted as bought, from what
-Sync or Fix my shares changed, and from market data, so they are only as right as those are. The faint line
+Sync or Fix my shares changed, and from market data, so they are only as right as those are. From version 1.14.0,
+"Portfolio value" and the returns, charts, comparisons, calendar, share images and phone alerts built on it count
+your holdings only and leave out cash, which shows on its own; the goal planner and forecasts (and, before 1.14.0,
+Today's buy) still count cash as money to invest. So these figures can differ from your account's total and from what your broker
+shows. The faint line
 before the Start marker on a chart shows what your current holdings would have done, and is hypothetical too.</p>
 <p><strong>How results are shown.</strong> In the app, on the website and in our emails, posts, videos and ads, results are often
 shown in short form: without the words "backtest", "hypothetical" or "hindsight", without a note that real results
@@ -209,26 +446,30 @@ these terms (section 16).</p>
 funds, dates and settings were chosen by someone who already knew what happened, and a rule that looks good in a
 backtest can fail from the day you start using it.</li>
 <li>
-<strong>Recession switches use dates known only afterwards.</strong> Unless you choose the 2 of 4 rule, backtests of
-glidepaths, starter glidepaths, Pro previews and comparisons such as "your best portfolio here" switch on historical
-recession dates. Those dates are published months after the fact, so a person following live signals would have
+<strong>Recession switches use dates known only afterwards.</strong> Where a backtest switches on historical recession dates
+(before 1.14.0, every glidepath, starter glidepath, Pro preview and comparison such as "your best portfolio here"
+not timed by Algorithm 1.0; from 1.14.0, any that still use them), it switches on those dates. Those dates are published months after the fact, so a person following live signals would have
 switched later and done worse than the backtest shows.</li>
 <li>
-<strong>The 2 of 4 rule has hindsight of its own.</strong> It came out of a study that tested many signals and rules on the
-same past data its backtests cover. No period was held back to test it on afterwards: every check, including those
-on other periods and markets, used data that was already known. Its economic figures are today's versions, which can differ from what was first published
-(unemployment figures, for example, are revised). A backtest trades each switch at the close that produced the
-reading, but the reading appears only after that close, so you could act the next trading day at the earliest, at
-different prices. Waypoint began recording the rule's readings as they happened only on November 30, 2026. Where
-Waypoint says the rule "uses only what was known each day", or uses similar words such as "data known that day" or
-"no hindsight" about its readings or the days it shades on a chart, it means each reading uses only figures dated
-no later than that day's close (unemployment from 40 days after the month starts); it doesn't mean the figures are
-the ones first published, or that the rule was chosen without hindsight. The "2 of 4 switches" shading on a
-Backtest chart only marks the days the rule held Type B. It changes no result, and only a glidepath timed by the
-rule switches when the rule does. The rule's full definition is in the Disclaimers.</li>
+<strong>Waypoint's algorithm has hindsight of its own.</strong> Algorithm 1.0
+came out of a study that tested many signals and rules on the same past data its backtests cover. No period was held
+back to test it on afterwards: every check, including those on other periods and markets, used data that was already
+known. Algorithm 1.3's parts and all of their settings, the five splits and the Waypoint mix's stocks were likewise
+chosen after testing on that same past data. Some of their inputs are today's copies of figures that were revised
+after the day they are dated; some come from ALFRED, the St. Louis Fed's archive of economic data. Before 1.14.0 a backtest traded each switch at the
+close that produced the reading; from 1.14.0 the algorithm decides at a day's close and trades at the next close.
+Either way you see the decision only after that close and would trade at different prices. Waypoint began recording
+Algorithm 1.0's readings as they happened only on November 30, 2026, and Algorithm 1.3 has no real-time record
+before it reached the app in 1.14.0 (its step aside none before it starts on Waypoint's servers). Where Waypoint
+says the algorithm "uses only what was known each day", or uses similar words such as "data known that day" or "no
+hindsight" about its readings or the days it shades on a chart, it means each reading uses only figures dated no
+later than that day's close; it doesn't mean those figures are the ones known at the time, or that the algorithm was
+chosen without hindsight. Shading on a Backtest chart that marks the days the algorithm held Type B changes no
+result, and only a glidepath timed by the algorithm switches when it does. Because its rules are private, you can
+check its decisions but not how it reaches them.</li>
 <li>
 <strong>The best of many tries looks better than it is.</strong> When Waypoint tries many mixes, rules or funds and shows the
-best (for example the Shuffler, the Leaderboard, Ideas, "Top" strategies or "your best portfolio here"), part of
+best (for example the Mix finder, called the Shuffler before 1.14.0, the Leaderboard, Ideas before 1.14.0, "Top" strategies or "your best portfolio here"), part of
 the winner's lead is luck. The more that are tried, the better the best one looks on past data, and the less that
 tells you about the future.</li>
 <li>
@@ -239,7 +480,8 @@ and other funds for the years before a real fund existed.</li>
 apply simplified 2026 US rules to every year, may not match your situation, and are not tax advice. Unless a result
 says otherwise, tax on a final sale is not included. Tax-loss hints don't fully check the wash-sale rule: they don't
 look at buys in the 30 days before a sale, at your other accounts (including retirement accounts and a spouse's),
-or at Today's buy and rebalance lists, which can list the same fund. Whether a suggested swap fund is
+at automatic trading's buys and moves, or (before 1.14.0) at Today's buy and rebalance lists, which can list the
+same fund. Whether a suggested swap fund is
 "substantially identical" is a judgement the IRS hasn't settled. A wash sale can cancel the tax loss.</li>
 <li>
 <strong>Forecasts are not predictions.</strong> Forecasts, goal chances and Monte Carlo ranges are statistical illustrations
@@ -265,9 +507,9 @@ the developer. If you aren't sure whether an investment is right for you, talk t
 investing. To the extent the law allows, you release the developer from any claim that your investment results, gains
 or losses were caused by Waypoint's results, examples, signals, labels, wording or marketing.</p>
 <p><strong>The developer may own the investments shown.</strong> The developer invests personally and may hold, buy or sell the funds
-and stocks that appear in Waypoint's examples, the owner's mix, starter mixes and marketing. The developer may change
-their own holdings at any time, including before a change to the owner's mix reaches you in an update, or without
-changing the owner's mix at all.</p>
+and stocks that appear in Waypoint's examples, the Waypoint mix (the owner's mix before 1.14.0), starter mixes and marketing. The developer may change
+their own holdings at any time, including before a change to the Waypoint mix reaches you in an update, or without
+changing the Waypoint mix at all.</p>
 <div class="markdown-heading"><h2 class="heading-element">3. Your account</h2><a id="user-content-3-your-account" class="anchor" aria-label="Permalink: 3. Your account" href="#3-your-account"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
@@ -308,29 +550,42 @@ non-commercial purposes. Keep the text on them, don't change the figures, and do
 anyone made. A portfolio image shows your own holdings as you entered them: it isn't a result of using Waypoint and
 doesn't show what anyone else would get. Shared images carry your referral code, so if you share one publicly, or
 share your code anywhere, say clearly that you get free Pro when someone who uses it buys Pro (section 5.8).</p>
-<p><strong>The opening screen.</strong> From version 1.13.0, Waypoint plays a short video with sounds when it starts, until you click
-or press a key, including the first time you open it. It can have bright, moving or changing images and sudden
-sounds. If you are sensitive to flashing or changing light or to loud sound (for example if you have photosensitive
-epilepsy), keep your volume low and click or press a key to skip it at once, then turn it or its sounds off under
-<strong>Settings → Appearance</strong>, and stop watching if you feel unwell. The opening screen is decoration: anything it shows
+<p><strong>The opening screen.</strong> Waypoint plays a short animation each time it starts, including the first time you open
+it. From version 1.14.0 it plays once, like a loading screen: a few seconds of animation with one soft chime at the
+start, then a jump into the app with a bright flash and streaks. A click or a key skips ahead. (In 1.13.0 it played
+with more sounds until you clicked or pressed a key.) With Stop animation on, or animations turned off in Windows, it
+shows a still picture instead. It can have bright, moving or changing images, a bright flash and a sudden sound. If
+you are sensitive to flashing or changing light or to sound (for example if you have photosensitive epilepsy), keep
+your volume low, look away or skip ahead at once, then turn it off with <strong>Opening screen</strong>, or its sound with
+<strong>Opening sound</strong>, under <strong>Settings → Appearance</strong> (or turn on Stop animation), and stop watching if you feel
+unwell. The opening screen is decoration: anything it shows
 is not a result, a forecast or advice. You use it at your own risk (section 11).</p>
 <div class="markdown-heading"><h2 class="heading-element">5. Free and paid plans</h2><a id="user-content-5-free-and-paid-plans" class="anchor" aria-label="Permalink: 5. Free and paid plans" href="#5-free-and-paid-plans"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h3 class="heading-element">5.1 Plans</h3><a id="user-content-51-plans" class="anchor" aria-label="Permalink: 5.1 Plans" href="#51-plans"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Waypoint has a <strong>Free</strong> plan and a paid <strong>Pro</strong> plan that unlocks additional features. The Free plan needs no payment
+<p>Waypoint has a <strong>Free</strong> plan and a paid <strong>Pro</strong> plan. From version 1.14.0, everything in Waypoint is on the Free
+plan, paper trading and automatic trading on a paper account (on your PC or hosted) included, and Pro adds only
+automatic trading on a real-money (live) brokerage account, on your PC or, once it opens to you, hosted on Waypoint's
+servers (section 1, "Pro pays for software, not advice"). The Free plan needs no payment
 method and has no time limit. Which features belong to which plan can change over time (see section 5.7). The current
-plan details are shown in the app and on the download page. When our posts or videos say Waypoint is free to try, they
-mean the Free plan and the Pro free trial described below; some features they show are part of Pro.</p>
+plan details are shown in the app and on the download page. When our posts or videos say Waypoint is free, they mean
+the Free plan; automatic trading with real money needs Pro. Before 1.14.0, Pro unlocked more features and started with
+a free trial, and older posts and videos may show that.</p>
 <div class="markdown-heading"><h3 class="heading-element">5.2 Subscriptions and payment</h3><a id="user-content-52-subscriptions-and-payment" class="anchor" aria-label="Permalink: 5.2 Subscriptions and payment" href="#52-subscriptions-and-payment"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Price:</strong> Waypoint Pro costs <strong>US$10 per month</strong> (plus any sales tax or VAT), unless a different price is shown at
-checkout.</li>
+checkout. When hosted live trading opens to Pro accounts, new subscriptions may be offered a stepped price instead,
+shown at checkout before you pay: the planned one is <strong>US$10 a month for the first 3 months, then US$25 a month</strong>.
+If your subscription has a stepped price, you'll be reminded at least 7 days before the higher price starts, with
+how to cancel, and you can cancel before then. The price you subscribed at is the one that applies to you unless it
+changes under "Price changes" below.</li>
 <li>
-<strong>Free trial:</strong> new subscribers get a <strong>7-day free trial</strong>, once per person (and per PC). A payment method is needed
-to start it. <strong>If you don't cancel before the trial ends, your subscription starts and you're charged $10, then
-$10 every month.</strong> If Waypoint is running during the last two days of your trial, it shows a reminder, but don't
-rely on it: the trial's end date is always shown under Account in Waypoint. Cancel during the trial and you won't
-be charged.</li>
+<strong>No free trial:</strong> from version 1.14.0, Pro has no free trial. <strong>You're charged $10 when you subscribe, then $10
+every month.</strong> Versions before 1.14.0 offered a 7-day free trial, once per person (and per PC), with a payment
+method needed to start it. A trial that started then ends on its end date, shown under Account; <strong>if it isn't
+cancelled before then, the subscription starts and you're charged $10, then $10 every month.</strong> If our account
+service still shows a trial for your account, automatic trading on a live account stays off until your first month
+is paid, and Waypoint says so.</li>
 <li>
 <strong>Payment provider:</strong> payments are processed by <strong>Stripe Managed Payments</strong>. Stripe, through <strong>Link</strong>, acts as the
 merchant of record, and its terms also apply to your purchase. Your card statement shows "LINK.COM*".</li>
@@ -338,7 +593,7 @@ merchant of record, and its terms also apply to your purchase. Your card stateme
 <strong>Renewal:</strong> Pro is a subscription that <strong>renews automatically every month, and your payment method is charged
 $10 each month, until you cancel.</strong> There is no minimum term.</li>
 <li>
-<strong>Confirmation:</strong> after you start a trial or subscribe, the payment provider emails you a confirmation and
+<strong>Confirmation:</strong> after you subscribe (or, before 1.14.0, start a trial), the payment provider emails you a confirmation and
 receipts. Section 5.3 explains how to cancel.</li>
 <li>
 <strong>Failed payments:</strong> if a renewal payment fails, Pro may stay on for a short grace period while the payment provider
@@ -352,12 +607,14 @@ next renewal after that, and you can cancel before then.</li>
 </ul>
 <div class="markdown-heading"><h3 class="heading-element">5.3 Cancelling</h3><a id="user-content-53-cancelling" class="anchor" aria-label="Permalink: 5.3 Cancelling" href="#53-cancelling"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>You can cancel online at any time, without contacting us, from <strong>Account → Manage subscription</strong> in Waypoint (the
-payment provider's customer portal) or at link.com. You can also cancel by emailing <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong> from
+payment provider's customer portal) or at link.com. You can also cancel by emailing <strong><a href="mailto:waypointpropath@gmail.com">waypointpropath@gmail.com</a></strong> from
 your account's email address. Cancelling stops future renewals. You keep Pro until the end of the period you've
-already paid for, then your account returns to the Free plan. Your local data is not deleted.</p>
+already paid for, then your account returns to the Free plan. Your local data is not deleted. On a live account,
+automatic trading then turns off and tells you so; it doesn't sell anything and doesn't restart by itself.</p>
 <div class="markdown-heading"><h3 class="heading-element">5.4 Refunds</h3><a id="user-content-54-refunds" class="anchor" aria-label="Permalink: 5.4 Refunds" href="#54-refunds"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>If you're not happy with your <strong>first</strong> Pro payment (the one after your free trial), ask for a refund within
-<strong>14 days</strong> of it and you'll receive a full refund. After that, payments are non-refundable except where the law requires otherwise, or where a technical
+<p>If you're not happy with your <strong>first</strong> Pro payment (when you subscribe, or after a free trial that started before
+1.14.0), ask for a refund within <strong>14 days</strong> of it and you'll receive a full refund. A refund covers the Pro fee only:
+it doesn't cover, reverse or make up for any order, loss, tax or broker fee. After that, payments are non-refundable except where the law requires otherwise, or where a technical
 problem on our side prevented you from using Pro and we couldn't fix it. Nothing in these terms limits refund or
 cancellation rights you have under the consumer protection laws of where you live.</p>
 <div class="markdown-heading"><h3 class="heading-element">5.5 One PC per Pro plan</h3><a id="user-content-55-one-pc-per-pro-plan" class="anchor" aria-label="Permalink: 5.5 One PC per Pro plan" href="#55-one-pc-per-pro-plan"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -398,8 +655,8 @@ posts each new one once in the mailbox at the top of the app. They are plain-tex
 features, known problems or service changes. Waypoint only shows announcements digitally signed by the developer.
 They are not advice, and they
 never replace these terms; a change to these terms is announced as described in section 15.</p>
-<p><strong>New and test features.</strong> Features described as new, coming soon, test, preview or paper, including the Alpaca
-link, automatic trading, the mailbox and the daily fund check, may change or be removed at any time and may have more
+<p><strong>New and test features.</strong> Features described as new, coming soon, test, preview or paper, including the brokerage
+link, automatic trading (live trading included), the mailbox and the daily fund check, may change or be removed at any time and may have more
 mistakes than the rest of Waypoint.</p>
 <div class="markdown-heading"><h2 class="heading-element">7. Artificial intelligence</h2><a id="user-content-7-artificial-intelligence" class="anchor" aria-label="Permalink: 7. Artificial intelligence" href="#7-artificial-intelligence"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Waypoint uses AI in two ways, and we want you to know about both.</p>
@@ -413,9 +670,11 @@ scans and notes under headlines with labels such as "Consider selling now"; this
 <li>
 <strong>AI output can be wrong.</strong> A model can misread a web page, get a number wrong, or state something false with
 confidence, and its answers can sound sure, personal or like advice. Treat everything it writes as a starting
-point to check, never as advice. With Pro, when the 2 of 4 rule is your live switch rule, the assistant is given
-the rule's latest reading; when it talks about that reading or the switch, it is restating a fixed formula's output
-in its own words and can get it wrong, so the reading Waypoint itself shows is the one that counts. When you ask
+point to check, never as advice. With Pro (from 1.14.0, on every plan), the assistant is given the algorithm's
+latest decisions in general words (Algorithm 1.0's and 1.3's calls and since when, the 3x share held, the fund in
+its half of Type B, whether your half is in safe funds, and the mix it holds), never its rules; when it talks
+about them or the switch, it is restating that output in its own words and can get it wrong, so what
+Waypoint itself shows is what counts. When you ask
 the assistant in the chat to change your portfolios, glidepaths or
 holdings, most changes are made at once. It asks first before deleting something or making many changes in one
 reply, and it offers Undo for its latest reply only until something else changes. (The Ask AI box in Portfolios →
@@ -426,7 +685,7 @@ or fail to run, so a fund in your plan can close, merge or change without Waypoi
 <li>
 <strong>Behind the app.</strong> The developer uses AI tools to help write and test Waypoint's code, its website and its
 help text, and to help produce its marketing. Some videos use an AI-generated voice and AI-assisted pictures, and
-the opening screen's sounds were made with an AI sound tool (ElevenLabs). The
+the opening screen's sound was made with an AI sound tool (ElevenLabs). The
 developer directs and reviews this work, but AI-assisted work can contain mistakes like any other.</li>
 <li>
 <strong>Your data and AI.</strong> We don't use your holdings, portfolios or chats to train AI models. What an online assistant
@@ -436,15 +695,16 @@ you connect receives is described in the Privacy Policy.</li>
 <p>Waypoint relies on third-party services such as Google (sign-in, email, the account service, the optional Gemini AI),
 GitHub (downloads, updates and the waypointpropath.com website), Stripe and Link (payments), Yahoo Finance (market
 data), the Federal Reserve Bank of St. Louis (FRED, economic data), ntfy (optional phone alerts),
-the AI providers you connect and Alpaca (if you link an account). We don't control them, and they may change, limit or
-stop their services. Your use of them is also subject to their terms.</p>
+the AI providers you connect, your brokerage (if you link an account) and Google Cloud (which runs hosted trading). We don't
+control them, and they may change, limit or stop their services. Your use of them is also subject to their terms.</p>
 <ul>
 <li>
 <p><strong>FRED:</strong> This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of
 St. Louis. By using Waypoint, you also agree to be bound by the
 <a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html" rel="nofollow">FRED® API Terms of Use</a>. Some FRED series belong to other
-organizations, for example Moody's, whose corporate bond yields are behind the 2 of 4 rule's credit measure. They
-are for your personal use only, and their sources are listed in the Disclaimers.</p>
+organizations, for example Moody's. They are for your personal use only, and their sources are listed in the
+Disclaimers. Waypoint's servers also read some figures from ALFRED®, Archival Federal Reserve
+Economic Data; the same terms apply.</p>
 </li>
 <li>
 <p><strong>Open-source software:</strong> Waypoint includes open-source software, each part under its own licence, which these
@@ -484,7 +744,7 @@ connect it, or turn the fund check off. We are not responsible for a provider's 
 decisions about your key or account. See the Privacy Policy for what is sent to it.</p>
 </li>
 <li>
-<p><strong>Phone alerts (Pro):</strong> alerts sent through ntfy can arrive late or not at all. Don't rely on them for
+<p><strong>Phone alerts (Pro before 1.14.0):</strong> alerts sent through ntfy can arrive late or not at all. Don't rely on them for
 time-critical decisions.</p>
 </li>
 </ul>
@@ -508,8 +768,10 @@ any strategy tested in Waypoint will make money or avoid losses.</p>
 consequential or punitive damages, or for any loss of profits, investments, data or goodwill, arising from your use
 of Waypoint or reliance on its results, alerts, examples or marketing. This applies <strong>including investment or trading
 losses</strong>, missed gains, and losses caused by wrong or late data, a missed or late alert, an order that was sent, not
-sent, sent late, partly filled or sent in error, a sync, a change made by Fix my shares or by following the owner's
-mix, a fund change the daily fund check found or missed, charges or limits on your own AI key, a tax hint, or an AI
+sent, sent late, partly filled or sent in error, a hosted trading pass that was missed, late, wrong or paused, a
+step aside's sale or buy-back (including a part left in cash), an
+outage or misuse of Waypoint's servers or of a service they use, a sync, a change made by Fix my shares or by following the Waypoint
+mix (the owner's mix before 1.14.0), a fund change the daily fund check found or missed, charges or limits on your own AI key, a tax hint, or an AI
 mistake. Our total
 liability for any claim relating to Waypoint is limited to the amount you paid us in the 12 months before the claim,
 or US$50 if you haven't paid anything.</p>
@@ -526,7 +788,7 @@ the two of us, not in court, and that you give up class actions and jury trials.
 <ul>
 <li>
 <strong>Talk to us first.</strong> Most problems can be fixed with an email. Before starting arbitration or any other legal
-claim, email <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong> with your name, your account's email address, what went wrong and what you'd
+claim, email <strong><a href="mailto:waypointpropath@gmail.com">waypointpropath@gmail.com</a></strong> with your name, your account's email address, what went wrong and what you'd
 like done, and give us 60 days to put it right. Time limits for the claim are paused during those 60 days.</li>
 <li>
 <strong>Arbitration.</strong> If we can't settle it, any dispute or claim between you and us that arises from or relates to
@@ -553,7 +815,7 @@ people or law firms, the AAA's Mass Arbitration Supplementary Rules (or JAMS's e
 <strong>Public injunctions.</strong> A request for an injunction meant to benefit the public, not only you, is decided by a
 court, after the arbitration of everything else, and is paused until then.</li>
 <li>
-<strong>Opting out.</strong> You can opt out of arbitration by emailing <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong> within 30 days of the day this
+<strong>Opting out.</strong> You can opt out of arbitration by emailing <strong><a href="mailto:waypointpropath@gmail.com">waypointpropath@gmail.com</a></strong> within 30 days of the day this
 section first applies to you, with your name, your account's email address and a clear statement that you opt out
 of arbitration. Opting out changes nothing else in these terms, and "No class actions" still applies as far as the
 law allows.</li>
@@ -615,6 +877,7 @@ internet or power failures, market closures or trading halts.</li>
 text decides. "Including" means "including but not limited to".</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">17. Contact</h2><a id="user-content-17-contact" class="anchor" aria-label="Permalink: 17. Contact" href="#17-contact"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>For questions about these terms, email <strong><a href="mailto:steammrkt@gmail.com">steammrkt@gmail.com</a></strong>, send a message from <strong>Account → Feedback &amp;
-reviews</strong> in Waypoint, or reply to any email from Waypoint.</p>
+<p>For questions about these terms, email <strong><a href="mailto:waypointpropath@gmail.com">waypointpropath@gmail.com</a></strong>, send a message from <strong>Account → Feedback &amp;
+reviews</strong> in Waypoint, or reply to any email from Waypoint. An email sent to the address an earlier version of these terms
+listed still counts, including a cancellation, a claim or an arbitration opt-out.</p>
 </main></body></html>
