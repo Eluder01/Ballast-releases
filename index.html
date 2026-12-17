@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waypoint — Are you on track? Projections, backtests and live portfolio tracking</title>
-<meta name="description" content="Waypoint tracks what you own, projects where it is heading and lets you test any change first, from a new fund to a growth-and-defensive strategy backtested to 1985. Free for Windows.">
+<title>Waypoint — Automatic trading for your own brokerage account, with backtests and projections</title>
+<meta name="description" content="Waypoint places your plan's orders in your own brokerage account: your scheduled buys and the switch between a growth mix and a defensive mix. Test any change back to 1985 first. Everything is free, paper trading included; Pro is only for automatic trading on a real-money account.">
 <meta name="color-scheme" content="dark">
-<meta property="og:title" content="Waypoint — are you actually on track?">
-<meta property="og:description" content="Projections, backtests to 1985 and a growth-and-defensive strategy, on top of live portfolio tracking. Free for Windows.">
+<meta property="og:title" content="Waypoint — automatic trading for your own brokerage account">
+<meta property="og:description" content="An automated growth-and-defensive strategy for your own brokerage account, with backtests to 1985 and projections. Everything is free, paper trading included.">
 <link rel="canonical" href="https://waypointpropath.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://waypointpropath.com/">
@@ -16,10 +16,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Waypoint — are you actually on track?">
-<meta name="twitter:description" content="Live portfolio tracking, projections and backtests to 1985. Free for Windows.">
+<meta name="twitter:title" content="Waypoint — automatic trading for your own brokerage account">
+<meta name="twitter:description" content="Automatic trading on your own brokerage account, backtests to 1985 and projections. Free for Windows, paper trading included.">
 <meta name="twitter:image" content="https://waypointpropath.com/assets/share_card.png">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="favicon.ico?v=3" sizes="16x16 20x20 24x24 32x32 40x40 48x48">
+<link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
 <style>
 /* Graphite, copied from ballast_ui/theme.py: flat and square, colour only on gains and losses */
 :root{
@@ -172,11 +174,11 @@ ol.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:26p
 .tile p{font-size:13.33px}
 .tile p.dim{font-size:12px;color:var(--tx3b)}
 
-/* the dashboard in first view B: Today's buy, the Calendar and Rebalance day */
-.dash{display:grid;align-items:start;gap:12px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"buy cal" "buy reb"}
-.d-buy{grid-area:buy}.d-cal{grid-area:cal}.d-reb{grid-area:reb}
+/* the example cards in the first view: Automatic trading and the Calendar */
+.dash{display:grid;align-items:start;gap:12px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"auto cal"}
+.d-auto{grid-area:auto}.d-cal{grid-area:cal}
 
-/* Today's buy (show_today: the amount at 15pt semibold, then the buy rows, grey notes, the buttons, the streak) */
+/* the Automatic trading card (the status at 15pt semibold, then the last orders and a grey note) */
 .amtrow{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
 .amt{font-size:20px;line-height:1.2;font-weight:600;color:var(--tx)}
 .amtrow .tag{margin-left:auto;align-self:center}
@@ -184,24 +186,12 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.33px}
 table.tbl td{padding:3px 0;color:var(--tx)}
 table.tbl td.act{font-weight:600;width:44px;color:#4fb286}table.tbl td.act.sell{color:#e0605a}
 table.tbl td.r{text-align:right;color:var(--tx2)}
-.bought{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 /* phone alerts */
 .phone{display:flex;flex-direction:column;gap:8px}
 .note{padding:10px 12px;background:var(--panel);border:1px solid var(--line)}
 .note b{display:block;color:var(--tx);font-size:13.5px}
 .note span{display:block;color:var(--tx2);font-size:13px;margin-top:2px}
-
-/* Rebalance day under Graphite: a plain countdown in the text colour (no clock) */
-.cdwrap{display:flex;flex-direction:column;gap:2px}
-.cdl{color:var(--tx);line-height:1.35}
-.cdl .cdd,.cdl .tdy{font-family:var(--light);font-size:26.67px;font-weight:300;color:var(--tx)}
-.cdl .cdh,.cdl .cdm{font-size:17.33px;font-weight:600}
-.cdl .cds{font-size:12px;font-weight:600}
-.cdl .u{color:var(--tx2)}
-.cdl .us{font-size:10.67px}
-.cdl .tdy,.cdl.isday>span{display:none}
-.cdl.isday>.tdy{display:inline}
 
 /* Calendar (MonthCalendar: month and weekdays on top, square cells on 1 px lines, weekends darker, past days tinted by
    the size of the move with the % in the text colour, today outlined, market holidays in words) */
@@ -221,18 +211,17 @@ table.tbl td.r{text-align:right;color:var(--tx2)}
 .fork text{font-weight:600}
 .fork .road{fill:none;stroke-width:3;stroke-linecap:round}
 
-/* the Owner's mix card (the app's own words, filled from site_numbers.json) */
-.starters{margin-top:22px;max-width:820px}
-.starter{padding:20px 22px}
-.starter h4{font-size:17.3px;margin-bottom:6px}
-.starter p{color:var(--tx2);font-size:13.5px;margin:6px 0 0}
-.starter .mx-risk{color:var(--warn);font-weight:600;margin:0 0 12px}
-.starter .mix{color:var(--tx);font-size:13.5px;margin-top:4px}
-.starter .mix b{color:var(--tx2);margin-right:6px}
-.starter .mx-blurb{color:var(--tx);margin-top:14px}
-.starter .mx-line{color:var(--tx);font-weight:600;margin:16px 0 4px}
-.starter .mx-note{font-size:12.5px;margin-top:10px}
-.starter .mx-pro{color:var(--tx);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+/* the five split cards (the app's fixed figures, core.SPLITS, filled from site_numbers.json) */
+.splitsec{margin-top:22px}
+.splits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.split{padding:16px 18px}
+.split h4{font-size:17.3px;margin-bottom:4px}
+.split p{color:var(--tx2);font-size:13.5px;margin:6px 0 0}
+.split .sp-mix{color:var(--tx)}
+.split .sp-growth{color:var(--tx)}
+.split .sp-growth b{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.split .sp-risk{color:var(--warn);font-weight:600}
+.split .sp-step{font-size:12.5px}
 .setuprow{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}
 
 /* misc parts */
@@ -319,7 +308,7 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
   section{padding-top:32px;scroll-margin-top:68px}
   section.first{padding-top:0}
   .g2,.g3,.g4,.plans{grid-template-columns:minmax(0,1fr)}
-  .dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"buy" "reb" "cal"}
+  .dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"auto" "cal"}
   .ca{width:44px;height:44px}
   .tl{min-height:44px}
   h1,h2{font-size:23px}
@@ -373,10 +362,10 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
   <div class="navwrap" id="navwrap">
     <nav class="nav" aria-label="Page sections">
       <a href="#top" data-sec="top" aria-current="location"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><span>Overview</span></a>
+      <a href="#auto" data-sec="auto"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span>Automatic trading</span></a>
       <a href="#setup" data-sec="setup"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Get started</span></a>
       <div class="grp">Your money</div>
       <a href="#ontrack" data-sec="ontrack"><svg class="i" aria-hidden="true"><use href="#i-forecast"/></svg><span>On track</span></a>
-      <a href="#daily" data-sec="daily"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span>Today's buy</span></a>
       <a href="#dashboard" data-sec="dashboard"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Dashboard</span></a>
       <div class="grp">Strategies</div>
       <a href="#strategy" data-sec="strategy"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg><span>Glidepaths</span></a>
@@ -395,31 +384,64 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
 <main class="main" id="main" tabindex="-1"><div class="page">
 
 <section id="top" class="first hero">
-  <div class="pill">New: set up your taxes and goal in a few minutes · Free for Windows 10 &amp; 11</div>
-  <h1>Are you actually on track? Find out in minutes.</h1>
-  <p class="sub">Waypoint tracks what you really own, projects where it's heading, and lets you test any change before
-    you make it: a bigger monthly deposit, a new fund, a different mix, or a whole strategy back to 1985.</p>
+  <div class="pill">New: automatic trading on your own brokerage account · Free for Windows 10 &amp; 11</div>
+  <h1>Your strategy, traded automatically in your own brokerage account.</h1>
+  <p class="sub">Waypoint places your plan's orders for you: your scheduled buys, and the switch between a growth mix and a
+    defensive mix when Algorithm 1.3 calls for it. Watch it trade on a free paper account first, and test any change back
+    to 1985 before you make it. Everything is free, paper trading included. Pro is only for automatic trading on a
+    real-money account.</p>
   <div class="ctas">
     <a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free for Windows</a>
-    <a class="btn" href="#pricing">Try Pro free for 7 days</a>
+    <a class="btn" href="#pricing">See pricing</a>
   </div>
-  <p class="fine"><span class="dlsize">Windows installer</span> · No credit card · Never asks for your Alpaca password</p>
+  <p class="fine"><span class="dlsize">Windows installer</span> · No credit card · Never asks for your brokerage password</p>
   <p class="fine" style="color:var(--tx2)">A real tool for real people chasing real returns: real fund prices, real costs, real taxes.</p>
 
   <div class="firstview">
     <div class="dash">
-      <div class="card tile d-buy" data-slot="buy"></div>
+      <div class="card tile d-auto" data-slot="auto"></div>
       <div class="card tile d-cal" data-slot="cal"></div>
-      <div class="card tile d-reb" data-slot="clock"></div>
     </div>
-    <p class="fine">Example cards: the same cards Waypoint shows on your Dashboard, with made-up numbers.</p>
+    <p class="fine">Example cards, drawn in Waypoint's own style, with made-up numbers.</p>
   </div>
 
   <div class="grid g4">
     <div class="card stat"><div class="n">3,000</div><div class="l">simulated futures behind every projection</div></div>
     <div class="card stat"><div class="n">1985</div><div class="l">backtests go back this far, with real costs and taxes</div></div>
-    <div class="card stat"><div class="n">18</div><div class="l">official recession indicators watched for you</div></div>
+    <div class="card stat"><div class="n">18</div><div class="l">official economic indicators, shown for reference</div></div>
     <div class="card stat"><div class="n">0</div><div class="l">broker passwords: Waypoint never asks for one</div></div>
+  </div>
+</section>
+
+<section id="auto">
+  <div class="pagehead"><span class="kick">New · Automatic trading</span>
+    <h2>Waypoint places your plan's orders, in your own brokerage account</h2>
+    <p class="sub">Link your brokerage account through its own sign-in (no keys to copy; API keys still work), pick your plan and turn on automatic trading. Real money through the brokerage's sign-in opens once the brokerage approves Waypoint; until then, link real money with API keys.
+      Waypoint buys your scheduled amount toward your plan's mix on Algorithm 1.3, and moves the whole account to that mix
+      when the algorithm calls for it. Your money stays in your brokerage account. Your brokerage link is saved on this PC; if you choose Waypoint's servers, they hold your brokerage sign-in, your plan and your history, never your keys.</p></div>
+  <div class="row" style="margin-top:0">
+    <div><span class="kick">Start here</span><h3>Three steps from download to a trading plan</h3>
+      <ol class="steps">
+        <li><b>Pick your plan.</b> Automatic trading runs one of five splits of TQQQ and the S&amp;P 500 fund as your Type A (3x leveraged, high risk), with your own Type B half. Build your own Type A and Type B in Portfolios for tracking and testing.</li>
+        <li><b>Link a free paper brokerage account.</b> Sign in to Waypoint, then link through the brokerage's own sign-in: no keys to copy (API keys still work). Paper trading uses no real money and costs nothing.</li>
+        <li><b>Turn on automatic trading.</b> You confirm what it will do, and your caps, with an authenticator code. Then choose whether Waypoint's servers or this PC runs it. Live trading on Waypoint's servers isn't open yet; paper works now.</li>
+      </ol>
+      <p class="fine" style="text-align:left">It runs on Waypoint's servers, even when this PC is off, or on this PC, while Waypoint is open (and it wakes the PC if you turned that on): the automatic-trading setup asks which. Live trading on Waypoint's servers isn't open yet; paper works now. Orders are market orders and can fill at a different price.
+        A move sells everything in the account that isn't in the mix it moves to, so the first one after you confirm can
+        sell most of what the account holds. What Algorithm 1.3 adds: in rough markets it can hold less 3x. During a
+        Type B call it holds half your Type B mix and half a fund it chooses. For a while it can hold safe funds in place
+        of your Type B half. On Waypoint's servers, on a sharp fall during the day, the 3x fund can step aside to cash,
+        and it is bought back by the close. An account traded from this PC runs without it.</p>
+      <div class="ctas"><a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free for Windows</a><a class="btn" href="#pricing">See pricing</a></div></div>
+    <div class="card tile" data-slot="auto"></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3 class="ct">Your account, your link</h3><p>Orders go straight to your brokerage account, from Waypoint's servers or from this PC, as you chose. Live trading on Waypoint's servers isn't open yet; paper works now. Waypoint never holds your money and never asks for your brokerage password. Your link is saved on this PC; Waypoint's servers hold your brokerage sign-in, your plan and your history only if you choose them, never your keys, and Disconnect deletes them.</p></div>
+    <div class="card"><h3 class="ct">Your caps</h3><p>You set the most for one order and the most for one day. Every order is checked against them. If a move would go over, Waypoint sends none of it and the light shows it is held up.</p></div>
+    <div class="card"><h3 class="ct">You confirm it first</h3><p>Automatic trading needs your authenticator code. If you change your plan, Type A, Type B, account or caps, it pauses until you confirm again.</p></div>
+    <div class="card"><h3 class="ct">A light that says what it's doing</h3><p>The light at the top right says whether automatic trading is on, off, paused or held up, and whether it is paper or real money.</p></div>
+    <div class="card"><h3 class="ct">Paper first, and free</h3><p>Paper trading is free, so you can watch the algorithm trade for as long as you like before you pay anything.</p></div>
+    <div class="card"><h3 class="ct">Real money is Pro</h3><p>Automatic trading on a real-money brokerage account is Pro: $10 a month, cancel any time. With real money it runs only in an IRA or a Roth. Real money through the brokerage's sign-in opens once the brokerage approves Waypoint; until then, link real money with API keys. You can lose money, and 3x leveraged funds can lose most of their value.</p></div>
   </div>
 </section>
 
@@ -428,42 +450,35 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
     <h2>Set up your taxes and goal in a few minutes.</h2>
     <p class="sub">The first time you open Waypoint, it asks about your taxes and your goal,
       then about your plan: you build your own Type A and Type B in Portfolios.
-      If you choose to look at the owner's own mix, setup also shows it as the Owner's mix: 3x leveraged, high risk, and not a plan made for you.</p></div>
+      If you choose to look at the five splits of TQQQ and the S&amp;P 500 fund, setup shows them in one more step: 3x leveraged, high risk, and not a plan made for you.</p></div>
   <div class="row setuprow">
     <div><span class="kick">Step by step</span><h3>From a blank screen to a plan you understand</h3>
       <ol class="steps">
         <li><b>Your taxes.</b> Filing status, state and income, so results are after tax.</li>
         <li><b>Your goal.</b> How much, by when, and what you can add each month.</li>
         <li><b>Your plan.</b> Build your own Type A and Type B in Portfolios.
-          Or choose to look at the Owner's mix (Waypoint's owner's own mix, 3x leveraged, high risk; not a plan made for you): one more step shows it.
-          See its backtest and your chance of reaching the goal, then use it or build your own.</li>
+          Or choose to look at the five splits (3x leveraged, high risk; not a plan made for you): one more step shows them.
+          Pick one, then use it or build your own.</li>
         <li><b>Review and save.</b> See what will change before anything is saved.</li>
       </ol>
-      <p>Setup shows the Owner's mix, Waypoint's owner's own mix (3x leveraged, high risk), only if you choose to look at it, and it is not a plan made for you. It holds a growth mix (Type A) and moves to a defensive mix (Type B) when a recession is coming. Use
-        it and Waypoint adds both portfolios and the plan, and Today's buy can follow it. Skip the taxes or goal step, change it later
+      <p>Setup shows the five splits only if you choose to look at them, and they are not a plan made for you. Each holds TQQQ and the S&amp;P 500 fund as its growth mix (Type A) and moves to a defensive mix (Type B) when Algorithm 1.3 calls for it. Half of Type B is your own pick. Use
+        a split and Waypoint adds both portfolios and the plan, and automatic trading can follow it. Skip the taxes or goal step, change it later
         from Settings, or undo it in one click.</p>
-      <p class="fine">Not financial advice: it is the owner's own mix, 3x leveraged, high risk. Using this mix needs Pro or its
-        7-day trial, for the recession switch. Building your own Type A works on every plan; a Type B needs Pro, free for 7 days, then $10 a month until you cancel.</p>
+      <p class="fine">Not financial advice: the splits are 3x leveraged, high risk. Everything is free, paper trading
+        included. Pro, $10 a month, is only for automatic trading on a real-money account.</p>
       <div class="ctas"><a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free for Windows</a></div></div>
     <figure class="shot scrollwin frame" id="setupwin"><div class="view">
         <img src="assets/app_setup.webp" width="1920" height="356" loading="lazy"
-          alt="Setup step 3 of 3, Your plan: a line saying you build your plan in Portfolios, then two choices, Build my own Type A and Type B, picked, and See the owner's own mix (3x leveraged, high risk)"></div>
+          alt="Setup step 3 of 3, Your plan: a line saying you build your plan in Portfolios, then two choices, Build my own Type A and Type B, picked, and Pick one of five splits of TQQQ and the S&amp;P 500 fund (3x leveraged, high risk)"></div>
       <figcaption class="fine">The app's Your plan step, the first plan choice every new user sees, from a sample account. Building your own is picked.
-        The Owner's mix, Waypoint's owner's own mix (3x leveraged, high risk), shows only if you choose it. Its backtest is on the card below.</figcaption>
+        The five splits (3x leveraged, high risk) show only if you choose them. Their figures are on the cards below.</figcaption>
     </figure>
   </div>
-  <div class="starters">
-    <div class="starter card"><h4>Owner's mix</h4>
-      <p class="mx-risk">3x leveraged, high risk. Waypoint's owner's own mix; not advice.</p>
-      <div class="mix"><b>Type A</b> TQQQ 60 · MPC 20 · LLY 20</div>
-      <div class="mix"><b>In recessions (Type B)</b> KR 20 · AMZN 15 · WMT 25 · COST 20 · MPC 20</div>
-      <p class="mx-blurb">3x leveraged Nasdaq 100 with Marathon Petroleum and Eli Lilly, moving into Walmart, Kroger, Costco, Marathon and Amazon in recessions. Drops of 40% or more in testing. Its test starts in 2002, because Waypoint skips Amazon's first years after it listed; tested without its recession switch, it fell 93.2% from 2000 to 2002 (after fund and trading costs, before taxes and inflation). Waypoint's owner invests in this mix. That isn't advice to copy it.</p>
-      <p class="mx-line">May 22, 2002 to November 30, 2026, before tax and inflation, after fund and trading costs</p>
-      <table><tr><th></th><th>Owner's mix</th><th>Its Type A alone</th></tr>
-        <tr><td>Growth per year</td><td>29.6%</td><td>28.0%</td></tr>
-        <tr><td>Worst drop</td><td>−40.2%</td><td>−84.1%</td></tr></table>
-      <p class="mx-note">Timed by the 2 of 4 rule, which uses only what was known each day. Real results will differ.</p>
-      <p class="mx-pro">Using this mix needs Pro, for its recession switch: tested without it, this mix fell 93.2% from 2000 to 2002 (after fund and trading costs, before taxes and inflation). Pro is free for 7 days, then $10 a month until you cancel.</p></div>
+  <div class="splitsec" id="splits">
+    <span class="kick">The five splits</span><h3>Five mixes of TQQQ and the S&amp;P 500 fund</h3>
+    <p>Automatic trading runs one of these five splits as Type A, 3x leveraged and high risk. Each card shows the split's name (% TQQQ, then % the S&amp;P 500 fund), its growth a year, its worst drawdown and the months it took to get back to its high.</p>
+    <div class="splits"><div class="split card"><h4>100/0</h4><p class="sp-mix">100% TQQQ</p><p class="sp-growth"><b>39.3%</b> a year</p><p class="sp-risk">Worst drawdown 48% · 10 months back to its high · since 1999</p><p class="sp-step">From a PC, about 3.5 points a year less without the step aside.</p></div><div class="split card"><h4>80/20</h4><p class="sp-mix">80% TQQQ, 20% the S&amp;P 500 fund</p><p class="sp-growth"><b>34.8%</b> a year</p><p class="sp-risk">Worst drawdown 41% · 8 months back to its high · since 1999</p><p class="sp-step">From a PC, about 2.5 points a year less without the step aside.</p></div><div class="split card"><h4>60/40</h4><p class="sp-mix">60% TQQQ, 40% the S&amp;P 500 fund</p><p class="sp-growth"><b>30.1%</b> a year</p><p class="sp-risk">Worst drawdown 35% · 10 months back to its high · since 1999</p><p class="sp-step">From a PC, about 1.9 points a year less without the step aside.</p></div><div class="split card"><h4>40/60</h4><p class="sp-mix">40% TQQQ, 60% the S&amp;P 500 fund</p><p class="sp-growth"><b>25.0%</b> a year</p><p class="sp-risk">Worst drawdown 32% · 5 months back to its high · since 1999</p><p class="sp-step">From a PC, about 1.3 points a year less without the step aside.</p></div><div class="split card"><h4>20/80</h4><p class="sp-mix">20% TQQQ, 80% the S&amp;P 500 fund</p><p class="sp-growth"><b>18.8%</b> a year</p><p class="sp-risk">Worst drawdown 29% · 5 months back to its high · since 1999</p><p class="sp-step">From a PC, about 0.2 points a year less without the step aside.</p></div></div>
+    <p class="fine" style="text-align:left">These figures are Algorithm 1.3 with the step aside, March 1999 to March 2026. Half of Type B is your own pick, and the figures use the Waypoint mix's Type B as that half (WMT 20 · DLTR 20 · LLY 20 · JNJ 20 · XLU 20); your own half gives its own figures. An account traded from a PC runs without the step aside, which needs Waypoint's servers, so it makes less: the last line of each card. Waypoint's own backtest of a split has no step aside and starts in 2002, so it shows less. Past results are not a promise. A test, not advice.</p>
   </div>
   <p class="fine">Backtests use history, and past results are not a promise.
     Waypoint does the math; you choose.</p>
@@ -475,139 +490,64 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
     <p class="sub">Waypoint replays your strategy's own history of booms and crashes thousands of times to show the
       realistic range of where you could end up, and the chance you hit your number.</p></div>
   <div class="row" style="margin-top:0">
-    <div><span class="kick">Goal planner · Pro</span><h3>“Will I reach $1 million in 20 years?”</h3>
+    <div><span class="kick">Goal planner</span><h3>“Will I reach $1 million in 20 years?”</h3>
       <p>Type your goal, your timeline and what you add each month. Waypoint works out your chance of getting there from
         the holdings you actually own, and exactly how much more a month would raise it.</p>
-      <ul class="check"><li>Your chance of success, in one number</li><li>“For a 75% chance in the tests, add $X a month”</li><li>Rebalanced every January 1st, the way you'd really do it</li><li>Optional buy-the-dips: extra buys when your holdings drop, with the boost measured on your own strategy's history</li></ul>
-      <div class="ctas"><a class="btn primary" href="#pricing">Try Pro free for 7 days</a><a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try Waypoint free</a></div></div>
-    <div class="frame bare" style="max-width:420px;justify-self:center"><img src="assets/card_goal.webp" width="706" height="1794" alt="Goal planner showing the chance of reaching a goal" loading="lazy"></div>
+      <ul class="check"><li>Your chance of success, in one number</li><li>“For a 75% chance in the tests, add $X a month”</li><li>Rebalanced every January 1st, the way you'd really do it</li></ul>
+      <div class="ctas"><a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try Waypoint free</a></div></div>
+    <div class="frame bare" style="max-width:470px;justify-self:center"><img src="assets/card_goal.webp" width="940" height="1362" alt="Goal planner showing the chance of reaching a goal" loading="lazy"></div>
   </div>
   <div class="row">
-    <div><span class="kick">Forecasts · Pro</span><h3>The full range of outcomes, side by side</h3>
+    <div><span class="kick">Forecasts</span><h3>The full range of outcomes, side by side</h3>
       <p>Project any portfolio or strategy 5 to 40 years out. See the bad case, the middle case and the good case, the
         worst drops along the way, and how different plans compare over the same future.</p>
-      <ul class="check"><li>Bad, middle and good outcomes for each strategy</li><li>Monthly deposits, inflation and a safety haircut</li><li>Chance of ending below what you put in</li><li>Confidence built in: diversified strategies get tighter, more trustworthy ranges; a few single stocks get honest, wider ones</li></ul>
-      <div class="ctas"><a class="btn primary" href="#pricing">Try Pro free for 7 days</a></div></div>
+      <ul class="check"><li>Bad, middle and good outcomes for each strategy</li><li>Monthly deposits, inflation and a safety haircut</li><li>Chance of ending below what you put in</li><li>Confidence built in: diversified strategies get tighter, more trustworthy ranges; a few single stocks get honest, wider ones</li></ul></div>
     <figure class="frame"><img src="assets/app_forecast.webp" width="3200" height="2400" loading="lazy" alt="Forecast fan chart comparing strategies">
-      <figcaption class="fine">Projection of the owner's own mix, 3x leveraged, high risk, before tax and in today's dollars, with $500 a month added: a range of simulated futures, not a prediction; its worst drop (the middle of the simulated runs) is the table's Worst drawdown (median) column. It switches on the 2 of 4 rule.</figcaption></figure>
-  </div>
-</section>
-
-<section id="daily">
-  <div class="pagehead"><span class="kick">New · Today's buy</span>
-    <h2>Waypoint does the math, so you know what to buy for your strategy</h2>
-    <p class="sub">Tell Waypoint how much you invest and how often. Each time, it works out the exact shares your strategy calls for, splitting new money
-      by your target mix, the same way the backtests do. During a recession it builds your Type B, and
-      if your strategy uses the Shock filter, Waypoint watches it for you and explains any change in one line.</p></div>
-  <div class="row" style="margin-top:0">
-    <div class="card tile" data-slot="buy"></div>
-    <div>
-      <div class="phone">
-        <div class="note"><b>Waypoint · Today's buy: $55.32</b><span>Buy 0.0712 VOO, 0.2291 SCHD, 0.0253 GLD. Tap “I bought it” when you're done.</span></div>
-        <div class="note"><b>Waypoint · You just passed $25,000!</b><span>A milestone for your portfolio. Keep going: your plan is working.</span></div>
-        <div class="note"><b>Waypoint · Recession risk is HIGH</b><span>Waypoint's signals say shift from your Type A portfolio to Type B.</span></div>
-      </div>
-      <p class="fine">An hour before the close, on your PC and your phone (Pro, free ntfy app).</p>
-    </div>
-  </div>
-  <div class="grid g3">
-    <div class="card"><h3 class="ct">Split by your mix</h3><p>New money is split by your target mix, the same way the backtests do, so your buys match what you tested.</p></div>
-    <div class="card"><h3 class="ct">A/B and Shock aware <span class="tag o">Pro</span></h3><p>Recession signal on? Buys build your Type B. Shock filter on? Part goes to your safe holding, with a short note so it never feels random.</p></div>
-    <div class="card"><h3 class="ct">Streaks, milestones, tips</h3><p>“I bought it” updates your holdings. Dividends go into the next buy, and dip days can bring a week of deposits forward.</p></div>
-    <div class="card"><h3 class="ct">Buy the dips with future money <span class="tag">New</span></h3><p>When a holding falls by your chosen % in a day, put several days of <i>its</i> share in at once and skip it after. Same total, more of it on the dips. Backtest it first, then follow it daily.</p></div>
-    <div class="card"><h3 class="ct">Missed a day? <span class="tag">New</span></h3><p>The last 10 days of signals are saved with their exact shares and prices. Confirm one later and it's added at that day's prices, never counted twice.</p></div>
-    <div class="card"><h3 class="ct">Daily buy signals on your phone <span class="tag o">Pro</span></h3><p>Two-minute setup from the mailbox with the free ntfy app. Today's buy, dips, the recession signal and changes to your funds pop up with the full list.</p></div>
-  </div>
-  <div class="row">
-    <div><span class="kick">New · Buy the dips</span><h3>Prove it on 40 years, then let Waypoint call it</h3>
-      <p>Pick a drop (say 2%) and how many days of money to use (say 2). In backtests, every holding that falls that much
-        gets two days of its share that day and none the next, so you can see if it would really have paid off for your
-        portfolio. Turn it on and Today's buy follows the same rule, with an alert the moment a holding hits it, not hours
-        later.</p>
-      <ul class="check"><li>Adjustable drop % and days of money</li><li>Per holding: only the one that dipped gets more</li><li>Same total invested, timing moved into the dips</li></ul></div>
-    <div class="card tile">
-      <div class="tb">
-        <div class="amtrow"><span class="amt">$110.00</span><span class="tx2">2 buys due</span><span class="tag o">Dip</span></div>
-        <table class="tbl"><tr><td class="act">Buy</td><td><b>0.30</b> AAPL</td><td class="r">≈ $60.00</td></tr>
-          <tr><td class="act">Buy</td><td><b>0.30</b> AMD</td><td class="r">≈ $30.00</td></tr>
-          <tr><td class="act">Buy</td><td><b>0.13</b> MPC</td><td class="r">≈ $20.00</td></tr></table>
-        <p class="tx2">Why this looks different: AMD is down 3.1% today, so this includes 2 buys' worth of AMD (your dip rule:
-          2%+). Its share is skipped next time, so you invest the same in total.</p>
-        <p class="dim">Example.</p>
-      </div>
-      <div class="fl"></div>
-      <div class="tl"><span class="lab">Today's buy</span></div>
-    </div>
+      <figcaption class="fine">Projection of the 60/40 split (60% TQQQ, 40% the S&amp;P 500 fund), 3x leveraged, high risk, beside the S&amp;P 500 index fund, before tax and in today's dollars, with $500 a month added: a range of simulated futures, not a prediction; its worst drop (the middle of the simulated runs) is the table's Worst drawdown (median) column. It is built from March 2002 to November 2026 of history. Where TQQQ did not exist yet, its prices are Waypoint's model of it. It switches on Algorithm 1.3.</figcaption></figure>
   </div>
 </section>
 
 <section id="dashboard">
-  <div class="pagehead"><span class="kick">My Dashboard · free</span>
+  <div class="pagehead"><span class="kick">Dashboard</span>
     <h2>Your whole portfolio, live, in one place</h2>
     <p class="sub">Type what you own once, in plain English (“10 shares of Apple, 5 VOO, $2,000 cash”). Waypoint keeps
-      it priced, compares it with the S&amp;P 500, lists in Today's buy what your schedule says to add, and turns your own numbers into a
-      short to-do list.</p></div>
-  <figure class="frame"><img src="assets/app_dashboard.webp" width="2720" height="1720" alt="Waypoint's My Dashboard for a sample account holding the owner's own mix (3x leveraged, high risk): the portfolio value and total gain cards, the Performance chart on five years against the S&amp;P 500, Today's buy, the recession signal card with its Type B, the holdings table, the allocation donut and the calendar">
-    <figcaption class="fine">On paper: sample account (made-up share counts, not a real account) holding the owner's own mix, 3x leveraged, high risk, bought at the real closing prices of December 3, 2021 and shown since then, to December 4, 2026, on the five-year range, before tax and inflation. Its worst drop since then: −38.2%, from December 27, 2021 to June 17, 2022.</figcaption></figure>
+      it priced, compares it with the S&amp;P 500, shows what automatic trading is doing, and lists your dividends, fees and
+      tax-loss opportunities.</p></div>
+  <figure class="frame"><img src="assets/app_dashboard.webp" width="2720" height="1940" alt="Waypoint's Dashboard for a sample account holding the 60/40 split (60% TQQQ, 40% the S&amp;P 500 fund; 3x leveraged, high risk): the Automatic trading panel on top, showing automatic trading ON on paper with the algorithm's call, the account's value and “No orders yet” under last orders, then the portfolio value and total gain cards, the Performance chart on five years against the S&amp;P 500, the Recession signal card, and the holdings table with both funds, the allocation donut and the calendar">
+    <figcaption class="fine">On paper: sample account (made-up share counts, not a real account) holding the 60/40 split (60% TQQQ, 40% the S&amp;P 500 fund), 3x leveraged, high risk, bought at the real closing prices of December 3, 2021 and shown since then, to December 17, 2026, on the five-year range, before tax and inflation. Its worst drop since then: −59.2%, from December 27, 2021 to October 14, 2022. The call shown is Algorithm 1.3's call as of the picture's day. The Automatic trading panel shows a made-up paper brokerage link, turned on just before the picture, so it has no orders yet; nothing was sent to any broker.</figcaption></figure>
   <div class="grid g3">
     <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg><h3>You vs the market</h3></div><p>Live value, and how you're doing against the S&amp;P 500 this week, this year and over 12 months. Every account together or apart.</p></div>
     <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><h3>A calendar of every day</h3></div><p>Each day shows how you did, dividends included. Market holidays are marked in words (Closed or Early close), and dividends and earnings are marked too.</p></div>
     <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-dollar"/></svg><h3>Dividends, fees and taxes</h3></div><p>Your yearly dividend income, what your funds really charge (and cheaper twins), and tax-loss opportunities you can act on.</p></div>
     <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-pie"/></svg><h3>Diversification score</h3></div><p>Looks inside your funds to find hidden overlap and the companies you're really betting on, then scores the mix out of 100.</p></div>
-    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><h3>Rebalance day</h3></div><p>A live countdown to January 1st, plus the exact trades to get back to your mix.</p></div>
-    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><h3>Alerts, even when closed</h3></div><p>Drift from your mix, tomorrow's dividends and earnings, and milestones, from the system tray, plus an optional Sunday summary.</p></div>
-  </div>
-  <div class="row">
-    <div><span class="kick">Weekly suggestions</span><h3>A short to-do list from your own numbers</h3>
-      <p>No generic tips. Waypoint checks your drift, concentration, fees, cash and tax losses every week and lists
-        what it finds, in plain English.</p>
-      <ul class="check"><li>Exact trades to get back to your mix</li><li>Tax-loss swaps that keep you invested</li><li>Cheaper funds that track the same index</li></ul>
-      <div class="ctas"><a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Try it free</a></div></div>
-    <div class="grid g2" style="margin-top:0">
-      <div class="frame bare"><img src="assets/card_suggestions.webp" width="2168" height="1368" loading="lazy" alt="The “This week's suggestions” card: a short to-do list from a sample account's own numbers"></div>
-      <div class="card tile" data-slot="cal2" data-example></div>
-    </div>
-  </div>
-  <div class="row">
-    <div><span class="kick">New · Ideas, tested for you</span><h3>Diversify with proof, not guesses</h3>
-      <p>Leaning hard on one area? Waypoint finds funds and large, steady companies that cover what you're missing, then
-        quietly backtests each one with your holdings in the background, and with Pro projects both 20 years ahead.
-        You see the verdict, not a sales pitch: better, a trade-off, or not worth it.</p>
-      <ul class="check"><li>Funds need $1B+ in assets, low fees and 5+ years of history</li><li>Companies need a $10B+ market cap, real trading volume and calm swings</li><li>Tiny, thin or wild stocks are never suggested, however well they did</li></ul></div>
-    <div class="card"><h4>Tested for you: 7% in COST <span class="muted" style="font-size:.8rem">$489.7B company</span></h4>
-      <p style="color:var(--tx);font-weight:600;margin-bottom:8px">A trade-off: worst drop 3 points smaller, for 1.3% a year less growth.</p>
-      <p style="color:var(--tx2);font-weight:600;margin:0 0 6px">2012 to 2026, before tax and inflation</p>
-      <table><tr><th></th><th>As it is</th><th>With 7% COST</th></tr>
-        <tr><td>Growth per year</td><td class="good">41.3%</td><td>40.0%</td></tr>
-        <tr><td>Worst drop</td><td>−60.6%</td><td class="good">−57.5%</td></tr>
-        <tr><td>Sharpe</td><td>1.00</td><td class="good">1.01</td></tr></table>
-      <p class="fine" style="text-align:left">Example: someone holding the Type A of the Owner's mix (Waypoint's owner's own mix, 3x leveraged, high risk) as 60% 3x Nasdaq 100 (TQQQ), 20% Marathon Petroleum and 20% Eli Lilly. Over 2012 to 2026, the years this test has real Marathon Petroleum prices for (the Owner's mix card models it further back); before tax and inflation, after fund and trading costs. Pro adds a 20-year projection of both. A test, not advice.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><h3>Automatic trading at a glance</h3></div><p>A panel at the top shows whether automatic trading is on, paper or real money, the algorithm's call, your linked account's value and its latest orders.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><h3>Alerts, even when closed</h3></div><p>Tomorrow's dividends and earnings, milestones, and the moment the algorithm switches, from the system tray, plus an optional Sunday summary.</p></div>
   </div>
   <div class="row">
     <div><span class="kick">Show it off</span><h3>Share a snapshot in one click</h3>
       <p>Turn any backtest, or your past year against the S&amp;P 500, into a clean image for a group chat or social post.
         Dashboard snapshots show percentages only, never your dollar amounts, and your referral code earns you free Pro
         when friends buy.</p>
-      <p class="fine" style="text-align:left">The example card: the Owner's mix (Waypoint's owner's own mix, 3x leveraged, high risk) on the 2 of 4 rule, May 22, 2002 to November 30, 2026, before tax and inflation, after fund and trading costs: 29.6% a year with a worst drop of 40.2%. Its Type A alone made 28.0% a year over the same years, with a worst drop of 84.1%, so the switch's value here is the smaller drop, not more growth. The test starts on May 22, 2002 because Waypoint skips Amazon's first years after it listed; by then its Type A alone had already fallen 86.5% from its March 2000 peak, and it fell 93.2% in all by October 2002. A test, not advice.</p></div>
-    <div class="frame"><img src="assets/share_card.webp" width="2400" height="1260" loading="lazy" alt="A shareable card for the Owner's mix (Waypoint's owner's own mix, 3x leveraged, high risk): its glidepath and its Type A alone, with four stats"></div>
+      <p class="fine" style="text-align:left">The example card: the 60/40 split's Type A alone (60% TQQQ, 40% the S&P 500 fund, rebalanced yearly), held without the algorithm, next to the S&P 500 fund, November 3, 1986 to November 30, 2026, before tax and inflation, after fund and trading costs. The split's Type A made 20.3% a year with a worst drop of 96.9%; the S&P 500 fund made 11.0% a year with a worst drop of 55.2%. Its figures differ from the split cards above: those are Algorithm 1.3 with the step aside, March 1999 to March 2026, while this card holds the split's Type A alone, without the algorithm, from November 3, 1986. Where TQQQ didn't exist yet, its prices are Waypoint's model of it, checked against the real fund below; before SPY started in 1993, the S&P 500 fund is the S&P 500 index with its dividends added. 3x leveraged, high risk. A test, not advice.</p></div>
+    <div class="frame"><img src="assets/share_card.webp" width="2400" height="1260" loading="lazy" alt="A shareable card for the 60/40 split's Type A alone (60% TQQQ, 40% the S&P 500 fund) next to the S&P 500 fund, with four stats"></div>
   </div>
   <div class="row">
-    <div><span class="kick">AI assistant</span><h3>Ask in plain English, with your own AI.</h3>
-      <p>Connect your own key from Gemini, ChatGPT, Claude or Grok. Gemini's key is free (a free key lets Google use what you send to improve its products; a paid key avoids this). Ask what a number means, update your holdings in your own words (“I still have my Apple, but 20% is now AMD”), or (Pro) describe a portfolio and have it entered for you.</p></div>
-    <div class="frame"><img src="assets/app_ai.webp" width="2720" height="1720" loading="lazy" alt="The AI assistant page: choose Gemini, ChatGPT, Claude or Grok and paste your own key"></div>
+    <div><span class="kick">Ask AI</span><h3>Ask in plain English, with your own AI.</h3>
+      <p>Connect your own key from Gemini, ChatGPT, Claude or Grok. Gemini's key is free (a free key lets Google use what you send to improve its products; a paid key avoids this). Ask what a number means, update your holdings in your own words (“I still have my Apple, but 20% is now AMD”), or describe a portfolio and have it entered for you.</p></div>
+    <div class="frame"><img src="assets/app_ai.webp" width="2720" height="1720" loading="lazy" alt="The Ask AI page: choose Gemini, ChatGPT, Claude or Grok and paste your own key"></div>
   </div>
 </section>
 
 <section id="strategy">
-  <div class="pagehead"><span class="kick">The A/B strategy · Pro</span>
+  <div class="pagehead"><span class="kick">The A/B strategy</span>
     <h2>Two portfolios. One plan for good times and bad.</h2>
-    <p class="sub">Hold a growth portfolio (Type A) while the economy is healthy, move into a defensive one (Type B)
-      when a recession is coming, and switch back once it's over. Waypoint lets you build both, prove the plan on 40 years
+    <p class="sub">Hold a growth portfolio (Type A), move into a defensive one (Type B) when Algorithm 1.3
+      calls for it, and switch back when it does. Waypoint lets you build both, prove the plan on 40 years
       of history, and shows when your plan says to switch, with the math done for you.</p></div>
   <div class="grid g3" style="margin-top:0">
-    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg><h3>Build your A and your B</h3></div><p>Any growth mix as Type A, any defensive mix as Type B, or use the Owner's mix from setup (Waypoint's owner's own mix, 3x leveraged, high risk). Your real holdings become your Type A automatically.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg><h3>Build your A and your B</h3></div><p>Any growth mix as Type A, any defensive mix as Type B, or pick one of the five splits from setup (3x leveraged, high risk); automatic trading runs the splits. Each account keeps its own Type A and Type B.</p></div>
     <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg><h3>Prove it on real history</h3></div><p>Backtest the switch through 2000, 2008, 2020 and 2022, with costs and taxes, and project it decades ahead. Compare it with just holding A.</p></div>
-    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><h3>Know when, and how, to switch</h3></div><p>Waypoint watches 18 official economic indicators, alerts you when to move to B and back, and lists every trade with share counts.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><h3>Know when it switches</h3></div><p>Algorithm 1.3 calls Type A or Type B for every account, and each day uses only what was known by that day's close. Waypoint alerts you when your plan moves to B and back, and with automatic trading on, it moves your brokerage account for you.</p></div>
   </div>
   <div class="card" style="margin-top:12px">
     <svg class="fork" id="fork" viewBox="0 0 1100 230" role="img" aria-label="Type A road splitting into Type B during recessions and rejoining after">
@@ -627,19 +567,21 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
     <div><span class="kick">Allocation over time</span><h3>See every switch the plan would have made</h3>
       <p>The Events view shows when the strategy moved between A and B, what it held at every point, and every rebalance
         along the way, so you understand the plan before you trust it with real money.</p>
-      <ul class="check"><li>Every switch and rebalance, dated</li><li>What it held, day by day</li><li>Dividends and taxes included</li></ul>
-      <div class="ctas"><a class="btn" href="#pricing">Try Pro free for 7 days</a></div></div>
+      <ul class="check"><li>Every switch and rebalance, dated</li><li>What it held, day by day</li><li>Dividends and taxes included</li></ul></div>
     <figure class="frame"><img src="assets/app_events.webp" width="2720" height="1720" loading="lazy" alt="Allocation over time showing switches between Type A and Type B">
-      <figcaption class="fine">The owner's own mix, 3x leveraged, high risk, over the years the picture shows, before tax and inflation; it shows when the plan held Type B and its rebalances. It switches on the 2 of 4 rule.</figcaption></figure>
+      <figcaption class="fine">The 60/40 split (60% TQQQ, 40% the S&amp;P 500 fund), 3x leveraged, high risk, from March 2002 to November 2026, before tax and inflation; it shows when the plan held Type B and its rebalances. Where TQQQ did not exist yet, its prices are Waypoint's model of it. It switches on Algorithm 1.3.</figcaption></figure>
   </div>
   <div class="row">
-    <div><span class="kick">When it's time</span><h3>The exact trades, ready to go</h3>
-      <p>Pick your Type B once. When the economy turns, Waypoint works out the trades your plan calls for, with share counts at
-        today's prices, across all your accounts. On January 1st it lists the trades to rebalance.</p>
-      <ul class="check"><li>Share-by-share switch list</li><li>Recession dashboard with a 0–100 score</li><li>Alerts when your plan says to switch, and back</li></ul></div>
-    <div class="grid g2" style="margin-top:0">
-      <div class="frame bare"><img src="assets/card_switch.webp" width="704" height="594" loading="lazy" alt="Switch to Type B trade list"></div>
-      <div class="card tile" data-slot="clock2" data-example></div>
+    <div><span class="kick">When the call changes</span><h3>Your account moves with the algorithm</h3>
+      <p>Pick your Type B once. When Algorithm 1.3 moves your plan, automatic trading moves your brokerage account to the new mix,
+        within your caps. If an account isn't linked, you still get the alert.</p>
+      <ul class="check"><li>An alert when your plan says to switch, and back</li><li>The Algorithm page, with a 0–100 score for reference</li><li>Every order checked against your own caps</li></ul></div>
+    <div>
+      <div class="phone">
+        <div class="note"><b>Waypoint · You just passed $25,000!</b><span>A milestone for your portfolio. Keep going: your plan is working.</span></div>
+        <div class="note"><b>Waypoint · Algorithm 1.3: Type B</b><span>Algorithm 1.3 calls Type B (defensive).</span></div>
+      </div>
+      <p class="fine" style="text-align:left">Example alerts, on your PC and, with the free ntfy app, your phone.</p>
     </div>
   </div>
 </section>
@@ -651,13 +593,13 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
       deposit or a whole new strategy, and see the effect on your future, your risk, your fees and your taxes.</p></div>
   <div class="row" style="margin-top:0">
     <div><span class="kick">Backtests</span><h3>How would it have held up since 1985?</h3>
-      <p>Test your own holdings free, or (Pro) any other portfolio you're curious about: a friend's, a famous one, a
+      <p>Test your own holdings, or any other portfolio you're curious about: a friend's, a famous one, a
         brand-new idea. Run it back through 40 years of booms and crashes, then thousands of futures, with real fund costs and
         real US taxes.</p>
       <div class="realbadge">Real TQQQ, UPRO, QLD and SSO prices for every day they've existed</div>
-      <ul class="check"><li>Calm, readable charts: every line labeled at its end, recessions shaded, your best strategy up front</li><li>Growth, worst drops, rolling and yearly returns</li><li>Every rebalance, with the allocation over time</li><li>Dividends collected and taxes paid</li><li>Costs, taxes, dip buying and withdrawals set right on the page, behind one Options button</li></ul></div>
-    <figure class="frame"><img src="assets/app_backtest.webp" width="3200" height="2400" loading="lazy" alt="Backtest results table and performance chart">
-      <figcaption class="fine">The owner's own mix, 3x leveraged, high risk, over the years the picture shows, before tax and inflation; its worst drop is the table's Max Drawdown column. It switches on the 2 of 4 rule.</figcaption></figure>
+      <ul class="check"><li>Calm, readable charts: every line labeled at its end, recessions shaded, your best strategy up front</li><li>Growth, worst drops, rolling and yearly returns</li><li>Every rebalance, with the allocation over time</li><li>Dividends collected and taxes paid</li><li>Costs, taxes and withdrawals set right on the page, behind one Options button</li></ul></div>
+    <figure class="frame"><img src="assets/app_backtest.webp" width="3600" height="2400" loading="lazy" alt="Backtest results table and performance chart">
+      <figcaption class="fine">The 60/40 split (60% TQQQ, 40% the S&amp;P 500 fund), 3x leveraged, high risk, from March 2002 to November 2026, before tax and inflation; its worst drop is the table's Max Drawdown column. Where TQQQ did not exist yet, its prices are Waypoint's model of it. It switches on Algorithm 1.3.</figcaption></figure>
   </div>
   <div class="row">
     <div><span class="kick">New · Leaderboard</span><h3>One winning number can hide a miserable ride</h3>
@@ -666,7 +608,7 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
         you sat underwater. A strategy that wins one test but is miserable to hold drops down the list.</p>
       <ul class="check"><li>The score is the average percentile across all six tests</li><li>A “Lived through” column shows which crashes (2000, 2008, 2022) each strategy's history covers</li><li>Rank over 3, 5 or 10-year windows</li></ul></div>
     <figure class="frame"><img src="assets/app_leaderboard.webp" width="2720" height="1720" loading="lazy" alt="Leaderboard ranking backtested strategies across six tests, with a Lived through column for the 2008 and 2022 crashes">
-      <figcaption class="fine">The owner's own mix, 3x leveraged, high risk, over the years the picture shows, before tax and inflation; its worst drop is in the picture's table, in the Owner's mix (A, B in recessions) row, measured at month ends (the Backtest picture's Max Drawdown is daily, so it is deeper). It switches on the 2 of 4 rule.</figcaption></figure>
+      <figcaption class="fine">The 60/40 split (60% TQQQ, 40% the S&amp;P 500 fund), 3x leveraged, high risk, from March 2002 to November 2026, before tax and inflation; its worst drop is in the picture's table, in its row, measured at month ends (the Backtest picture's Max Drawdown is daily, so it is deeper). Where TQQQ did not exist yet, its prices are Waypoint's model of it. It switches on Algorithm 1.3.</figcaption></figure>
   </div>
   <div class="row">
     <div><span class="kick">New · Start dates</span><h3>Your result depends on when you start</h3>
@@ -674,14 +616,14 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
         month, so you see the whole range instead of one lucky or unlucky case.</p>
       <ul class="check"><li>For each start: the annual return, the deepest fall below what you put in, and the longest stretch underwater</li><li>Worst, middle and best, plus the share of start months that lost money</li></ul></div>
     <figure class="frame"><img src="assets/app_startdates.webp" width="2720" height="1720" loading="lazy" alt="Start-date test showing a strategy's annual return, deepest fall and time underwater for every possible start month">
-      <figcaption class="fine">The owner's own mix, 3x leveraged, high risk, from every possible start month in the years the picture shows, before tax and inflation; the deepest fall below what you started with is in the picture. It switches on the 2 of 4 rule.</figcaption></figure>
+      <figcaption class="fine">The 60/40 split (60% TQQQ, 40% the S&amp;P 500 fund), 3x leveraged, high risk, from every possible start month between March 2002 and November 2026, before tax and inflation; the deepest fall below what you started with is in the picture. Where TQQQ did not exist yet, its prices are Waypoint's model of it. It switches on Algorithm 1.3.</figcaption></figure>
   </div>
   <div class="grid g3">
     <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><h3>Any mix you can imagine</h3></div><p>Any Yahoo Finance ticker, leveraged versions, cash and gold, rebalanced yearly to daily. Describe it in plain English and have it entered for you.</p></div>
-    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg><h3>Glidepaths <span class="tag o">Pro</span></h3></div><p>Shift between two portfolios on any schedule you like, gradually or all at once, and see how the timing changes the result.</p></div>
-    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><h3>Thousands of variations <span class="tag o">Pro</span></h3></div><p>The shuffler and optimizers try thousands of mixes and schedules for you, with an out-of-sample check so a lucky fit doesn't fool you.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg><h3>Glidepaths</h3></div><p>Shift between two portfolios on any schedule you like, gradually or all at once, and see how the timing changes the result.</p></div>
+    <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><h3>Thousands of variations</h3></div><p>The Mix finder and optimizers try thousands of mixes and schedules for you, with an out-of-sample check so a lucky fit doesn't fool you.</p></div>
   </div>
-  <div class="card hero band"><div><h3>Stop guessing whether you're on the right path.</h3><p>Start free today. Upgrade to Pro inside the app whenever you're ready.</p></div>
+  <div class="card hero band"><div><h3>Stop guessing whether you're on the right path.</h3><p>Everything is free, paper trading included. Pro is only for automatic trading on a real-money account.</p></div>
     <a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download Waypoint free</a></div>
 </section>
 
@@ -716,34 +658,32 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
 
 <section id="pricing">
   <div class="pagehead"><span class="kick">Pricing</span>
-    <h2>Start free. Add Pro for the full toolkit.</h2>
-    <p class="sub">Tracking your portfolio and a monthly buy list are free. Pro adds projections, daily buy lists,
-      the A/B strategy and the full research lab.</p></div>
+    <h2>Everything is free. Pay only to trade real money automatically.</h2>
+    <p class="sub">Everything in Waypoint is free, paper trading included. Pro is for one thing: automatic trading on a
+      real-money brokerage account.</p></div>
   <div class="plans" style="margin-top:0">
     <div class="card plan"><span class="tag o">Free</span><h3 style="margin-top:12px">Waypoint</h3>
       <div class="price"><span class="big">$0</span><small>forever, no card</small></div>
-      <ul class="check"><li>My Dashboard: live value and calendar</li><li>Today's buy for monthly investing</li><li>A mailbox for splits, updates and fund changes</li><li>Dividends, fees, diversification, tax-loss hints</li><li>Alerts, the weekly summary and the AI assistant on your own key</li></ul>
+      <p style="color:var(--tx);margin-top:6px">Everything in Waypoint is free, paper trading included.</p>
+      <ul class="check"><li>Automatic trading on a free paper brokerage account</li><li>Dashboard: live value, calendar and alerts</li><li>Backtests back to 1985, glidepaths and the Mix finder</li><li>Forecasts, the goal planner and the leaderboard</li><li>The Algorithm page and switch alerts, on your PC and your phone</li><li>A mailbox for splits, updates and fund changes</li><li>Dividends, fees, diversification, tax-loss hints</li><li>The AI assistant on your own key</li></ul>
       <a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download free</a></div>
-    <div class="card hero plan"><span class="tag">Pro · 7 days free</span><h3 style="margin-top:12px">Waypoint Pro</h3>
-      <div class="price"><span class="big">$10</span><small>a month after a 7-day free trial · cancel any time</small></div>
-      <ul class="check"><li>Forecasts and the goal planner</li><li>Daily buy signals on your phone, dip buying, A/B and Shock aware</li><li>Phone notifications, fund changes included</li><li>The A/B strategy: Type B portfolios, switch alerts and exact trades</li><li>Backtest any portfolio or strategy, full history</li><li>Recession dashboard, optimizers, and AI that enters the portfolios you describe</li></ul>
-      <a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download and start your free trial</a>
-      <p class="fine">Start the trial from Account in the app. Secure checkout by Stripe; Waypoint never sees your card.</p></div>
+    <div class="card hero plan"><span class="tag">Pro</span><h3 style="margin-top:12px">Waypoint Pro</h3>
+      <div class="price"><span class="big">$10</span><small>a month · cancel any time</small></div>
+      <p style="color:var(--tx);margin-top:6px">Automatic trading on a real-money brokerage account.</p>
+      <ul class="check"><li>Your scheduled buys and the algorithm's switches, placed for you</li><li>Every order checked against your own caps</li><li>Runs on this PC, while Waypoint is open; live trading on Waypoint's servers isn't open yet; paper trading stays free</li></ul>
+      <a class="btn primary dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download Waypoint</a>
+      <p class="fine">Get Pro from Account in the app, when you want to trade real money. Secure checkout by Stripe; Waypoint never sees your card.</p></div>
   </div>
   <div class="cmpwrap"><table class="cmp">
     <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
-    <tr><td>Live portfolio tracking, all accounts</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-    <tr><td>Calendar returns, dividends, fees, diversification</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-    <tr><td>Tax-loss hints, shareable snapshots</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-    <tr><td>Recession dashboard (18 Federal Reserve indicators)</td><td class="no">Not included</td><td class="yes">Included</td></tr>
-    <tr><td>Type B portfolios, switch alerts and exact trades</td><td class="no">Not included</td><td class="yes">Included</td></tr>
-    <tr><td>Backtests of every strategy, back to 1985</td><td class="no">Your portfolio</td><td class="yes">Included</td></tr>
-    <tr><td>Forecasts and the goal planner</td><td class="no">Not included</td><td class="yes">Included</td></tr>
-    <tr><td>Today's buy: exact shares, split by your target mix</td><td>Monthly</td><td class="yes">Daily, weekly, monthly</td></tr>
-    <tr><td>Fund changes in the mailbox (splits, and closures your AI finds)</td><td class="yes">Included</td><td class="yes">Included, plus phone alerts</td></tr>
-    <tr><td>Buy the dips with future money</td><td>In backtests</td><td class="yes">Backtests + Today's buy, instant alerts</td></tr>
-    <tr><td>Diversification ideas tested in the background</td><td>Backtests</td><td class="yes">Backtests + 20-year projections</td></tr>
-    <tr><td>AI assistant (your own key)</td><td>Answers questions</td><td class="yes">Enters the portfolios you describe too</td></tr>
+    <tr><td>Automatic trading on a paper account</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>Automatic trading on a real-money account</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+    <tr><td>Dashboard, calendar returns, dividends, fees, diversification</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>Backtests back to 1985, glidepaths and the Mix finder</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>Forecasts and the goal planner</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>The Algorithm page (18 Federal Reserve indicators) and switch alerts</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>Fund changes in the mailbox (splits, and closures your AI finds)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+    <tr><td>AI assistant (your own key)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
   </table></div>
   <p style="color:var(--tx2);margin-top:16px">Refer a friend who buys Pro and get a month of Pro free, up to 4 months each from your 15th buyer.</p>
 </section>
@@ -752,12 +692,13 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
   <div class="pagehead"><span class="kick">FAQ</span>
     <h2>Questions</h2></div>
   <div class="faq">
-    <details><summary>How does the free trial work?</summary><p>Start it from Account in the app. Pro is free for 7 days, then $10 a month. Cancel any time before the trial ends and you won't be charged; Waypoint reminds you two days before. One trial per person. Payments are handled by Stripe (shown as Link), which also adds any sales tax or VAT where you live.</p></details>
-    <details><summary>I don't know what to invest in. Where do I start?</summary><p>Answer the setup questions when you first open Waypoint (or later from Settings, "Set up taxes and goals"). Then build your own plan: set your own Type A mix and, with Pro or the trial, a Type B for recessions, and backtest it before you use it. Setup shows the Owner's mix, Waypoint's owner's own mix (3x leveraged, high risk), only if you choose to look at it; you can use it or build your own, and it is not a plan made for you. Nothing here is advice: you choose, and you can undo it.</p></details>
+    <details><summary>What is free, and what is Pro?</summary><p>Everything in Waypoint is free, paper trading included: the dashboard, backtests, forecasts, the goal planner, the Mix finder, the AI assistant on your own key, and automatic trading on a free paper brokerage account. Pro is $10 a month and is only for automatic trading on a real-money brokerage account. You can watch the algorithm trade on paper first, so you never pay to find out how it works. Start Pro from Account in the app; it works on one PC at a time, and you can cancel any time. Payments are handled by Stripe (shown as Link), which also adds any sales tax or VAT where you live.</p></details>
+    <details><summary>How does automatic trading work?</summary><p>You link your own brokerage account through its own sign-in (no keys to copy; API keys still work) and turn automatic trading on with an authenticator code. Real money through the brokerage's sign-in opens once the brokerage approves Waypoint; until then, link real money with API keys. You choose whether Waypoint's servers or this PC runs it: the servers trade even when this PC is off, and a PC trades only while Waypoint is open (and it wakes the PC if you turned that on). Live trading on Waypoint's servers isn't open yet; paper works now. From then on it buys your scheduled amount toward your plan's mix on Algorithm 1.3, and moves the whole account to that mix when the algorithm calls for it. A move sells what isn't in that mix, and the mix can include the funds Algorithm 1.3 chooses. Every order is checked against the caps you set, and any change to your plan, account or caps pauses it until you confirm again. Orders are market orders and can fill at a different price. A paper account uses no real money. With real money, automatic trading runs only in an IRA or a Roth. Automatic trading on a real-money account needs Pro, and you can lose money.</p></details>
+    <details><summary>I don't know what to invest in. Where do I start?</summary><p>Answer the setup questions when you first open Waypoint (or later from Settings, "Set up taxes and goals"). Then build your own plan: set your own Type A mix and a Type B for recessions, and backtest it before you use it. Setup shows the five splits of TQQQ and the S&amp;P 500 fund (3x leveraged, high risk) only if you choose to look at them; you can use one or build your own, and they are not a plan made for you. Nothing here is advice: you choose, and you can undo it.</p></details>
     <details><summary>Is Waypoint financial advice?</summary><p>No. Waypoint is an educational tool. Its signals and suggestions are rules of thumb based on public data and your own numbers, and past results don't predict the future. Talk to a licensed professional before acting.</p></details>
-    <details><summary>Which broker does Waypoint work with?</summary><p>Alpaca. You can link an Alpaca paper account with API keys (never your password), and Sync shows it in Waypoint. You can also type in what you own; plain English works. Your keys stay on your PC.</p></details>
-    <details><summary>Does my data get uploaded anywhere?</summary><p>Your holdings, portfolios, results and AI chats are kept in your own Windows user folder, not sent to us. If you connect an AI assistant with your own key, what you send goes to the provider you picked. On the Free plan that is your messages and a summary of your latest backtest; with Pro, it also includes your portfolios, glidepaths and holdings. On any plan, the Ask AI box in What I hold now sends your message and that account's holdings (ticker symbols, share counts, their dollar values and the cash), so it can work out the change. Once a day the fund check sends only your funds' tickers and the date. Online we keep only what an account needs, plus technical error reports you can turn off. Read the <a href="privacy.html">Privacy Policy</a>.</p></details>
-    <details><summary>How does the recession signal work?</summary><p>It scores 18 official indicators from the Federal Reserve (jobs, output, housing, credit, the yield curve and more) green, yellow or red, and combines them into a 0–100 score. Recessionary, or cautionary while markets are also stressed, means switch to your Type B portfolio.</p></details>
+    <details><summary>Which brokerage can I link?</summary><p>Supported brokerage integrations: Alpaca. You can link a paper or real-money brokerage account for free, and Sync shows it in Waypoint. A paper account links through the brokerage's own sign-in (API keys still work). Real money through the brokerage's sign-in opens once the brokerage approves Waypoint; until then, link real money with API keys. Automatic trading places your plan's orders there; on a real-money account it needs Pro. You can also type in what you own; plain English works. Waypoint's servers never take keys: if you choose them, they hold your brokerage sign-in, your plan and your history, and Disconnect deletes all three. Live trading on Waypoint's servers isn't open yet; paper works now.</p></details>
+    <details><summary>Does my data get uploaded anywhere?</summary><p>Your holdings, portfolios, results and AI chats are kept in your own Windows user folder, not sent to us. If you connect an AI assistant with your own key, what you send goes to the provider you picked. That is your messages, a summary of your latest backtest, your portfolios, glidepaths and holdings, and the algorithm's latest reading. The Ask AI box in What I hold now sends your message and that account's holdings (ticker symbols, share counts, their dollar values and the cash), so it can work out the change. Once a day the fund check sends only your funds' tickers and the date. Online we keep only what an account needs, plus technical error reports you can turn off. If you choose Waypoint's servers to trade for you, they hold your brokerage sign-in, your plan and your history until you Disconnect, which deletes them. Read the <a href="privacy.html">Privacy Policy</a>.</p></details>
+    <details><summary>How does Waypoint decide when to switch?</summary><p>Algorithm 1.3 calls Type A or Type B for every account. It reads the economy and the markets, and its decisions come from Waypoint's servers each day, using only what was known by that day's close. The Algorithm page still scores 18 official indicators from the Federal Reserve (jobs, output, housing, credit, the yield curve and more) green, yellow or red, and combines them into a 0–100 score, but that score is for reference: it doesn't make the call.</p></details>
     <details><summary>I used Ballast. Is this the same app?</summary><p>Yes. Ballast is now Waypoint. It updates in place, and your portfolios, holdings and settings carry over.</p></details>
     <details><summary>Does it work on Mac?</summary><p>Not yet. Waypoint supports Windows 10 and 11 (64-bit).</p></details>
     <details><summary>Windows says "Windows protected your PC". Is it safe?</summary><p>Windows shows that for new apps that aren't code-signed yet. Click <b>More info → Run anyway</b>. The installer needs no administrator rights and adds a normal uninstaller under Settings → Apps.</p></details>
@@ -780,43 +721,30 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
     most of their value. TQQQ, QLD, UPRO and SSO are trademarks of ProShares. Other company and product names belong to their owners; none is affiliated with or endorses Waypoint. Example cards on this page are illustrations, not real data.
     Glidepath backtests switch on recession dates known only afterwards, or on a rule chosen by testing on the same past data,
     so live results would be lower. Where this page says Waypoint tells you, calls it, or shows what to buy, sell or switch, it
-    means Waypoint works out what the plan and rules you chose say; nothing here is a recommendation. The "Tested for you"
-    example uses a 3x leveraged, high-risk Nasdaq portfolio, not a result to expect or one Waypoint suggests. "Federal Reserve"
+    means Waypoint works out what the plan and rules you chose say; nothing here is a recommendation. Automatic trading places market
+    orders for the plan you confirmed, on Algorithm 1.3, in your own brokerage account, either on Waypoint's servers, even when your PC is off, or
+    on your PC, while Waypoint is open (live trading on Waypoint's servers isn't open yet); orders can fill at a different price, and on a real-money account you can lose money. "Federal Reserve"
     indicators are public economic data from the FRED® database, many published by other agencies. This product uses the
     FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. The AI assistant and the fund changes
     your AI finds are written by AI and can be wrong, and some of our videos use an AI-generated voice. "No credit card" means the download and
-    the Free plan: starting the Pro trial needs a payment method. Pro is free for 7 days, then $10 a month, renewing
+    everything in Waypoint except Pro. Pro is $10 a month, only for automatic trading on a real-money brokerage account, renewing
     automatically every month until you cancel.</p>
 </footer>
 
 </div></main>
 
 <!-- the example dashboard cards, cloned into the data-slot boxes: DashCard tiles (content first, label row last) -->
-<template id="t-buy">
+<template id="t-auto">
   <div class="tb">
-    <div class="amtrow"><span class="amt">$55.32</span><span class="tx2">+$4.12 dividends · +$1.20 saved from before</span><span class="tag o">Due today</span></div>
+    <div class="amtrow"><span class="amt">On</span><span class="tx2">Paper trading: no real money</span><span class="tag o">Algorithm 1.3: Type A</span></div>
     <table class="tbl"><tr><td class="act">Buy</td><td><b>0.0712</b> VOO</td><td class="r">≈ $41.30</td></tr>
       <tr><td class="act">Buy</td><td><b>0.2291</b> SCHD</td><td class="r">≈ $6.42</td></tr>
       <tr><td class="act">Buy</td><td><b>0.0253</b> GLD</td><td class="r">≈ $7.60</td></tr></table>
-    <p class="tx2">Why this looks different: the Shock filter turned on yesterday (credit stress). Until it clears, part of your
-      mix builds up in gold. Waypoint switches back automatically.</p>
-    <div class="bought"><button class="btn primary boughtbtn" type="button">I bought it</button></div>
-    <p class="dim">Streak <b class="streak">11</b> in a row · <b>$2,640</b> invested with Waypoint</p>
-    <p class="dim">Example. Fractional or whole shares, as you choose. Missed days roll over.</p>
+    <p class="tx2">Your scheduled amount, placed toward your mix. Orders are market orders and can fill at a different price.</p>
+    <p class="dim">Example with made-up numbers: a paper brokerage account, the latest orders.</p>
   </div>
   <div class="fl"></div>
-  <div class="tl"><span class="lab">Today's buy</span></div>
-</template>
-
-<template id="t-clock">
-  <div class="tb">
-    <div class="cdwrap">
-      <p class="cdl" role="timer"><span class="tdy">Today</span><span class="cdd">0</span><span class="u">&nbsp;days </span><span class="cdh">0</span><span class="u">&nbsp;h&nbsp;</span><span class="cdm">0</span><span class="u">&nbsp;min&nbsp;</span><span class="cds">00</span><span class="u us">&nbsp;s</span></p>
-      <p class="tx2">until January 1: rebalance back to your mix.</p>
-    </div>
-  </div>
-  <div class="fl"></div>
-  <div class="tl"><span class="lab">Rebalance day</span></div>
+  <div class="tl"><span class="lab">Automatic trading</span></div>
 </template>
 
 <template id="t-cal">
@@ -835,7 +763,7 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
   // shared example cards
-  var slots={buy:'t-buy',clock:'t-clock',clock2:'t-clock',cal:'t-cal',cal2:'t-cal'};
+  var slots={auto:'t-auto',cal:'t-cal'};
   $$('[data-slot]').forEach(function(el){el.appendChild(document.getElementById(slots[el.dataset.slot]).content.cloneNode(true));
     if(el.hasAttribute('data-example')){var p=document.createElement('p');p.className='dim';p.textContent='Example.';el.querySelector('.tb').appendChild(p)}});
 
@@ -941,25 +869,6 @@ footer .disc{margin-top:14px;max-width:none;color:var(--tx3b);font-size:12px}
     b.title=f?'Unfold this card':'Fold this card up';
     $('use',b).setAttribute('href',f?'#i-down':'#i-up');
   });
-
-  // Today's buy: "I bought it" (the app says "Saved", then the card is caught up)
-  $$('.boughtbtn').forEach(function(b){b.addEventListener('click',function(){
-    var s=$('.streak',b.closest('.tile'));if(s)s.textContent=+s.textContent+1;
-    b.textContent='Saved';b.disabled=true;
-    setTimeout(function(){b.textContent='All caught up'},1500);
-  })});
-
-  // Rebalance day: a real countdown to January 1, in the text colour (Graphite shows no clock)
-  function countdown(){
-    var now=new Date(), jan1=new Date(now.getFullYear()+1,0,1), left=Math.max(0,jan1-now)/1000;
-    var d=Math.floor(left/86400), h=Math.floor(left%86400/3600), m=Math.floor(left%3600/60), s=Math.floor(left%60);
-    var isday=now.getMonth()===0&&now.getDate()===1;
-    $$('.cdl').forEach(function(b){
-      b.classList.toggle('isday',isday);
-      $('.cdd',b).textContent=d;$('.cdh',b).textContent=h;$('.cdm',b).textContent=m;$('.cds',b).textContent=String(s).padStart(2,'0');
-    });
-  }
-  countdown();setInterval(countdown,1000);
 
   // Calendar: this month as MonthCalendar draws it, with made-up results on the past trading days (the same seeded
   // numbers as the live site); the arrows change the month
