@@ -20,8 +20,8 @@ pre code{border:0;padding:0}
 
 </style></head><body><nav><div><a href="index.html"><img src="assets/mark.png" alt="">Waypoint</a></div></nav>
 <main><div class="markdown-heading"><h1 class="heading-element">Waypoint Privacy Policy</h1><a id="user-content-waypoint-privacy-policy" class="anchor" aria-label="Permalink: Waypoint Privacy Policy" href="#waypoint-privacy-policy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Effective date: the day this version was posted on waypointpropath.com</strong> (version of December 12, 2026, written for
-Waypoint 1.14.0. What changed in 1.13.0: the AI assistant runs only on your own key; once a day, Waypoint sends the ticker
+<p><strong>Effective date: the day this version was posted on waypointpropath.com</strong> (version of December 19, 2026, written for
+Waypoint 1.14.0.1. What changed in 1.13.0: the AI assistant runs only on your own key; once a day, Waypoint sends the ticker
 symbols of the funds in your plan to that assistant for a fund check, which you can turn off; news and the assistant
 that ran on your PC are gone; phone alerts can carry fund events and automatic trading notes; and you can link a
 brokerage paper account. In 1.14.0: Waypoint downloads its algorithm's daily decisions as a signed file from Waypoint's
@@ -34,22 +34,33 @@ can be collected for at most 15 minutes, and one never collected is deleted with
 a daily record; you can turn on hosted trading,
 which keeps your confirmed plan, a permission from your brokerage and your recent orders on Waypoint's servers on Google Cloud
 so they can trade for you (section 3); and Today's buy, the order lists and the buy, dip and rebalance phone alerts are
-gone. Section 4 says what versions before 1.13.0 also do. Waypoint was called Ballast before)</p>
+gone. In 1.14.0.1: automatic trading runs only on Waypoint's servers (so everyone who uses it has their brokerage
+connection, plan and agreement kept there) and follows Algorithm 1.4, whose step aside also trades the S&amp;P 500 fund (SPY)
+and first runs on Waypoint's servers; the servers download public market data for the algorithm and check the step
+aside's first real day; Waypoint's built-in safety limit replaces your caps; an assistant on your own key can pick
+stocks for portfolio ideas you ask for (nothing more is sent); a copy of your data is kept on your PC before Change my
+opening day changes it; and the free <strong>Waypoint Agent</strong>, an AI assistant that Waypoint runs through its servers on
+Anthropic's Claude, is the assistant for anyone signed in who hasn't picked one on their own key, so what you ask it,
+and the data it needs, goes through Waypoint's servers to Anthropic. Section 4 says what versions before 1.13.0 also do. Waypoint was called Ballast before)</p>
 <p>Waypoint is a portfolio tracker and backtesting app for Windows that runs on your own computer. This policy explains
 what information is collected when you use Waypoint or its website, why, who handles it, and the choices you have.
 "We", "us" and "the developer" mean the independent developer of Waypoint, who is based in California, USA, and who
 decides how the information below is used. "You" means the person using Waypoint. Contact: <strong><a href="mailto:waypointpropath@gmail.com">waypointpropath@gmail.com</a></strong>.</p>
-<p><strong>The short version:</strong> your holdings, portfolios, backtests, results and settings stay on your PC and aren't sent to
-us. To give you an account, we keep your username, email address and a few account details. When something breaks,
+<p><strong>The short version:</strong> your holdings, portfolios, backtests, results and settings stay on your PC, and we don't keep
+them. The exceptions are the free Waypoint Agent and automatic trading, below. To give you an account, we keep your username, email address and a few account details. When something breaks,
 Waypoint sends us a technical error report (you can turn this off), and its text can include a figure or name the
 program was working on (section 2). Payments are handled by Stripe. If you connect an AI assistant with your own key,
 what Waypoint sends it goes to the provider you picked: your messages, what they need (which can include your
-holdings) and, once a day unless you turn it off, the ticker symbols of the funds in your plan (section 4). Waypoint
+holdings) and, once a day unless you turn it off, the ticker symbols of the funds in your plan (section 4). If you use the free <strong>Waypoint Agent</strong> (from 1.14.0.1, the
+assistant when you're signed in and haven't picked your own key), the same kind of data goes through Waypoint's
+servers to Anthropic, which runs it: our servers pass it on without keeping it, and keep only a count of your
+requests for about a week (sections 3 and 4). Waypoint
 also downloads market data, update checks and announcements; those requests carry no account details (section 3). If
 you link your own brokerage account (paper, or live with real money), your API keys, or the token the brokerage gives when you
-link by signing in, stay encrypted on your PC, and your orders and balances travel only between your PC and your brokerage,
-never to us (section 3). Linking by signing in passes that token through our servers on its way to your PC (it can be
-collected for at most 15 minutes, and one never collected is deleted within about a day). The other exception is hosted trading, which you turn on yourself:
+link by signing in, stay encrypted on your PC and are used only to read the account, which travels only between your PC and your
+brokerage, never to us (section 3). Linking by signing in passes that token through our servers on its way to your PC (it can be
+collected for at most 15 minutes, and one never collected is deleted within about a day). The other exception is automatic trading, which you turn on yourself and which from 1.14.0.1 runs only on
+Waypoint's servers (hosted trading):
 then Waypoint's servers keep the plan you confirmed (including that account's holdings and cash), a permission from
 your brokerage and your recent orders, so they can trade for you, until you disconnect (section 3). We don't sell or share your
 information. Neither the app
@@ -67,7 +78,8 @@ and the growth curves of your recent Mix finder runs (the Shuffler before 1.14.0
 with one set-aside copy of that file if it ever can't be read</li>
 <li>the Mix finder's results log, including runs you archive (hidden, but kept until you delete them or clear the log),
 with one set-aside copy of the log if it ever can't be read</li>
-<li>daily backups of your data and any exports you make</li>
+<li>daily backups of your data and any exports you make, and (from 1.14.0.1) a copy of your data file saved in your
+backups folder before each change made by Change my opening day (the newest 3 are kept). It stays on your PC</li>
 <li>the market-data and economic-data caches</li>
 <li>from 1.14.0, the latest copy of Waypoint's decision file (<code>decisions.dat</code>, with its signature), so the app can work
 without downloading it again</li>
@@ -161,6 +173,11 @@ is collected or sent to play it, and whether you turned it or its sound off is s
 </td>
 </tr>
 <tr>
+<td>
+<strong>Waypoint Agent request counts, if you use it (from 1.14.0.1):</strong> your account ID, the New York day, and how many requests and fund-check tries you made that day</td>
+<td>To keep the free agent within its daily limits. Deleted about a week later. Your questions and the answers are not kept</td>
+</tr>
+<tr>
 <td>Feedback and reviews you choose to send, with your star rating (the form starts at 5 stars)</td>
 <td>To read and respond to your feedback and improve Waypoint</td>
 </tr>
@@ -234,9 +251,11 @@ portfolio's value or the week's change in dollars and percent (from 1.14.0 these
 cash). Some name the account they are about, by the name you
 gave it. Apart from an account name you typed, they don't include your name, email address, passwords or keys.
 Alerts about automatic trading use fixed words: how many orders were sent (paper or live), that an order failed, that a switch
-didn't finish, that automatic trading is paused, or (at most once a day) that it is held up; and, from Waypoint's
+didn't finish, that automatic trading is paused, or (at most once a day) that it is held up; from 1.14.0.1, that it moved to a
+new version of the algorithm or that the safety limit replaced your caps; and, from Waypoint's
 servers, what the step aside did (that it couldn't buy back at the close and will buy at the next open, that it is
-buying at the open, that it stopped for the day or is held, or that a sale was skipped because of your caps). They
+buying at the open, that it stopped for the day or is held, that you need to connect your brokerage again and turn automatic trading back on (for example after
+Waypoint was set up on a new PC while a part was sold), or that a sale was skipped because of Waypoint's safety limit; before 1.14.0.1, your caps). They
 don't name the account or show an amount. The ntfy service
 and anyone who knows your topic can read them, so keep the topic private. Turn this off at any time on the phone
 notifications screen, which opens from the mailbox.</p>
@@ -257,9 +276,10 @@ matched to your account.</p>
 talks to your brokerage directly (its paper server or, for a live account, its live server), using API keys you created
 there or, if you linked with Link by sign-in, the token the brokerage gave when you signed in. It reads the account's status, the last four digits of its number, its
 cash and positions, whether it takes fractional shares (from 1.14.0, one value from its trading settings), the
-market's opening hours and fund details. When you turn on automatic trading (free on a
-paper account; with Pro on a live account; before 1.14.0, with Pro or the trial), it sends the orders your
-plan works out to, and it cancels orders it sent that haven't filled if you ask it to. None of this passes through
+market's opening hours and fund details. Before 1.14.0.1, when you turned on automatic trading (free on a
+paper account; with Pro on a live account; before 1.14.0, with Pro or the trial), it also sent the orders your
+plan worked out to, and cancelled orders it sent that hadn't filled if you asked it to; from 1.14.0.1 only
+Waypoint's servers send orders (below). None of this passes through
 us, and we never receive your keys, balances, positions or orders, apart from a broker's message quoted in an error
 report (section 2), the token passing through during Link by sign-in, and what hosted trading holds if you turn
 it on (below). Your brokerage handles that information under its own privacy policy, and can see your IP address. On
@@ -281,16 +301,37 @@ that includes a one-time code that has already been used. Real money through Lin
 approves Waypoint's app.</p>
 </li>
 <li>
-<p><strong>Google Cloud, only if you turn on hosted trading (from 1.14.0):</strong> hosted trading (Settings → Broker → Run on
-Waypoint's servers) runs your automatic trading on Waypoint's servers, which run on Google Cloud (Firestore, Cloud
+<p><strong>Anthropic and Google Cloud, when you use the Waypoint Agent (from 1.14.0.1):</strong> the Waypoint Agent is a free AI
+assistant. Your request goes with your Waypoint sign-in token to Waypoint's servers on Google Cloud (Cloud Run,
+Firestore, Secret Manager and Cloud Logging, in the United States, region us-east1), which check the token with Google
+Firebase Authentication and pass the request to Anthropic's API, which runs the AI (Claude Haiku 5.5) on Waypoint's
+own Anthropic account; the answer comes back the same way. Section 4 lists what a request contains. The servers
+don't store your questions, your data or the answers. They keep, under your account ID, how many requests and
+fund-check tries you made each New York day (deleted about a week later); for a minute, in memory, how many requests
+came from your account and your address; daily totals of requests and cost for everyone; and log lines with each
+request's kind, result, time, size, cost and any error (never your account ID, a question, an answer or your sign-in
+token), which Cloud Logging keeps for up to 30 days. Google Cloud's request logs (kept up to 30 days) hold your IP
+address and the web address called. Your sign-in token stays on Waypoint's servers and is never passed to Anthropic.
+Alerts the developer gets about the agent (its budget running out, or Anthropic refusing a request) are fixed words
+with nothing about you. Anthropic handles what it receives under its commercial terms, on Waypoint's behalf. Its published pages (read on
+19 December 2026) say it deletes API inputs and outputs within 30 days, or doesn't keep them at all, unless they are
+flagged as breaking its Usage Policy (then up to 2 years, and safety scores up to 7 years) or the law requires
+longer, and that data it keeps isn't used to train its models without permission. Waypoint doesn't give that
+permission. Anthropic changes its terms from time to time. If you don't use the agent (you
+pick an assistant on your own key, or aren't signed in), nothing goes to it.</p>
+</li>
+<li>
+<p><strong>Google Cloud, only if you use automatic trading (hosted trading, from 1.14.0):</strong> hosted trading runs your
+automatic trading on Waypoint's servers (from 1.14.0.1 all automatic trading runs there; in 1.14.0, only if you
+chose Settings → Broker → Run on Waypoint's servers), which run on Google Cloud (Firestore, Cloud
 Storage, Cloud Run, Cloud Scheduler, Cloud KMS, Secret Manager and Cloud Logging) in the United States (region
 us-east1). For hosted trading, nothing is sent to them until you choose <strong>Set up this PC</strong> (Link by sign-in, above,
 is separate). From then until you disconnect, they hold:</p>
 <ul>
 <li>your Waypoint account ID, and the device ID and signing key Waypoint makes for that PC, which prove that calls
 come from the PC you set up. Setting up sends your Waypoint sign-in token and that new key; after that, while
-Waypoint is open, it calls the servers every 5 minutes, shortly after a change and right before its own automatic
-trading would send orders (to check whether the servers trade that account), and each call carries your sign-in
+Waypoint is open, it calls the servers every 5 minutes, shortly after a change and (before 1.14.0.1) right before its own
+automatic trading would send orders (to check whether the servers trade that account), and each call carries your sign-in
 token and is signed by the PC</li>
 <li>the permission the brokerage gives when you choose <strong>Connect</strong> (connecting your brokerage), or the token your PC already holds from Link by
 sign-in, which it sends to the servers when you move automatic trading there (an OAuth access token that can place and cancel
@@ -299,11 +340,13 @@ only the trading job can read it; whether the account is paper or live; and the 
 account number. You sign in on your brokerage's own page: we never see or hold your brokerage password or API keys. While a
 connection is under way, a scrambled (hashed) one-time code is kept for 10 minutes</li>
 <li>the plan you confirmed, which Waypoint sends after each change: the linked Waypoint account's name, holdings, cash,
-target mix, recurring amount and schedule; your Type A and Type B mixes and the switch rule; your caps and automatic
-trading settings; the app version; and fingerprints of the plan and of the agreement</li>
+target mix, recurring amount and schedule; your Type A and Type B mixes and the switch rule; your automatic
+trading settings (before 1.14.0.1, also your caps); the app version; fingerprints of the plan and of the agreement; and which version of the algorithm's rules your
+agreement is on (moved to the new version when it carries on after an update)</li>
 <li>your ntfy topic name, if phone alerts are on</li>
-<li>if your account uses Algorithm 1.3's step aside: that day's step-aside record in your account's record (shares and
-cash for each part, each order's ID, side, size, fills and status, and a log of the day). Each day's copy is kept
+<li>if your account uses the algorithm's step aside: that day's step-aside record in your account's record (for each
+fund, shares and cash for each part, and each order's ID, fund, side, size, fills and status, and a log of the
+day). Each day's copy is kept
 under your account for 90 days, then deleted</li>
 <li>the newest entries of your order log (orders sent and fills, with their order IDs; when you first set up, up to
 500 entries for that mode are sent from your PC), and each trading pass's record (orders, fills, the account
@@ -316,9 +359,20 @@ since when, when your PC last checked in, whether the brokerage refused the conn
 </ul>
 <p>The servers also work out the algorithm's daily decisions for everyone, keep the developer's own view of them,
 and keep a shared daily record of the market prices and the step aside's decisions through the day; none of these
-holds personal data. For those prices they read from the brokerage through the developer's own brokerage connection first; if that fails, through the brokerage connection of an account that is stepping aside that day (market data only,
+holds personal data. To work out the decisions they download public market data (daily prices of large US
+companies and funds from Yahoo Finance, and economic data from FRED) and keep it; those requests carry nothing
+about you. A monitor compares the brokerage's free and full price feeds and alerts the developer, in fixed words,
+when they disagree too often; it holds no personal data. A once-a-day backup copy of the algorithm's market-data
+inputs is kept in Waypoint's private Cloud Storage; it holds market data only. For those prices they read from the brokerage through the developer's own brokerage connection first; if that fails, through the brokerage connection of an account that is stepping aside that day (market data only,
 used only for the step aside's decisions and order sizes, for every account that uses it); then through a market-data
 key of Waypoint's own, if one is set. No account details are read for this.</p>
+<p><strong>The first step-aside day's check (from 1.14.0.1).</strong> After the close on the first day the step aside really
+sells, the servers check each account that stepped aside against that day's decisions. Any order that didn't match,
+or was refused, is listed with its details (such as fund, side, size and state) under the person's 8-character tag
+(below), never a name, email address or account ID. The list goes into Waypoint's own log lines (kept 30 days) and
+into the servers' record of the check, which is kept until the developer deletes it, and the developer gets an
+alert in fixed words saying whether every order matched. The developer may review that list with AI tools (section
+4, "Behind the app").</p>
 <p>The servers send orders to your brokerage on your behalf, under the permission you gave, and read your account there; your
 brokerage sees that they come from Waypoint's app. They send your phone alerts to your ntfy topic in fixed words only, never
 an account name, an amount or the brokerage's own text. When a pass fails, the developer gets an alert through ntfy on a
@@ -373,24 +427,44 @@ accounts.</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">4. How AI is used</h2><a id="user-content-4-how-ai-is-used" class="anchor" aria-label="Permalink: 4. How AI is used" href="#4-how-ai-is-used"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Inside the app.</strong> The AI assistant's answers, and the fund changes the daily fund check finds, are written by AI
-language models, not by a person, and can be wrong. Waypoint has no AI of its own: both run only when you connect an
-assistant with <strong>your own</strong> API key, and you choose which one:</p>
+language models, not by a person, and can be wrong. Both run either on the free <strong>Waypoint Agent</strong> (from 1.14.0.1)
+or on an assistant you connect with <strong>your own</strong> API key, and you choose which on the AI assistant page:</p>
 <ul>
 <li>
-<strong>Gemini, ChatGPT, Claude or Grok (optional):</strong> if you connect one with <strong>your own</strong> API key, what you send goes to
+<p><strong>The Waypoint Agent (from 1.14.0.1; free; the assistant when you're signed in to a Waypoint account and haven't
+picked one on your own key):</strong> an AI, Anthropic's Claude Haiku 5.5, that Waypoint runs through its servers on its
+own Anthropic account (section 3). You pay nothing and need no key. Each request carries your Waypoint sign-in
+token. <strong>The chat</strong> sends your latest 20 messages and replies, and the same details as the chat on your own key
+(below): your portfolios and glidepaths, your holdings (each account's name, ticker symbols, share counts, purchase
+dates and prices, cash and dollar values), the algorithm's latest decisions in general words (never its rules) and
+your latest backtest's summary. A request is at most about 80 KB: when there is more, the app sends less (the oldest
+turns first, then long lists shortened by whole rows, with a note saying what was left out). <strong>Ask Waypoint Agent</strong> in Portfolios sends that account's holdings (ticker symbols,
+share counts and dollar values) and cash, your request and your latest 6 turns there. <strong>The daily fund check</strong>
+(below) runs on the agent once you're signed in with it picked, unless you turn it off, and sends only the ticker
+symbols (up to 60 a day; with more funds, a different 60 each day) and the date; Claude writes web searches, which can contain those ticker symbols, and Anthropic
+runs them from its own servers (up to 3 a request, and at most 12 for one check; usually 1 to 3). Your
+username, email address and password are never sent. The agent has limits set on Waypoint's servers, which the
+developer can change at any time without an update (at first, 50 requests a person a day, 3 fund-check tries a
+person a day, and a daily budget for everyone); when one is reached it says so, and it is back at midnight New York
+time. It can be switched off for everyone, and it helps only with Waypoint and your investing.</p>
+</li>
+<li>
+<p><strong>Gemini, ChatGPT, Claude or Grok (optional):</strong> if you connect one with <strong>your own</strong> API key, what you send goes to
 the provider <strong>you pick</strong> (<strong>Google</strong>, <strong>OpenAI</strong>, <strong>Anthropic</strong> or <strong>xAI</strong>) under its API terms, and any charge for
 it goes to your own account with them. Before 1.14.0, on the Free plan, that was your messages and a summary of your
 latest backtest. With Pro (from 1.14.0, on every plan), it is also your portfolios and glidepaths and your holdings (each account's name, ticker symbols, share counts,
 purchase dates and prices, cash and current dollar values), so the assistant can answer about them and make the
 changes you ask for. With Pro (from 1.14.0, on every plan), each message also sends the algorithm's latest
 decisions in general words, never its rules: Algorithm 1.0's call (Type A or Type B) and since when, and Algorithm
-1.3's call and since when, the share of Type A's 3x funds it holds, the fund in its half of Type B, whether your
+1.3's call (from 1.14.0.1, Algorithm 1.4's) and since when, the share of Type A's 3x funds it holds, the fund in its half of Type B, whether your
 half of Type B is in safe funds (and which), and the mix it holds, worked out from your master Type A and Type B
 (fund tickers and percentages). The decisions come from Waypoint's decision file; the mix comes from your own cards,
 which the chat
-already sends. Your Waypoint username, email address and sign-in details are never sent.</li>
+already sends. Your Waypoint username, email address and sign-in details are never sent.</p>
+</li>
 <li>
-<strong>The daily fund check (on unless you turn it off):</strong> once you have saved a key, Waypoint asks the assistant you
+<p><strong>The daily fund check (on unless you turn it off):</strong> once an assistant is ready (you saved a key, or, from
+1.14.0.1, you're signed in with the Waypoint Agent picked), Waypoint asks the assistant you
 picked, once a day (around 6 pm New York time, or at the first start after it), to search the web for closures,
 mergers, ticker changes and other changes to the funds in your plan. Only <strong>the ticker symbols</strong> of the funds in
 your Type A and Type B portfolios and your holdings, and the date, are sent: never share counts, amounts, names or
@@ -399,13 +473,19 @@ like any other request. The assistant searches with its own web search (with Gem
 each provider keeps what it receives under its own terms: Google's, for example, say it keeps requests that use its
 search, and the answers, for 30 days and may use them for debugging and testing. What it finds is posted in the
 mailbox and on your phone if phone notifications are on (before 1.14.0, only with Pro). Turn it off with <strong>Check my funds with my AI</strong>
-on the AI assistant page.</li>
+on the AI assistant page.</p>
+</li>
 <li>
-<strong>The Ask AI box in What I hold now (optional, any plan):</strong> when you describe a change there (for example "I still
+<p><strong>The Ask AI box in What I hold now (optional, any plan):</strong> when you describe a change there (for example "I still
 have my Apple, but 20% is now AMD"), Waypoint sends your message and that account's current holdings to the
-assistant you picked: ticker symbols, share counts, their dollar values and the account's cash, so it can work out
+assistant you picked (for the Waypoint Agent, through Waypoint's servers, above): ticker symbols, share counts, their dollar values and the account's cash, so it can work out
 the change. Nothing else from your account is sent. The box only fills in the form, and nothing is saved until you
-press Save.</li>
+press Save.</p>
+</li>
+<li>
+<p><strong>Portfolio ideas (from 1.14.0.1):</strong> when you ask the assistant for portfolio ideas and it picks the stocks and
+builds the cards, that is the same chat as above: nothing more is collected or sent.</p>
+</li>
 </ul>
 <p>Some free tiers let the provider use your content to improve its products. <strong>Gemini's free key, which Waypoint
 points out as the free way to start, is one of them:</strong> Google's terms for it allow Google to use what you send and
@@ -426,21 +506,27 @@ a schedule, and with Pro their AI notes under headlines send it the headlines an
 ticker, its share of your portfolio, your gain or loss as a percentage and how many purchases you've made since when.
 Their phone alerts can also include price moves and headlines about something you hold. Updating to the current
 version ends all of this. A Perplexity key you saved stays in the encrypted file, unused.</p>
-<p><strong>We don't train AI on your data.</strong> We don't receive your holdings, portfolios or chats, apart from what an error
-report's text can contain (section 2), and we never use any of that, or your account information, to train a model.</p>
+<p><strong>We don't train AI on your data.</strong> We don't keep your holdings, portfolios or chats. Apart from what an error
+report's text can contain (section 2), they reach Waypoint's servers only on their way to Anthropic when you use the
+Waypoint Agent (and, with automatic trading, as section 3 says), and we never use any of that, or your account
+information, to train a model.</p>
 <p><strong>Behind the app.</strong> The developer uses AI tools (such as Anthropic's Claude) to help write and test Waypoint and its
 website, and to help make its marketing, including an AI-generated voice (ElevenLabs) in some videos. No user
 information is used to make marketing. When fixing a problem, the developer may give an AI coding tool the technical
 text of an error report (what failed and where in the program, which can include the things listed in section 2).
-Your email address and the account list are not given to these tools.</p>
+To check and fix hosted trading, the developer may also give these tools the servers' records and log lines about
+passes, orders and the step aside, which name people only by their 8-character tag (section 3). Your email address
+and the account list are not given to these tools.</p>
 <div class="markdown-heading"><h2 class="heading-element">5. How we use your information</h2><a id="user-content-5-how-we-use-your-information" class="anchor" aria-label="Permalink: 5. How we use your information" href="#5-how-we-use-your-information"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>We use account information and error reports only to:</p>
 <ul>
 <li>create and secure your account, verify your email and prevent fake or automated accounts</li>
 <li>provide the features of your plan, give referral rewards and enforce the one-PC rule for paid plans</li>
-<li>run hosted trading if you turn it on: trade the plan you confirmed, keep your PC's records in step, alert you and
+<li>run automatic trading (hosted trading) if you turn it on: trade the plan you confirmed, keep your PC's records in step, alert you and
 the developer when something fails, show the developer how passes went (on the private page, by tag), limit
 requests and new set-ups, and keep the service secure</li>
+<li>run the Waypoint Agent if you use it: pass your requests to Anthropic and the answers back, keep each person and
+everyone within its daily limits, and track what it costs</li>
 <li>run your subscription: switch Pro on and off and, before 1.14.0, start the free trial once per person and remind
 you in the app before a trial turns into a paid plan</li>
 <li>find and fix problems in Waypoint</li>
@@ -464,6 +550,10 @@ our account service and sign-in provider within 30 days.</li>
 <li>
 <strong>Error reports:</strong> kept for up to 12 months, then deleted.</li>
 <li>
+<strong>Waypoint Agent:</strong> your questions, your data and its answers aren't kept on our servers. Your daily request counts
+are deleted about a week later, and its log lines and Google Cloud's request logs after 30 days. What Anthropic
+keeps is in section 3.</li>
+<li>
 <strong>Feedback:</strong> kept until it is no longer useful or you ask us to delete it.</li>
 <li>
 <strong>Link by sign-in:</strong> the token is kept on our servers until your PC collects it, which it can do for at most
@@ -471,7 +561,8 @@ our account service and sign-in provider within 30 days.</li>
 collected is deleted within about a day. Cancelling the sign-in in Waypoint tells the servers to delete the waiting
 link at once, and Disconnect deletes one too. Google Cloud's request logs are kept 30 days.</li>
 <li>
-<strong>Hosted trading:</strong> what the servers hold for you is kept until you choose Disconnect, which deletes it (your PC
+<strong>Hosted trading:</strong> what the servers hold for you is kept until you choose Disconnect, which deletes it (while a
+step aside has a part sold and not yet bought back, Disconnect is refused until it is) (your PC
 keeps its own records). There is no automatic deletion yet, so if you stop using Waypoint without disconnecting, it
 stays until you disconnect or ask us to delete it. A pass's record is deleted when Waypoint brings it to your PC, or
 after 90 days if it never does. The records behind the developer's page are deleted automatically: pass records
@@ -505,13 +596,14 @@ where the law requires it.</li>
 <li>
 <strong>Object to</strong> or <strong>limit</strong> how we use it, where the law gives you that right</li>
 <li>
-<strong>Turn off</strong> automatic error reports in Settings, choose not to connect any online AI assistant, and turn off the
+<strong>Turn off</strong> automatic error reports in Settings, use neither the Waypoint Agent nor any online AI assistant (with an assistant on your own key picked, or when you
+aren't signed in, nothing goes to the agent), and turn off the
 daily fund check (<strong>Check my funds with my AI</strong> on the AI assistant page)</li>
 <li>
 <strong>Unlink</strong> a brokerage account in Waypoint, which deletes its keys or token from your PC, and remove Waypoint's
 access at your brokerage too</li>
 <li>
-<strong>Not use</strong> hosted trading, or <strong>Disconnect</strong> it in Settings → Broker to delete what our servers hold for you. If
+<strong>Not use</strong> automatic trading (from 1.14.0.1 it always runs on our servers), or <strong>Disconnect</strong> it in Settings → Broker to delete what our servers hold for you. If
 you can't reach that PC any more, email us and we'll delete it</li>
 </ul>
 <p>To ask for any of these, email <strong><a href="mailto:waypointpropath@gmail.com">waypointpropath@gmail.com</a></strong>, use <strong>Account → Feedback &amp; reviews</strong> in Waypoint with the
