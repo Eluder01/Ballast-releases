@@ -1,26 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Waypoint</title><link rel="icon" href="favicon.ico?v=3" sizes="16x16 20x20 24x24 32x32 40x40 48x48"><link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.ico?v=3" sizes="16x16 20x20 24x24 32x32 40x40 48x48">
+<link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
+<link rel="preload" href="assets/fonts/head-light.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff" as="font" type="font/woff" crossorigin>
+<script>
+/* set before the page draws, so a dark-mode visitor never gets a white flash */
+(function(){var s=null;try{s=localStorage.getItem("wp-theme")}catch(e){}
+  var t=s==="dark"||s==="light"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.setAttribute("data-theme",t)})();
+</script>
+
+<title>Privacy Policy | Waypoint</title>
 <style>
+@font-face{font-family:"Instrument Sans";font-weight:400;src:url(assets/fonts/instrument-sans.woff) format("woff");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:300;src:url(assets/fonts/head-light.woff) format("woff");font-display:swap}
+/* one colour, in hairlines: growth is the bright solid line, defence the dimmer one; nothing is told apart by hue */
+:root{color-scheme:dark;--bg:#0b0b0c;--tx:#ededee;--tx2:#a6a6aa;--tx3:#85858a;--line:#27272b;--hov:#ffffff;--grow:var(--tx);--safe:var(--tx3);--mk:#7c7c81;--bad:var(--tx2)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f7f7f5;--tx:#141415;--tx2:#545458;--tx3:#6b6b70;--line:#d9d9d6;--hov:#333336;--mk:#85858a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--tx);overflow-x:hidden}
+img{max-width:100%}
+b{font-weight:400;color:var(--tx)}
+p,li{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;background:var(--tx);color:var(--bg);padding:12px 16px}
+.skip:focus{top:12px}
+.top .wrap{display:flex;align-items:center;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-size:20px;letter-spacing:-.01em;min-height:44px}
+[data-theme="light"] .brand img{filter:brightness(0) opacity(.88)}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.link{color:var(--tx2);text-decoration:none;font-size:16px;padding:12px 0}
+.link:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid var(--tx);color:var(--tx);
+  background:transparent;border-radius:2px;font:inherit;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--tx);color:var(--bg)}
+.btn.main{background:var(--tx);color:var(--bg);min-height:54px;padding:14px 26px;font-size:17px}
+.btn.main:hover{background:var(--hov);border-color:var(--hov)}
+.theme{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:var(--tx2);cursor:pointer;margin:0 -12px}
+.theme:hover{color:var(--tx)}
+.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.more{color:var(--tx);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px}
+.more:hover{text-decoration-thickness:2px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.6px solid var(--tx2);border-bottom:1.6px solid var(--tx2);transform:rotate(45deg);margin:-4px 4px 0 0}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+details p{color:var(--tx2);max-width:62ch;padding:0 0 24px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+footer a{color:var(--tx2);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+footer a:hover{color:var(--tx);text-decoration:underline;text-underline-offset:4px}
+footer p{color:var(--tx3);font-size:13.5px;line-height:1.6;max-width:92ch;margin-top:14px}
+@media (max-width:820px){.link{display:none}.top nav{gap:20px}.top .wrap{min-height:64px}}
 
-:root{--page:#0c0d0f;--panel:#131518;--line:#24272c;--tx:#e7e8ea;--tx2:#a4a8af;--accent:#d9dbde}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tx);line-height:1.7;background:var(--page)}
-nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
-nav div{max-width:860px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:10px}
-nav a{color:var(--tx);text-decoration:none;font-weight:600;font-size:1.15rem;display:flex;align-items:center;gap:10px}
-nav img{width:28px;height:28px}
-main{max-width:860px;margin:0 auto;padding:40px 24px 80px}
-h1{font-size:2.3rem;letter-spacing:-.02em;margin-bottom:4px;font-weight:600} h2{margin-top:2.2em;font-size:1.4rem;border-top:1px solid var(--line);padding-top:1.2em}
-h3{margin-top:1.6em} h2,h3,h4,strong,b,th{font-weight:600} p,li{color:var(--tx2)} strong{color:var(--tx)}
-a{color:var(--accent);text-decoration:underline;text-underline-offset:2px} a:hover{color:#e7e8ea}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.95rem} td,th{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
-th{background:var(--panel);color:var(--tx)} code{background:var(--panel);border:1px solid var(--line);padding:2px 6px;border-radius:0;font-size:.9em}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:12px 14px;overflow-x:auto}
+body{font:400 17px/1.66 "Instrument Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+main{max-width:820px;margin:0 auto;padding:56px 32px 40px}
+main:focus{outline:none}
+h1{font-size:clamp(34px,4.4vw,50px);line-height:1.1;font-weight:300;letter-spacing:-.032em;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.2;font-weight:300;letter-spacing:-.022em;margin-top:56px;border-top:1px solid var(--line);padding-top:28px;text-wrap:balance}
+h3{font-size:20px;line-height:1.35;font-weight:400;letter-spacing:-.01em;margin-top:32px}
+h4{font-size:17.5px;font-weight:400;margin-top:24px}
+main p,main li{color:var(--tx2)}
+main p{margin-top:14px}
+main ul,main ol{margin:14px 0 0;padding-left:22px}
+main li{margin:8px 0}
+strong,b,th{font-weight:400;color:var(--tx)}
+main a{color:var(--tx);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--tx3);overflow-wrap:anywhere}
+main a:hover{text-decoration-color:var(--tx)}
+main table{display:block;overflow-x:auto;border-collapse:collapse;width:100%;margin:22px 0;font-size:16px}
+td,th{border-bottom:1px solid var(--line);padding:12px 16px 12px 0;text-align:left;vertical-align:top;color:var(--tx2)}
+th{color:var(--tx)}
+code{font-size:.9em;border:1px solid var(--line);padding:1px 6px;border-radius:2px;overflow-wrap:anywhere}
+pre{border:1px solid var(--line);border-radius:2px;padding:14px 16px;overflow-x:auto;margin-top:14px}
 pre code{border:0;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 56px}
+@media (max-width:640px){.wrap{padding:0 20px}main{padding:36px 20px 24px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/mark.png" width="30" height="30" alt="">Waypoint</a>
+  <nav aria-label="Main">
+    <a class="link" href="./#start">How it works</a>
+    <a class="link" href="./#algorithm">The algorithm</a>
+    <a class="link" href="./#pricing">Price</a>
+    <a class="link" href="./#faq">Questions</a>
+    <button class="theme" id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button>
+    <a class="btn dl" href="https://github.com/Eluder01/Ballast-releases/releases/latest">Download</a>
+  </nav>
+</div></header>
 
-</style></head><body><nav><div><a href="index.html"><img src="assets/mark.png" alt="">Waypoint</a></div></nav>
-<main><div class="markdown-heading"><h1 class="heading-element">Waypoint Privacy Policy</h1><a id="user-content-waypoint-privacy-policy" class="anchor" aria-label="Permalink: Waypoint Privacy Policy" href="#waypoint-privacy-policy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Effective date: the day this version was posted on waypointpropath.com</strong> (version of December 23, 2026, written for Waypoint 1.14.0.2. What changed in 1.13.0: the AI assistant runs only on your own key; once a day, Waypoint sends the ticker symbols of the funds in your plan and your holdings to that assistant for a fund check, which you can turn off; news and the assistant
+<main id="main" tabindex="-1">
+<div class="markdown-heading"><h1 class="heading-element">Waypoint Privacy Policy</h1><a id="user-content-waypoint-privacy-policy" class="anchor" aria-label="Permalink: Waypoint Privacy Policy" href="#waypoint-privacy-policy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Effective date: the day this version was posted on waypointpropath.com</strong> (version of December 31, 2026, written for Waypoint 1.14.0.2 and the website's new front page. What changed in 1.13.0: the AI assistant runs only on your own key; once a day, Waypoint sends the ticker symbols of the funds in your plan and your holdings to that assistant for a fund check, which you can turn off; news and the assistant
 that ran on your PC are gone; phone alerts can carry fund events and automatic trading notes; and you can link a
 brokerage paper account. In 1.14.0: Waypoint downloads its algorithm's daily decisions as a signed file from Waypoint's
 servers (the rules stay there), and prices for the funds those decisions name; phone alerts can say when the algorithm changes its mix, and (at most once a
@@ -363,7 +447,9 @@ connects to them. We don't use these logs to track you.</p>
 <div class="markdown-heading"><h3 class="heading-element">The website and our social media posts</h3><a id="user-content-the-website-and-our-social-media-posts" class="anchor" aria-label="Permalink: The website and our social media posts" href="#the-website-and-our-social-media-posts"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
-<strong>waypointpropath.com</strong> sets no cookies and runs no analytics, advertising pixels or third-party fonts. To show the
+<strong>waypointpropath.com</strong> sets no cookies, runs no analytics or advertising pixels, and loads no fonts from other companies' servers.
+If you press its light or dark button, your choice (one word) is kept in your own browser's storage and isn't sent to us or anyone else;
+clearing the site's data in your browser removes it. To show the
 latest version number, the page asks GitHub for it, so GitHub (which also hosts the site) can see your IP address.
 The download buttons link to GitHub.</li>
 <li>
@@ -604,4 +690,29 @@ the effective date means you accept the updated policy.</p>
 <p>For questions about this policy or your information, email <strong><a href="mailto:waypointpropath@gmail.com">waypointpropath@gmail.com</a></strong>, send a message from
 <strong>Account → Feedback &amp; reviews</strong> in Waypoint, or reply to any email from Waypoint. A request sent to the address an
 earlier version of this policy listed still counts.</p>
-</main></body></html>
+
+</main>
+<footer><div class="wrap">
+  <nav aria-label="Legal"><a href="everything.html">Everything it can do</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimers.html">Disclaimers</a><a href="mailto:waypointpropath@gmail.com">Contact</a></nav>
+  <p>Waypoint is an algorithmic trading system and a research and educational tool, not financial, investment or tax advice. All results are hypothetical and based on historical or simulated data. Past performance does not guarantee future results. Leveraged funds are high-risk and can lose most of their value.</p>
+</div></footer>
+
+<script>
+(function(){
+  var MOON="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",
+      SUN="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4";
+  var b=document.getElementById("theme"),r=document.documentElement;
+  function draw(){var dark=r.getAttribute("data-theme")==="dark";
+    b.querySelector("path").setAttribute("d",dark?SUN:MOON);
+    b.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode")}
+  b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";
+    r.setAttribute("data-theme",n);try{localStorage.setItem("wp-theme",n)}catch(e){}draw()});
+  draw();
+  fetch("https://api.github.com/repos/Eluder01/Ballast-releases/releases/latest").then(function(x){return x.json()}).then(function(rel){
+    var a=(rel.assets||[]).find(function(x){return /^Waypoint-Setup-.*\.exe$/.test(x.name)});
+    if(a)document.querySelectorAll("a.dl").forEach(function(el){el.href=a.browser_download_url})}).catch(function(){});
+})();
+</script>
+
+</body>
+</html>
